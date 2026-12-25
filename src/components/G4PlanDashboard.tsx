@@ -175,6 +175,16 @@ interface BudgetData {
   };
 }
 
+
+interface MarketingBrandArch { role: string; domain: string; seo_focus: string[]; schema_type: string; responsibilities: string[]; }
+interface MarketingEntityPlan {
+  brand_architecture: { decision_date: string; approved_by: string; structure: { G4Markets: MarketingBrandArch; G4Trade: MarketingBrandArch }; rationale: string; };
+  entity_repair_30_days: { phase: string; duration: string; budget_usd: number; goal: string; weeks: Array<{ week: number; focus: string; days: Array<{day: number; action: string; responsible: string; status: string}> }>; kpis_exit: string[]; };
+  content_calendar_90_days: { tool: string; principle: string; frequency: string; months: Array<{ month: number; theme: string; weeks: Array<{week: string; topic: string; clips: any[]}> }> };
+  channel_strategy: { channels: Array<{name: string; handle: string; role: string; format: string; frequency: string; posting_time: string}>; blotato_workflow: Record<string, string>; };
+  kpis: { monthly: Array<{month: number; metric: string; target: string | number}> };
+}
+
 interface DecisionItem {
   id: number;
   decision: string;
@@ -240,6 +250,7 @@ interface G4PlanData {
   action_items_post_meeting?: PostMeetingActions;
   budget: BudgetData;
   decisions: DecisionItem[];
+  marketing_entity_plan?: MarketingEntityPlan;
 }
 
 interface G4PlanDashboardProps {
@@ -1507,6 +1518,55 @@ export default function G4PlanDashboard({
             </div>
           </div>
         </motion.section>
+
+        {/* e) RISCURI & REDUCERE + ACȚIUNI POST-ȘEDINȚĂ */}
+        
+        {/* f) MARKETING & ENTITY PLAN */}
+        {plan.marketing_entity_plan && (
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ...FADE_TRANSITION, delay: 0.16 }} className="space-y-6">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Marketing & Entity Repair (90 Zile)</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {Object.entries(plan.marketing_entity_plan.brand_architecture.structure).map(([brand, info]) => (
+                <article key={brand} className="frost-glass rounded-2xl p-5 border border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/20">
+                  <h3 className="text-lg font-bold text-amber-900 dark:text-amber-300">{brand}</h3>
+                  <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">{info.role}</p>
+                  <p className="text-xs font-mono text-slate-500 mt-2">🌐 {info.domain}</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {info.seo_focus.map((tag, i) => <span key={i} className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">{tag}</span>)}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="frost-glass rounded-2xl p-5">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">🛠️ Entity Repair (30 Zile)</h3>
+              <div className="space-y-4">
+                {plan.marketing_entity_plan.entity_repair_30_days.weeks.map((week) => (
+                  <div key={week.week} className="border-l-4 border-emerald-500 pl-4">
+                    <h4 className="font-semibold text-emerald-800 dark:text-emerald-300">Săptămâna {week.week}: {week.focus}</h4>
+                    <ul className="mt-2 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+                      {week.days.map((day) => <li key={day.day} className="flex gap-2"><span className="font-mono text-xs text-slate-400 shrink-0">Ziua {day.day}</span><span>{day.action} <span className="text-xs text-slate-500">({day.responsible})</span></span></li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="frost-glass rounded-2xl p-5">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-3">📅 Conținut Blotato</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">{plan.marketing_entity_plan.content_calendar_90_days.principle}</p>
+                <div className="space-y-2">
+                  {plan.marketing_entity_plan.content_calendar_90_days.months.map((m) => <div key={m.month} className="rounded-lg bg-slate-100 p-2 dark:bg-slate-800/50"><p className="text-xs font-bold text-slate-700 dark:text-slate-300">Luna {m.month}: {m.theme}</p></div>)}
+                </div>
+              </div>
+              <div className="frost-glass rounded-2xl p-5">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-3">📡 Canale</h3>
+                <div className="space-y-2">
+                  {plan.marketing_entity_plan.channel_strategy.channels.map((c) => <div key={c.name} className="flex justify-between items-center text-sm border-b border-slate-200 pb-1 dark:border-slate-700"><span className="font-semibold text-slate-800 dark:text-slate-200">{c.name}</span><span className="text-xs text-slate-500">{c.frequency}</span></div>)}
+                </div>
+              </div>
+            </div>
+          </motion.section>
+        )}
 
         {/* e) RISCURI & REDUCERE + ACȚIUNI POST-ȘEDINȚĂ */}
         {plan.risk_mitigation && plan.risk_mitigation.length > 0 && (

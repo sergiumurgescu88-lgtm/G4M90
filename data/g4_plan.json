@@ -7,8 +7,18 @@
     "endDate": "2027-04-29",
     "workingDays": 90,
     "excludedHolidaysCount": 4,
-    "holidays": ["2026-12-25", "2027-01-01", "2027-01-06", "2027-01-07"],
-    "holidayLabels": ["25.12", "01.01", "06.01", "07.01"]
+    "holidays": [
+      "2026-12-25",
+      "2027-01-01",
+      "2027-01-06",
+      "2027-01-07"
+    ],
+    "holidayLabels": [
+      "25.12",
+      "01.01",
+      "06.01",
+      "07.01"
+    ]
   },
   "overview": {
     "startingPoint": {
@@ -263,7 +273,9 @@
         "category": "Business",
         "currentScore": 2,
         "targetScore": 4,
-        "actions": ["Completare formular 'Claim Profile' cu acte oficiale"]
+        "actions": [
+          "Completare formular 'Claim Profile' cu acte oficiale"
+        ]
       },
       {
         "name": "Documentare Software Propriu",
@@ -280,7 +292,9 @@
       {
         "name": "Campanie Review-uri WikiFX",
         "category": "Reputație",
-        "actions": ["Link discret în dashboard: 'Ajută-ne să ne îmbunătățim transparența pe WikiFX'"]
+        "actions": [
+          "Link discret în dashboard: 'Ajută-ne să ne îmbunătățim transparența pe WikiFX'"
+        ]
       }
     ]
   },
@@ -606,11 +620,26 @@
     },
     "hermes_commands": {
       "existing": [
-        { "command": "/signals", "purpose": "Afișează semnalele de tranzacționare active" },
-        { "command": "/balance", "purpose": "Verifică balanța curentă a contului" },
-        { "command": "/payout", "purpose": "Consultă sau inițiază statusul unui payout" },
-        { "command": "/support", "purpose": "Deschide sau gestionează tichete de suport" },
-        { "command": "/review", "purpose": "Flux de solicitare/monitorizare review-uri neutre" }
+        {
+          "command": "/signals",
+          "purpose": "Afișează semnalele de tranzacționare active"
+        },
+        {
+          "command": "/balance",
+          "purpose": "Verifică balanța curentă a contului"
+        },
+        {
+          "command": "/payout",
+          "purpose": "Consultă sau inițiază statusul unui payout"
+        },
+        {
+          "command": "/support",
+          "purpose": "Deschide sau gestionează tichete de suport"
+        },
+        {
+          "command": "/review",
+          "purpose": "Flux de solicitare/monitorizare review-uri neutre"
+        }
       ],
       "plan_management": [
         {
@@ -764,5 +793,377 @@
         "purpose": "Returnează warning-urile active pentru afișarea badge-ului galben în Dashboard"
       }
     ]
+  },
+  "marketing_entity_plan": {
+    "brand_architecture": {
+      "decision_date": "2026-12-26",
+      "approved_by": "Ionuț (juridic) + Sergiu (strategic)",
+      "structure": {
+        "G4Markets": {
+          "role": "Entitatea juridică mamă / Firma de prop trading",
+          "domain": "g4markets.com",
+          "seo_focus": [
+            "prop firm",
+            "funded accounts",
+            "forex funding"
+          ],
+          "schema_type": "Organization",
+          "responsibilities": [
+            "T&C juridice",
+            "licențe",
+            "reputație brand"
+          ]
+        },
+        "G4Trade": {
+          "role": "Produsul / Platforma de trading (broker dashboard)",
+          "domain": "g4trade.online",
+          "seo_focus": [
+            "trading dashboard",
+            "risk management tool"
+          ],
+          "schema_type": "SoftwareApplication",
+          "responsibilities": [
+            "dashboard trader",
+            "execuție trade-uri",
+            "risk flags",
+            "Hermes orchestrator"
+          ]
+        }
+      },
+      "rationale": "Separarea clară elimină confuzia Google AI Overview cu G4Market (Vietnamese Steam marketplace)."
+    },
+    "entity_repair_30_days": {
+      "phase": "1",
+      "duration": "30 zile",
+      "budget_usd": 0,
+      "goal": "Google să recunoască G4Markets ca prop firm, nu ca marketplace vietnamez",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Fundația tehnică on-site",
+          "days": [
+            {
+              "day": 1,
+              "action": "Creare pagină 'About Us' pe g4markets.com cu date juridice complete",
+              "responsible": "IT",
+              "status": "pending"
+            },
+            {
+              "day": 2,
+              "action": "Creare pagină 'Contact' cu NAP consistent",
+              "responsible": "IT",
+              "status": "pending"
+            },
+            {
+              "day": 3,
+              "action": "Implementare schema.org Organization în header",
+              "responsible": "IT",
+              "status": "pending"
+            },
+            {
+              "day": 4,
+              "action": "Verificare Google Search Console + Bing Webmaster",
+              "responsible": "IT",
+              "status": "pending"
+            },
+            {
+              "day": 5,
+              "action": "Creare/verificare Google Business Profile",
+              "responsible": "Marketing",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Semnale externe consistente",
+          "days": [
+            {
+              "day": 6,
+              "action": "Înscriere ForexPeaceArmy",
+              "responsible": "Marketing",
+              "status": "pending"
+            },
+            {
+              "day": 7,
+              "action": "Înscriere Myfxbook",
+              "responsible": "Marketing",
+              "status": "pending"
+            },
+            {
+              "day": 8,
+              "action": "Profil Facebook Business",
+              "responsible": "Marketing",
+              "status": "pending"
+            },
+            {
+              "day": 9,
+              "action": "Profil Instagram Business",
+              "responsible": "Marketing",
+              "status": "pending"
+            },
+            {
+              "day": 10,
+              "action": "Canal YouTube Official",
+              "responsible": "Marketing",
+              "status": "pending"
+            },
+            {
+              "day": 11,
+              "action": "Cont TikTok @g4markets",
+              "responsible": "Marketing",
+              "status": "pending"
+            },
+            {
+              "day": 12,
+              "action": "Articol 'Cine suntem' pe blog + LinkedIn",
+              "responsible": "Content",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Autoritate & mențiuni de nișă",
+          "days": [
+            {
+              "day": 15,
+              "action": "Guest post #1 pe blog de trading",
+              "responsible": "Content/PR",
+              "status": "pending"
+            },
+            {
+              "day": 17,
+              "action": "Guest post #2 pe forum prop trading",
+              "responsible": "Community",
+              "status": "pending"
+            },
+            {
+              "day": 19,
+              "action": "Mențiune Reddit r/Forex",
+              "responsible": "Community",
+              "status": "pending"
+            },
+            {
+              "day": 21,
+              "action": "5 review-uri Trustpilot organice",
+              "responsible": "Support",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Validare & monitorizare",
+          "days": [
+            {
+              "day": 22,
+              "action": "Test Google Rich Results Test",
+              "responsible": "SEO",
+              "status": "pending"
+            },
+            {
+              "day": 25,
+              "action": "Verificare AI Overview query 'G4Markets'",
+              "responsible": "SEO",
+              "status": "pending"
+            },
+            {
+              "day": 28,
+              "action": "Raport lunar entity repair",
+              "responsible": "Sergiu",
+              "status": "pending"
+            },
+            {
+              "day": 30,
+              "action": "Decizie Go/No-Go Luna 2",
+              "responsible": "Sergiu + Ionuț",
+              "status": "pending"
+            }
+          ]
+        }
+      ],
+      "kpis_exit": [
+        "AI Overview corectat",
+        "Schema.org validat",
+        "5+ mențiuni externe",
+        "10+ review-uri Trustpilot"
+      ]
+    },
+    "content_calendar_90_days": {
+      "tool": "Blotato",
+      "principle": "1 creier de conținut → 4 canale distribuite automat",
+      "frequency": "1 clip/zi/canal",
+      "months": [
+        {
+          "month": 1,
+          "theme": "De ce suntem diferiți — Educație + Identitate",
+          "weeks": [
+            {
+              "week": "1-4",
+              "topic": "Anti-Martingale",
+              "clips": [
+                {
+                  "id": 1,
+                  "title": "De ce îți blocăm contul dacă folosești Martingale",
+                  "hook": "Ai pierdut 3 conturi la rând?",
+                  "type": "educational"
+                }
+              ]
+            },
+            {
+              "week": "5-8",
+              "topic": "Anti-AnyDesk",
+              "clips": [
+                {
+                  "id": 8,
+                  "title": "De ce interzicem AnyDesk și TeamViewer",
+                  "hook": "Ai dat acces cuiva la contul tău?",
+                  "type": "educational"
+                }
+              ]
+            },
+            {
+              "week": "9-12",
+              "topic": "Expunere Cumulată",
+              "clips": [
+                {
+                  "id": 15,
+                  "title": "De ce 5 poziții mici ≠ 1 poziție mică",
+                  "hook": "Crezi că ocolești regula?",
+                  "type": "educational"
+                }
+              ]
+            },
+            {
+              "week": "13-16",
+              "topic": "Anti-Moonshot",
+              "clips": [
+                {
+                  "id": 22,
+                  "title": "De ce interzicem 'moonshot trades'",
+                  "hook": "Ai făcut un trade mare după 20 mici?",
+                  "type": "educational"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "month": 2,
+          "theme": "Transparență Radicală — Trust Building",
+          "weeks": [
+            {
+              "week": "17-32",
+              "topic": "Interviuri Compliance, Churning, Farming, Payout Stories",
+              "clips": []
+            }
+          ]
+        },
+        {
+          "month": 3,
+          "theme": "Comunitate & Conversie — Social Proof",
+          "weeks": [
+            {
+              "week": "33-52",
+              "topic": "Case Studies, Q&A, Behind the Scenes, Recap",
+              "clips": []
+            }
+          ]
+        }
+      ]
+    },
+    "channel_strategy": {
+      "channels": [
+        {
+          "name": "TikTok",
+          "handle": "@g4markets",
+          "role": "Descoperire",
+          "format": "15-45s",
+          "frequency": "1×/zi",
+          "posting_time": "12:00"
+        },
+        {
+          "name": "Instagram",
+          "handle": "@g4markets_official",
+          "role": "Brand",
+          "format": "Reels + Carusele",
+          "frequency": "1×/zi",
+          "posting_time": "18:00"
+        },
+        {
+          "name": "Facebook",
+          "handle": "G4Markets Official",
+          "role": "Ads & Grup",
+          "format": "Clip + Text",
+          "frequency": "1×/zi",
+          "posting_time": "20:00"
+        },
+        {
+          "name": "YouTube",
+          "handle": "@G4MarketsOfficial",
+          "role": "SEO & Authority",
+          "format": "Shorts + Deep Dive",
+          "frequency": "Zilnic + Săpt",
+          "posting_time": "10:00"
+        }
+      ],
+      "blotato_workflow": {
+        "step_1": "Luni: Scriem 1 insight",
+        "step_2": "Blotato generează 4-5 variante",
+        "step_3": "Programare automată",
+        "step_4": "Vineri: Video lung",
+        "step_5": "Duminică: Analiză"
+      }
+    },
+    "kpis": {
+      "monthly": [
+        {
+          "month": 1,
+          "metric": "Views/canal",
+          "target": 5000
+        },
+        {
+          "month": 1,
+          "metric": "Followeri noi",
+          "target": 100
+        },
+        {
+          "month": 1,
+          "metric": "Review-uri Trustpilot",
+          "target": 10
+        },
+        {
+          "month": 2,
+          "metric": "Views/canal",
+          "target": 15000
+        },
+        {
+          "month": 2,
+          "metric": "Followeri noi",
+          "target": 300
+        },
+        {
+          "month": 2,
+          "metric": "Review-uri Trustpilot",
+          "target": 50
+        },
+        {
+          "month": 3,
+          "metric": "Views/canal",
+          "target": 50000
+        },
+        {
+          "month": 3,
+          "metric": "Followeri noi",
+          "target": 1000
+        },
+        {
+          "month": 3,
+          "metric": "Review-uri Trustpilot",
+          "target": 200
+        }
+      ]
+    }
   }
 }
