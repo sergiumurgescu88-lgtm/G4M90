@@ -1,8 +1,6 @@
+*.bak_*
+package-lock.json
 node_modules/
-build/
+.vite/
 dist/
-coverage/
-.DS_Store
-*.log
-.env*
-!.env.example
+tmp/

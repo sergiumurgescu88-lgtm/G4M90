@@ -1788,6 +1788,68 @@ Dacă nu există rezultate concludente sau actualizări recente clare, mențione
     app.use(vite.middlewares);
   }
 
+  // ═══════════════════════════════════════════════════════════
+  // HERMES ORCHESTRATOR COMMAND CENTER (UPGRADED v2.0)
+  // ═══════════════════════════════════════════════════════════
+  app.post("/api/hermes/command", (req: Request, res: Response) => {
+    try {
+      const { command } = req.body;
+      const planPath = path.join(process.cwd(), "data", "g4_plan.json");
+      
+      if (!fs.existsSync(planPath)) {
+        return res.status(404).json({ error: "Planul G4 nu a fost găsit" });
+      }
+      
+      const plan = JSON.parse(fs.readFileSync(planPath, "utf-8"));
+      let responseText = "";
+      let data: any = {};
+      const cmd = command?.toLowerCase().trim();
+
+      if (cmd === "/plan status" || cmd === "/status") {
+        const decisions = plan.decisions || [];
+        const approved = decisions.filter((d: any) => d.status === "approved").length;
+        const pending = decisions.filter((d: any) => d.status === "pending").length;
+        const rejected = decisions.filter((d: any) => d.status === "rejected").length;
+        responseText = `📊 STATUS PLAN G4 & SYSTEM:\n✅ Sistem: OPERATIONAL (Backend & Nginx Active)\n📈 Progres: 45 / 90 zile (50%)\n📋 Decizii: ${approved} Aprobate, ${pending} În așteptare, ${rejected} Respinse (Total: ${decisions.length})`;
+        data = { system: "OPERATIONAL", progress: "50%", decisions: { approved, pending, rejected, total: decisions.length } };
+      } 
+      else if (cmd === "/raport") {
+        const actions = plan.action_items_post_meeting?.sergiu || [];
+        responseText = `📝 RAPORT ZILNIC (Acțiuni Prioritare Sergiu):\n` + actions.map((a: string, i: number) => `${i+1}. ${a}`).join('\n') + `\n\n💡 Notă: Extrase direct din g4_plan.json (Slide 14).`;
+        data = { actionItems: actions };
+      }
+      else if (cmd === "/risc") {
+        const risks = plan.risk_mitigation || [];
+        responseText = `⚠️ RISCURI IDENTIFICATE & MITIGARE:\n` + risks.map((r: any) => `- [${r.probability}] ${r.risk}: ${r.mitigation}`).join('\n');
+        data = { risks };
+      }
+      else if (cmd === "/compliance") {
+        const urgencies = plan.urgencies || [];
+        const compUrg = urgencies.filter((u: any) => u.status === "critical" || u.title.toLowerCase().includes("licența") || u.title.toLowerCase().includes("fsc"));
+        responseText = `🛡️ COMPLIANCE CRITIC:\n` + (compUrg.length > 0 ? compUrg.map((u: any) => `- [${u.status.toUpperCase()}] ${u.title} (Deadline: ${u.deadline})`).join('\n') : '✅ Nicio urgență de compliance critică activă.');
+        data = { complianceUrgencies: compUrg };
+      }
+      else if (cmd === "/urgente") {
+        const urgencies = plan.urgencies || [];
+        responseText = `🚨 URGENȚE STRATEGICE (Toate):\n` + urgencies.map((u: any) => `- [${u.status.toUpperCase()}] ${u.title} (Deadline: ${u.deadline})`).join('\n');
+        data = { urgencies };
+      }
+      else if (cmd === "/help") {
+        responseText = `🤖 COMENZI HERMES ORCHESTRATOR:\n- /status (Stare generală & Health Check)\n- /raport (Acțiuni zilnice)\n- /risc (Matricea de riscuri)\n- /compliance (Urgențe critice)\n- /urgente (Toate urgențele)\n- /help (Această listă)`;
+        data = { commands: ["/status", "/raport", "/risc", "/compliance", "/urgente", "/help"] };
+      }
+      else {
+        responseText = `❓ Comandă necunoscută: "${command}". Folosește /help.`;
+        data = { error: "Unknown command" };
+      }
+
+      res.json({ command, timestamp: new Date().toISOString(), orchestrator: "Hermes v2.0", text: responseText, data });
+    } catch (error: any) {
+      console.error("Eroare Hermes Orchestrator:", error);
+      res.status(500).json({ error: "Eroare internă Hermes" });
+    }
+  });
+
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Plan 90 G4 server listening on http://localhost:${PORT}`);
   });

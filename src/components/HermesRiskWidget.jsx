@@ -395,7 +395,7 @@ export default function HermesRiskWidget({
     }
   };
 
-  const runCommand = (rawInput) => {
+  const runCommand = async (rawInput) => {
     const trimmed = rawInput.trim();
     if (!trimmed) return;
 
@@ -427,24 +427,51 @@ export default function HermesRiskWidget({
       text: `> ${trimmed}`,
     };
 
-    const reply = buildSimulatedResponse(trimmed, {
-      totalProgress,
-      totalDays,
-      reportsCount,
-      auditCount,
-      blockedCount,
-      currentDay,
-    });
-
-    const responseEntry = {
-      id: `h-res-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      type: reply.type,
-      timestamp: nowTs,
-      text: reply.text,
-    };
-
-    setAlerts((prev) => [...prev, userEntry, responseEntry]);
+    setAlerts((prev) => [...prev, userEntry]);
     setCommand('');
+
+    const loadingId = `h-load-${Date.now()}`;
+    setAlerts((prev) => [...prev, { id: loadingId, type: 'info', timestamp: getTimeStamp(), text: '⏳ Hermes procesează comanda...' }]);
+
+    try {
+      const response = await fetch('/api/hermes/command', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ command: trimmed }),
+      });
+
+      const result = await response.json();
+      setAlerts((prev) => prev.filter(a => a.id !== loadingId));
+
+      if (result.text) {
+        let responseType = 'info';
+        if (lower.includes('risc')) responseType = 'risk';
+        else if (lower.includes('compliance')) responseType = 'compliance';
+        else if (lower.includes('status') || lower.includes('raport')) responseType = 'success';
+
+        setAlerts((prev) => [...prev, {
+          id: `h-res-${Date.now()}`,
+          type: responseType,
+          timestamp: getTimeStamp(),
+          text: result.text,
+        }]);
+      } else if (result.error) {
+        setAlerts((prev) => [...prev, {
+          id: `h-err-${Date.now()}`,
+          type: 'risk',
+          timestamp: getTimeStamp(),
+          text: `❌ EROARE: ${result.error}`
+        }]);
+      }
+    } catch (error) {
+      setAlerts((prev) => prev.filter(a => a.id !== loadingId));
+      setAlerts((prev) => [...prev, {
+        id: `h-err-${Date.now()}`,
+        type: 'risk',
+        timestamp: getTimeStamp(),
+        text: '❌ EROARE: Nu s-a putut conecta la Hermes Orchestrator. Verifică backend-ul.'
+      }]);
+    }
   };
 
   const handleSubmit = (e) => {
