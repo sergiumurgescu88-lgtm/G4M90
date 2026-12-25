@@ -9,10 +9,8 @@ import {
   ChevronUp,
   Clock,
   RefreshCw,
-  RotateCcw,
   ShieldAlert,
   Target,
-  Terminal,
   TrendingUp,
   Wallet,
   XCircle,
@@ -28,7 +26,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { recordGlobalAuditAction } from '../data/users';
+import { ComplianceMatrix90 } from './ComplianceMatrix90';
+import { getTodayIso, type UnifiedDailyReport } from '../data/planG4';
 
 type UrgencyStatus = 'critical' | 'high' | 'medium';
 type DecisionStatus = 'pending' | 'approved' | 'rejected';
@@ -228,43 +227,6 @@ interface PostMeetingActions {
   ionut_echipa_g4: string[];
 }
 
-interface SystemLogicData {
-  source_of_truth: string;
-  roles: {
-    observer: string;
-    admin: string;
-  };
-  hermes_commands: {
-    existing: Array<{ command: string; purpose: string }>;
-    plan_management: Array<{ command: string; auth: string; effect: string }>;
-  };
-  system_rules: Array<{
-    id: string;
-    name: string;
-    trigger: string;
-    phase: string;
-    block_immediately: boolean;
-    actions: string[];
-    badge_color?: string;
-    db_record_type?: string;
-  }>;
-  user_stories: Array<{
-    id: string;
-    as_a: string;
-    i_want: string;
-    so_that: string;
-    acceptance_criteria: string[];
-  }>;
-  api_contracts: Array<{
-    method: string;
-    endpoint: string;
-    auth: string;
-    body?: string;
-    status: string;
-    purpose: string;
-  }>;
-}
-
 interface G4PlanData {
   meta: PlanMeta;
   overview?: PlanOverview;
@@ -276,7 +238,6 @@ interface G4PlanData {
   timeline_90_days?: TimelineItem[];
   risk_mitigation?: RiskMitigationItem[];
   action_items_post_meeting?: PostMeetingActions;
-  system_logic?: SystemLogicData;
   budget: BudgetData;
   decisions: DecisionItem[];
 }
@@ -284,26 +245,14 @@ interface G4PlanData {
 interface G4PlanDashboardProps {
   externalIsDark?: boolean;
   currentUser?: string;
+  onOpenAdmin?: () => void;
+  onOpenHermes?: () => void;
 }
-
-const DECISIONS_STORAGE_KEY = 'g4_amx_strategic_decisions_v1';
-const TIMELINE_PROGRESS_KEY = 'g4_amx_strategic_timeline_v1';
 
 const FADE_TRANSITION = {
   duration: 0.3,
   ease: [0.16, 1, 0.3, 1] as const,
 };
-
-function readStoredMap<T extends Record<string, unknown>>(key: string): T {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return {} as T;
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? (parsed as T) : ({} as T);
-  } catch {
-    return {} as T;
-  }
-}
 
 function formatDateRo(iso: string): string {
   if (!iso || !iso.includes('-')) return iso;
@@ -401,6 +350,8 @@ const TARGET_KEY_LABELS: Record<string, string> = {
 export default function G4PlanDashboard({
   externalIsDark,
   currentUser = 'User 1',
+  onOpenAdmin,
+  onOpenHermes,
 }: G4PlanDashboardProps) {
   const [plan, setPlan] = useState<G4PlanData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -408,12 +359,16 @@ export default function G4PlanDashboard({
   const [expandedUrgencies, setExpandedUrgencies] = useState<Record<number, boolean>>({
     1: true,
   });
-  const [decisionOverrides, setDecisionOverrides] = useState<Record<string, DecisionStatus>>(() =>
-    readStoredMap<Record<string, DecisionStatus>>(DECISIONS_STORAGE_KEY)
-  );
-  const [completedWeeks, setCompletedWeeks] = useState<Record<string, boolean>>(() =>
-    readStoredMap<Record<string, boolean>>(TIMELINE_PROGRESS_KEY)
-  );
+  const [strategicReports] = useState<UnifiedDailyReport[]>(() => {
+    try {
+      const raw = localStorage.getItem('g4_amx_reports_v2');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+  const todayIso = useMemo(() => getTodayIso(), []);
 
   const isDark =
     typeof externalIsDark === 'boolean'
@@ -448,55 +403,14 @@ export default function G4PlanDashboard({
     fetchPlan();
   }, []);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(DECISIONS_STORAGE_KEY, JSON.stringify(decisionOverrides));
-    } catch {
-      // Ignore storage errors
-    }
-  }, [decisionOverrides]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(TIMELINE_PROGRESS_KEY, JSON.stringify(completedWeeks));
-    } catch {
-      // Ignore storage errors
-    }
-  }, [completedWeeks]);
-
   const toggleUrgency = (id: number) => {
     setExpandedUrgencies((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const setDecisionStatus = (id: number, status: DecisionStatus) => {
-    setDecisionOverrides((prev) => ({ ...prev, [String(id)]: status }));
-    const target = plan?.decisions.find((d) => d.id === id);
-    const label =
-      status === 'approved' ? 'Aprobat' : status === 'rejected' ? 'Respins' : 'În așteptare';
-    recordGlobalAuditAction(
-      'Decizie actualizată',
-      null,
-      currentUser,
-      `${currentUser} a schimbat decizia #${id}${target ? ` („${target.decision}”)` : ''} în „${label}”.`,
-      status === 'approved' ? 'Validare' : status === 'rejected' ? 'Atenție' : 'Info'
-    );
-  };
-
-  const toggleDecisionCheckbox = (id: number, currentStatus: DecisionStatus) => {
-    setDecisionStatus(id, currentStatus === 'approved' ? 'pending' : 'approved');
-  };
-
-  const toggleWeekCompleted = (week: string) => {
-    setCompletedWeeks((prev) => ({ ...prev, [week]: !prev[week] }));
-  };
-
   const effectiveDecisions = useMemo(() => {
     if (!plan) return [];
-    return plan.decisions.map((item) => ({
-      ...item,
-      status: decisionOverrides[String(item.id)] ?? item.status,
-    }));
-  }, [plan, decisionOverrides]);
+    return plan.decisions;
+  }, [plan]);
 
   const decisionCounts = useMemo(() => {
     return effectiveDecisions.reduce(
@@ -526,8 +440,6 @@ export default function G4PlanDashboard({
         Țintă: s.targetScore ?? 0,
       }));
   }, [plan]);
-
-  const hasLocalDecisionChanges = Object.keys(decisionOverrides).length > 0;
 
   if (loading) {
     return (
@@ -599,24 +511,43 @@ export default function G4PlanDashboard({
           transition={FADE_TRANSITION}
           className="space-y-6"
         >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-medium tracking-wide text-slate-500 dark:text-[#e8c574]/85">
-                Date live din API <span aria-hidden="true">·</span> /api/g4-plan
-              </p>
-              <h1 className="text-champagne-gradient mt-1 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-                {plan.meta.title}
-              </h1>
-            </div>
+          <div className="frost-glass-gold frost-hairline-top rounded-3xl p-5 sm:p-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold tracking-wide text-[#8c6419] dark:text-[#e8c574]">
+                  Plan G4 · Strategic &amp; Administrativ · Mod Read-Only (Observator)
+                </p>
+                <h1 className="text-champagne-gradient mt-1.5 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+                  {plan.meta.title}
+                </h1>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300/80">
+                  Timeline 90 zile, matrice de conformitate, buget, strategie Trustpilot/WikiFX,
+                  decizii și riscuri. Conectat ca{' '}
+                  <span className="font-mono font-semibold">{currentUser}</span> — modificările se
+                  fac exclusiv prin Admin Panel (JWT).
+                </p>
+              </div>
 
-            <button
-              type="button"
-              onClick={fetchPlan}
-              className="frost-glass inline-flex h-11 min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 self-start whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold text-slate-800 transition-all hover:border-[#b88b32]/45 active:scale-95 sm:self-auto dark:text-[#f5df9e] dark:hover:border-[#e8c574]/50"
-            >
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reîmprospătează</span>
-            </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {onOpenAdmin && (
+                  <button
+                    type="button"
+                    onClick={onOpenAdmin}
+                    className="inline-flex h-11 min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#d4a94e] via-[#e8c574] to-[#c9a14a] px-4 text-xs font-bold text-[#0a1120] shadow-md shadow-[#e8c574]/25 transition-transform active:scale-95"
+                  >
+                    <span>Admin Panel (JWT)</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={fetchPlan}
+                  className="frost-glass inline-flex h-11 min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold text-slate-800 transition-all hover:border-[#b88b32]/45 active:scale-95 dark:text-[#f5df9e] dark:hover:border-[#e8c574]/50"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Reîmprospătează</span>
+                </button>
+              </div>
+            </div>
           </div>
 
           {/* KPI Summary Row — Anti-Gravitational Floating Cards */}
@@ -791,15 +722,15 @@ export default function G4PlanDashboard({
                 Timeline vizual (13 săptămâni)
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Glisează orizontal pe mobil sau apasă pe bifă pentru a marca finalizarea.
+                Glisează orizontal pe mobil · Progres calculat calendaristic (Read-Only pentru Observator).
               </p>
             </div>
 
             <div className="-mx-2 flex snap-x snap-mandatory gap-3 overflow-x-auto px-2 pb-2 md:mx-0 md:flex-col md:gap-4 md:overflow-visible md:px-0 md:pb-0">
               {plan.timeline.map((item) => {
-                const isManuallyDone = Boolean(completedWeeks[item.week]);
                 const calendarPct = computeCalendarWeekProgress(plan.meta.startDate, item.week);
-                const progressPct = isManuallyDone ? 100 : calendarPct;
+                const isCalendarDone = calendarPct >= 100;
+                const progressPct = calendarPct;
 
                 return (
                   <div
@@ -808,19 +739,28 @@ export default function G4PlanDashboard({
                   >
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => toggleWeekCompleted(item.week)}
-                          aria-pressed={isManuallyDone}
-                          aria-label={`Marchează săptămâna ${item.week} ca finalizată`}
-                          className={`inline-flex h-11 min-h-[44px] w-11 min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl border transition-colors ${
-                            isManuallyDone
-                              ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-500 dark:bg-emerald-500'
-                              : 'border-slate-300 bg-white text-transparent hover:border-blue-500 dark:border-slate-600 dark:bg-slate-900'
+                        <span
+                          aria-label={
+                            isCalendarDone
+                              ? `Săptămâna ${item.week} încheiată calendaristic`
+                              : calendarPct > 0
+                              ? `Săptămâna ${item.week} în desfășurare`
+                              : `Săptămâna ${item.week} programată`
+                          }
+                          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+                            isCalendarDone
+                              ? 'border-emerald-600/40 bg-emerald-500/15 text-emerald-700 dark:border-emerald-500/40 dark:text-emerald-400'
+                              : calendarPct > 0
+                              ? 'border-[#b88b32]/40 bg-[#e8c574]/15 text-[#8c6419] dark:border-[#e8c574]/40 dark:text-[#e8c574]'
+                              : 'border-slate-300/70 bg-white/60 text-slate-400 dark:border-slate-700 dark:bg-slate-900/60'
                           }`}
                         >
-                          <Check className="h-5 w-5" aria-hidden="true" />
-                        </button>
+                          {isCalendarDone ? (
+                            <Check className="h-4.5 w-4.5" aria-hidden="true" />
+                          ) : (
+                            <Clock className="h-4 w-4" aria-hidden="true" />
+                          )}
+                        </span>
                         <div className="min-w-0">
                           <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                             Săptămâna {item.week}
@@ -839,7 +779,7 @@ export default function G4PlanDashboard({
                     <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
                       <div
                         className={`h-full origin-left rounded-full transition-transform duration-300 ease-out ${
-                          isManuallyDone
+                          isCalendarDone
                             ? 'bg-emerald-600 dark:bg-emerald-500'
                             : 'bg-blue-600 dark:bg-blue-500'
                         }`}
@@ -1443,7 +1383,13 @@ export default function G4PlanDashboard({
           )}
         </motion.section>
 
-        {/* d) DECIZII (Tabel cu checkbox-uri & selector status) */}
+        {/* c.2) MATRICEA DE CONFORMITATE 90 DE ZILE (Read-Only strategic snapshot) */}
+        <ComplianceMatrix90
+          reports={strategicReports}
+          todayIso={todayIso}
+        />
+
+        {/* d) DECIZII DE APROBAT (Read-Only pentru Observator — modificări exclusiv în Admin Panel JWT) */}
         <motion.section
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -1452,106 +1398,63 @@ export default function G4PlanDashboard({
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                Decizii de aprobat
+              <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-[#f8ecc7]">
+                Decizii de aprobat (Read-Only)
               </h2>
               <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                 Aprobate: {decisionCounts.approved} · În așteptare: {decisionCounts.pending} ·
-                Respinse: {decisionCounts.rejected} (deciziile finale aparțin Ionuț / Legal)
+                Respinse: {decisionCounts.rejected} · Modificările necesită autentificare JWT în
+                Admin Panel.
               </p>
             </div>
 
-            {hasLocalDecisionChanges && (
+            {onOpenAdmin && (
               <button
                 type="button"
-                onClick={() => {
-                  setDecisionOverrides({});
-                  recordGlobalAuditAction(
-                    'Resetare decizii',
-                    null,
-                    currentUser,
-                    `${currentUser} a resetat statusurile locale ale deciziilor.`,
-                    'Atenție'
-                  );
-                }}
-                className="inline-flex h-9 min-h-[36px] shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 sm:self-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                onClick={onOpenAdmin}
+                className="frost-glass inline-flex h-11 min-h-[44px] shrink-0 cursor-pointer items-center gap-2 self-start rounded-xl px-4 text-xs font-semibold text-[#785410] transition-colors hover:border-[#b88b32]/50 sm:self-auto dark:text-[#f5df9e]"
               >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Resetează statusurile</span>
+                <span>Editează în Admin Panel</span>
               </button>
             )}
           </div>
 
-          {/* Mobile stacked vertical cards (zero horizontal scroll at 375px) */}
+          {/* Mobile stacked vertical cards (strictly Read-Only) */}
           <div className="space-y-3 md:hidden">
             {effectiveDecisions.map((decision) => {
               const meta = getDecisionStatusMeta(decision.status);
               const StatusIcon = meta.Icon;
-              const isChecked = decision.status === 'approved';
 
               return (
-                <article
-                  key={decision.id}
-                  className="frost-glass rounded-2xl p-4"
-                >
-                  <div className="flex items-start gap-3">
-                    <input
-                      type="checkbox"
-                      checked={isChecked}
-                      onChange={() => toggleDecisionCheckbox(decision.id, decision.status)}
-                      aria-label={`Marchează decizia "${decision.decision}" ca aprobată`}
-                      className="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-slate-300 accent-emerald-600 dark:border-slate-600 dark:accent-emerald-500"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p
-                        className={`text-sm font-semibold text-slate-900 dark:text-slate-100 ${
-                          isChecked ? 'line-through opacity-75' : ''
-                        }`}
-                      >
-                        <span className="mr-1.5 font-mono text-xs text-slate-400">
-                          0{decision.id}
-                        </span>
-                        {decision.decision}
-                      </p>
-                      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        {decision.who} · <span className="font-mono text-xs">{decision.deadline}</span>
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-200/70 pt-3 dark:border-slate-800">
+                <article key={decision.id} className="frost-glass rounded-2xl p-4">
+                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <span className="mr-1.5 font-mono text-xs text-slate-400">
+                      0{decision.id}
+                    </span>
+                    {decision.decision}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    {decision.who} · <span className="font-mono text-xs">{decision.deadline}</span>
+                  </p>
+                  <div className="mt-3 border-t border-slate-900/10 pt-3 dark:border-white/10">
                     <span
                       className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold ${meta.className}`}
                     >
                       <StatusIcon className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{meta.label}</span>
                     </span>
-                    <select
-                      value={decision.status}
-                      onChange={(e) =>
-                        setDecisionStatus(decision.id, e.target.value as DecisionStatus)
-                      }
-                      aria-label={`Schimbă statusul pentru "${decision.decision}"`}
-                      className="h-11 min-h-[44px] cursor-pointer rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-900 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-                    >
-                      <option value="pending">pending</option>
-                      <option value="approved">approved</option>
-                      <option value="rejected">rejected</option>
-                    </select>
                   </div>
                 </article>
               );
             })}
           </div>
 
-          {/* Desktop table */}
+          {/* Desktop table (strictly Read-Only) */}
           <div className="hidden overflow-hidden frost-glass frost-hairline-top rounded-3xl md:block">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[680px] border-collapse text-left">
                 <thead className="border-b border-slate-200/80 bg-slate-50/90 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
                   <tr>
-                    <th scope="col" className="w-14 px-4 py-3.5 text-center">
-                      Bifat
-                    </th>
                     <th scope="col" className="px-4 py-3.5">
                       Decizie
                     </th>
@@ -1570,27 +1473,13 @@ export default function G4PlanDashboard({
                   {effectiveDecisions.map((decision) => {
                     const meta = getDecisionStatusMeta(decision.status);
                     const StatusIcon = meta.Icon;
-                    const isChecked = decision.status === 'approved';
 
                     return (
                       <tr
                         key={decision.id}
                         className="transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/35"
                       >
-                        <td className="px-4 py-3.5 text-center align-middle">
-                          <input
-                            type="checkbox"
-                            checked={isChecked}
-                            onChange={() => toggleDecisionCheckbox(decision.id, decision.status)}
-                            aria-label={`Marchează decizia "${decision.decision}" ca aprobată`}
-                            className="h-4.5 w-4.5 cursor-pointer rounded border-slate-300 accent-emerald-600 dark:border-slate-600 dark:accent-emerald-500"
-                          />
-                        </td>
-                        <td
-                          className={`px-4 py-3.5 font-medium text-slate-900 dark:text-slate-100 ${
-                            isChecked ? 'line-through opacity-75' : ''
-                          }`}
-                        >
+                        <td className="px-4 py-3.5 font-medium text-slate-900 dark:text-slate-100">
                           <span className="mr-2 font-mono text-xs text-slate-400 tabular-nums">
                             0{decision.id}
                           </span>
@@ -1603,26 +1492,12 @@ export default function G4PlanDashboard({
                           {decision.deadline}
                         </td>
                         <td className="px-4 py-3.5 whitespace-nowrap">
-                          <div className="inline-flex items-center gap-2">
-                            <span
-                              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold ${meta.className}`}
-                            >
-                              <StatusIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>{meta.label}</span>
-                            </span>
-                            <select
-                              value={decision.status}
-                              onChange={(e) =>
-                                setDecisionStatus(decision.id, e.target.value as DecisionStatus)
-                              }
-                              aria-label={`Schimbă statusul pentru "${decision.decision}"`}
-                              className="h-8 cursor-pointer rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-700 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
-                            >
-                              <option value="pending">pending</option>
-                              <option value="approved">approved</option>
-                              <option value="rejected">rejected</option>
-                            </select>
-                          </div>
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold ${meta.className}`}
+                          >
+                            <StatusIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{meta.label}</span>
+                          </span>
                         </td>
                       </tr>
                     );
@@ -1783,226 +1658,31 @@ export default function G4PlanDashboard({
           </motion.section>
         )}
 
-        {/* f) LOGICĂ DE SISTEM (Hermes & Admin Panel) */}
-        {plan.system_logic && (
-          <motion.section
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...FADE_TRANSITION, delay: 0.18 }}
-            className="space-y-5"
-          >
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-              <div className="flex items-center gap-2.5">
-                <Terminal className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                  Logică de integrare: Hermes &amp; Admin Panel
-                </h2>
-              </div>
-              <p className="break-all font-mono text-xs text-slate-500 dark:text-slate-400">
-                {plan.system_logic.source_of_truth}
-              </p>
-            </div>
+        {/* Separator vizual clar către spațiul operațional Hermes */}
+        <section className="frost-glass flex flex-col gap-4 rounded-3xl border border-[#22c58b]/25 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold tracking-wide text-emerald-700 dark:text-[#4ce3ad]">
+              Delimitat strict de zona strategică Plan G4
+            </p>
+            <h2 className="mt-1 font-display text-base font-bold text-slate-900 dark:text-white">
+              Ai nevoie de execuție live, comenzi sau jurnal de audit?
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300/80">
+              Toate alertele de risc în timp real, comenzile Hermes (/status, /raport, /risc, /compliance, /urgente),
+              simulatorul de Order Execution și Jurnalul de Audit se află exclusiv în tab-ul Hermes.
+            </p>
+          </div>
+          {onOpenHermes && (
+            <button
+              type="button"
+              onClick={onOpenHermes}
+              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#22c58b]/35 bg-[#22c58b]/12 px-4 text-xs font-semibold whitespace-nowrap text-emerald-800 transition-colors hover:bg-[#22c58b]/22 dark:text-[#4ce3ad]"
+            >
+              Deschide Hermes (Real-Time)
+            </button>
+          )}
+        </section>
 
-            {/* Comenzi Hermes */}
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <div className="rounded-2xl border border-slate-200/80 bg-white/85 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/75">
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
-                  Comenzi Hermes existente
-                </h3>
-                <ul className="mt-3 divide-y divide-slate-200/70 text-sm dark:divide-slate-800">
-                  {plan.system_logic.hermes_commands.existing.map((cmd) => (
-                    <li key={cmd.command} className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-baseline sm:gap-3">
-                      <code className="shrink-0 font-mono text-xs font-semibold text-blue-700 dark:text-blue-400">
-                        {cmd.command}
-                      </code>
-                      <span className="text-xs text-slate-600 dark:text-slate-300">{cmd.purpose}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200/80 bg-white/85 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/75">
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
-                  Comenzi noi administrare plan
-                </h3>
-                <ul className="mt-3 divide-y divide-slate-200/70 text-sm dark:divide-slate-800">
-                  {plan.system_logic.hermes_commands.plan_management.map((cmd) => (
-                    <li key={cmd.command} className="py-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <code className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                          {cmd.command}
-                        </code>
-                        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                          {cmd.auth === 'admin_only' ? 'Doar admin' : 'Observator / Admin'}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{cmd.effect}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Reguli de sistem */}
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-              {plan.system_logic.system_rules.map((rule) => (
-                <article
-                  key={rule.id}
-                  className="rounded-2xl border border-slate-200/80 bg-white/85 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/75"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
-                      {rule.id} · {rule.phase}
-                    </span>
-                    {rule.badge_color === 'yellow' && (
-                      <span className="rounded-md bg-yellow-100 px-2 py-0.5 text-[11px] font-semibold text-yellow-800 dark:bg-amber-500/20 dark:text-amber-300">
-                        Badge galben · {rule.db_record_type || 'Warning'}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="mt-2 font-display text-sm font-bold text-slate-900 dark:text-slate-100">
-                    {rule.name}
-                  </h3>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Trigger: {rule.trigger}
-                  </p>
-                  <ul className="mt-3 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
-                    {rule.actions.map((act, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <CheckCircle
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400"
-                          aria-hidden="true"
-                        />
-                        <span>{act}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-
-            {/* User Stories */}
-            <div className="rounded-2xl border border-slate-200/80 bg-white/85 p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/75">
-              <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">
-                User stories
-              </h3>
-              <div className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-3">
-                {plan.system_logic.user_stories.map((story) => (
-                  <div
-                    key={story.id}
-                    className="rounded-xl border border-slate-200/70 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50"
-                  >
-                    <p className="font-mono text-[11px] font-semibold text-blue-700 dark:text-blue-400">
-                      {story.id} · {story.as_a}
-                    </p>
-                    <p className="mt-1.5 text-xs font-medium text-slate-900 dark:text-slate-100">
-                      {story.i_want}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                      Scop: {story.so_that}
-                    </p>
-                    <ul className="mt-2.5 space-y-1 text-[11px] text-slate-700 dark:text-slate-300">
-                      {story.acceptance_criteria.map((ac, idx) => (
-                        <li key={idx} className="flex items-start gap-1.5">
-                          <span
-                            className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-slate-400 dark:bg-slate-500"
-                            aria-hidden="true"
-                          />
-                          <span>{ac}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Contracte API — stacked cards on mobile, table on md+ */}
-            <div className="space-y-3 md:hidden">
-              {plan.system_logic.api_contracts.map((api) => (
-                <article
-                  key={`${api.method}-${api.endpoint}-m`}
-                  className="frost-glass rounded-2xl p-4"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <code className="break-all font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">
-                      <span className="mr-1.5 font-bold text-blue-700 dark:text-blue-400">
-                        {api.method}
-                      </span>
-                      {api.endpoint}
-                    </code>
-                    <span
-                      className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
-                        api.status === 'implemented'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'
-                          : 'bg-yellow-100 text-yellow-800 dark:bg-amber-500/20 dark:text-amber-300'
-                      }`}
-                    >
-                      {api.status === 'implemented' ? 'Implementat' : 'Planificat VPS'}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">{api.purpose}</p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Auth: {api.auth}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="hidden overflow-hidden frost-glass frost-hairline-top rounded-3xl md:block">
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[700px] border-collapse text-left">
-                  <thead className="border-b border-slate-200/80 bg-slate-50/90 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
-                    <tr>
-                      <th scope="col" className="px-4 py-3">
-                        Endpoint
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        Auth
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        Stare
-                      </th>
-                      <th scope="col" className="px-4 py-3">
-                        Rol
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200/80 text-xs dark:divide-slate-800">
-                    {plan.system_logic.api_contracts.map((api) => (
-                      <tr
-                        key={`${api.method}-${api.endpoint}`}
-                        className="transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/35"
-                      >
-                        <td className="px-4 py-3 font-mono whitespace-nowrap text-slate-900 dark:text-slate-100">
-                          <span className="mr-2 font-bold text-blue-700 dark:text-blue-400">
-                            {api.method}
-                          </span>
-                          {api.endpoint}
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap text-slate-600 dark:text-slate-300">
-                          {api.auth}
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap">
-                          <span
-                            className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
-                              api.status === 'implemented'
-                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'
-                                : 'bg-yellow-100 text-yellow-800 dark:bg-amber-500/20 dark:text-amber-300'
-                            }`}
-                          >
-                            {api.status === 'implemented' ? 'Implementat' : 'Planificat VPS'}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
-                          {api.purpose}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </motion.section>
-        )}
       </div>
     </MotionConfig>
   );

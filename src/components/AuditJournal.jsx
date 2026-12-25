@@ -126,6 +126,19 @@ function downloadSingleEntry(entry) {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * @param {object} props
+ * @param {Array<Record<string, unknown>>} [props.entries]
+ * @param {(entry: Record<string, unknown>) => void} [props.onAddEntry]
+ * @param {(entry: Record<string, unknown>) => void} [props.onDeleteEntry]
+ * @param {(entry: Record<string, unknown>) => void} [props.onExportEntry]
+ * @param {() => void} [props.onExportCsv]
+ * @param {() => void} [props.onExportSnapshotJson]
+ * @param {(event: unknown) => void} [props.onImportSnapshotFile]
+ * @param {string} [props.importFeedback]
+ * @param {Record<string, unknown> | null} [props.prefillDraft]
+ * @param {string} [props.currentUser]
+ */
 export default function AuditJournal({
   entries: externalEntries,
   onAddEntry,

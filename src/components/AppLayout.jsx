@@ -15,7 +15,7 @@ import MoreDrawer from './MoreDrawer';
 import TabSkeleton from './TabSkeleton';
 import AmbientBackground from './antigravity/AmbientBackground';
 import MagneticButton from './antigravity/MagneticButton';
-import { PRIMARY_NAV_TABS, getTabDefinition } from './navigationConfig';
+import { ALL_WORKSPACE_TABS, PRIMARY_NAV_TABS, getTabDefinition } from './navigationConfig';
 import {
   SESSION_UNLOCK_KEY,
   SESSION_USER_KEY,
@@ -27,7 +27,7 @@ import {
 const Plan90Dashboard = lazy(() => import('./Plan90Dashboard'));
 const G4PlanDashboard = lazy(() => import('./G4PlanDashboard'));
 const G4PlanAdmin = lazy(() => import('./G4PlanAdmin'));
-const HermesRiskWidget = lazy(() => import('./HermesRiskWidget'));
+const HermesWorkspace = lazy(() => import('./HermesWorkspace'));
 const TradingCategoryTab = lazy(() => import('./tabs/TradingCategoryTab'));
 const AnalysisCategoryTab = lazy(() => import('./tabs/AnalysisCategoryTab'));
 const CommercialCategoryTab = lazy(() => import('./tabs/CommercialCategoryTab'));
@@ -83,10 +83,34 @@ const COMMERCIAL_TAB_IDS = new Set([
   'profile',
 ]);
 
+function getInitialTabFromPath() {
+  if (typeof window === 'undefined') return 'prezentare';
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/trading' || path === '/signals') return 'signals';
+  if (path === '/plan-g4' || path === '/strategic') return 'strategic';
+  const slug = path.slice(1);
+  if (slug && ALL_WORKSPACE_TABS.some((tab) => tab.id === slug)) return slug;
+  return 'prezentare';
+}
+
+function getPathForTab(tabId) {
+  switch (tabId) {
+    case 'prezentare':
+      return '/';
+    case 'signals':
+    case 'trading':
+      return '/signals';
+    case 'strategic':
+      return '/plan-g4';
+    default:
+      return `/${tabId}`;
+  }
+}
+
 export default function AppLayout() {
   const [isAuthenticated, setIsAuthenticated] = useState(getInitialAuth);
   const [currentUser, setCurrentUser] = useState(() => readSessionUser() || 'User 1');
-  const [activeTab, setActiveTab] = useState('prezentare');
+  const [activeTab, setActiveTab] = useState(getInitialTabFromPath);
   const [strategicMode, setStrategicMode] = useState('view');
   const [openNewReportSignal, setOpenNewReportSignal] = useState(0);
   const [refreshSignal, setRefreshSignal] = useState(0);
@@ -106,9 +130,28 @@ export default function AppLayout() {
     }
   }, [isDark]);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onPopState = () => {
+      setActiveTab(getInitialTabFromPath());
+    };
+    window.addEventListener('popstate', onPopState);
+    if (window.location.pathname === '/trading') {
+      window.history.replaceState({}, '', '/signals');
+    }
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   const handleSelectTab = (tabId) => {
-    setActiveTab(tabId);
+    const normalizedTab = tabId === 'trading' ? 'signals' : tabId;
+    setActiveTab(normalizedTab);
     setFilterOpen(false);
+    if (typeof window !== 'undefined') {
+      const nextPath = getPathForTab(normalizedTab);
+      if (window.location.pathname !== nextPath) {
+        window.history.pushState({}, '', nextPath);
+      }
+    }
   };
 
   const handleAuthenticated = (matchedUser) => {
@@ -151,7 +194,10 @@ export default function AppLayout() {
     if (activeTab === 'strategic') {
       return (
         <div>
-          <div className="mx-auto flex max-w-7xl justify-end px-4 pt-4 md:px-8 md:pt-6">
+          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 pt-4 sm:flex-row sm:items-center sm:justify-between md:px-8 md:pt-6">
+            <p className="text-xs font-medium text-slate-500 dark:text-[#e8c574]/80">
+              Spațiu strategic &amp; administrativ · Observator Read-Only · Modificări prin JWT
+            </p>
             <div
               role="tablist"
               aria-label="Mod afișare Plan G4"
@@ -192,17 +238,22 @@ export default function AppLayout() {
               key={`plan-${refreshSignal}`}
               externalIsDark={isDark}
               currentUser={currentUser}
+              onOpenAdmin={() => setStrategicMode('admin')}
+              onOpenHermes={() => handleSelectTab('hermes')}
             />
           )}
         </div>
       );
     }
 
-    if (activeTab === 'hermes') {
+    if (activeTab === 'hermes' || activeTab === 'audit') {
       return (
-        <div className="mx-auto max-w-4xl p-4 pb-28 md:p-8">
-          <HermesRiskWidget key={`hermes-${refreshSignal}`} />
-        </div>
+        <HermesWorkspace
+          key={`${activeTab}-${refreshSignal}`}
+          currentUser={currentUser}
+          initialFocus={activeTab === 'audit' ? 'audit' : 'command'}
+          onOpenPlanG4={() => handleSelectTab('strategic')}
+        />
       );
     }
 

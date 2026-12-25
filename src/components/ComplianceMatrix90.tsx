@@ -9,7 +9,7 @@ import {
 interface ComplianceMatrix90Props {
   reports: UnifiedDailyReport[];
   todayIso: string;
-  onSelectDay: (dayNumber: number) => void;
+  onSelectDay?: (dayNumber: number) => void;
 }
 
 export function ComplianceMatrix90({
@@ -90,7 +90,9 @@ export function ComplianceMatrix90({
             Matrice de conformitate zilnică (90 zile lucrătoare)
           </h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            Stare reală a raportărilor pe fiecare zi din Planul G4 (click pe o zi pentru a depune raport).
+            {onSelectDay
+              ? 'Stare reală a raportărilor pe fiecare zi din Planul G4 (click pe o zi pentru a depune raport).'
+              : 'Vizualizare strategică Read-Only a stării raportărilor pe cele 90 de zile lucrătoare din Planul G4.'}
           </p>
         </div>
 
@@ -128,12 +130,25 @@ export function ComplianceMatrix90({
               <div className="grid grid-cols-10 gap-1.5 sm:grid-cols-[repeat(15,minmax(0,1fr))]">
                 {daysInStage.map((wd) => {
                   const meta = getCellStyle(wd);
+                  const titleText = `Ziua ${wd.dayNumber} · ${wd.displayDate} (${wd.weekdayLabel}) — ${meta.stateLabel}${meta.count > 0 ? ` (${meta.count})` : ''}`;
+                  if (!onSelectDay) {
+                    return (
+                      <div
+                        key={wd.dayNumber}
+                        title={titleText}
+                        aria-label={`Ziua ${wd.dayNumber}, ${wd.displayDate}, ${meta.stateLabel}`}
+                        className={`flex h-7 items-center justify-center rounded-md font-mono text-[10px] font-medium tabular-nums ${meta.className}`}
+                      >
+                        {wd.dayNumber}
+                      </div>
+                    );
+                  }
                   return (
                     <button
                       key={wd.dayNumber}
                       type="button"
                       onClick={() => onSelectDay(wd.dayNumber)}
-                      title={`Ziua ${wd.dayNumber} · ${wd.displayDate} (${wd.weekdayLabel}) — ${meta.stateLabel}${meta.count > 0 ? ` (${meta.count})` : ''}`}
+                      title={titleText}
                       aria-label={`Ziua ${wd.dayNumber}, ${wd.displayDate}, ${meta.stateLabel}`}
                       className={`flex h-7 items-center justify-center rounded-md font-mono text-[10px] font-medium tabular-nums transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 cursor-pointer ${meta.className}`}
                     >

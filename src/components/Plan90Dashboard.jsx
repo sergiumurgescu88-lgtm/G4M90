@@ -39,12 +39,7 @@ import {
   getElapsedWorkingDays,
   getTodayIso,
 } from '../data/planG4';
-import AuditJournal from './AuditJournal';
-import { ComplianceMatrix90 } from './ComplianceMatrix90';
 import DailyReportModule from './DailyReportModule';
-import DocumentAnalyzer from './DocumentAnalyzer';
-import HermesCronMap from './HermesCronMap';
-import HermesRiskWidget from './HermesRiskWidget';
 import { ReportModal } from './ReportModal';
 import { AUDIT_UPDATED_EVENT } from '../data/users';
 
@@ -1589,12 +1584,24 @@ export default function Plan90Dashboard({
                 </div>
               </section>
 
-              {/* Prop-Firm-Grade Compliance Matrix (90 real working days) */}
-              <ComplianceMatrix90
-                reports={reports}
-                todayIso={todayIso}
-                onSelectDay={(dayNumber) => openNewReportModalForDay(dayNumber)}
-              />
+              {/* Referință către Matricea de Conformitate mutată în tab-ul Plan G4 (Strategic) */}
+              <section className="frost-glass frost-hairline-top flex flex-col gap-3 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h2 className="font-display text-base font-semibold text-slate-900 dark:text-[#f8ecc7]">
+                    Matricea de conformitate zilnică (90 zile)
+                  </h2>
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    Centralizată în tab-ul strategic Plan G4 (Read-Only) pentru a separa planificarea de execuția zilnică Hermes.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('strategic')}
+                  className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#b88b32]/35 bg-[#e8c574]/12 px-4 text-xs font-semibold whitespace-nowrap text-[#785410] transition-colors hover:bg-[#e8c574]/22 dark:border-[#e8c574]/35 dark:text-[#f5df9e]"
+                >
+                  Deschide Plan G4
+                </button>
+              </section>
 
               {/* Real Department Dependencies Summary (0 initially, zero fake data) */}
               <section className="frost-glass frost-hairline-top rounded-3xl p-6">
@@ -1657,42 +1664,6 @@ export default function Plan90Dashboard({
             />
           )}
 
-          {activeTab === 'audit' && (
-            <div className="flex flex-col gap-6">
-              <div className="flex flex-col gap-6 md:grid md:grid-cols-12 md:items-start">
-                <div className="flex flex-col gap-6 md:col-span-7">
-                  <DocumentAnalyzer onConvertToAuditNote={setAuditDraft} />
-                  <AuditJournal
-                    entries={auditEntries}
-                    onAddEntry={handleAddAuditEntry}
-                    onDeleteEntry={handleDeleteAuditEntry}
-                    onExportCsv={handleExportAuditCsv}
-                    onExportSnapshotJson={handleExportSnapshotJson}
-                    onImportSnapshotFile={handleImportSnapshotFile}
-                    importFeedback={importFeedback}
-                    prefillDraft={auditDraft}
-                    currentUser={currentUser}
-                  />
-                </div>
-
-                <div className="md:sticky md:top-24 md:col-span-5">
-                  <HermesRiskWidget
-                    totalProgress={totalZileParcurse}
-                    totalDays={PLAN_META.totalZile}
-                    reportsCount={reports.length}
-                    auditCount={auditEntries.length}
-                    blockedCount={reports.filter((r) => r.status === 'Blocked').length}
-                    currentDay={`Ziua ${elapsedTotal > 0 ? elapsedTotal : 1} · ${
-                      currentWorkingDay ? currentWorkingDay.displayDate : PLAN_META.displayStart
-                    }`}
-                    onProposeAuditNote={setAuditDraft}
-                  />
-                </div>
-              </div>
-
-              <HermesCronMap />
-            </div>
-          )}
         </main>
 
         <ReportModal

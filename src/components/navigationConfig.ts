@@ -6,7 +6,6 @@ import {
   Bot,
   Brain,
   Calendar,
-  CandlestickChart,
   CreditCard,
   FileText,
   GraduationCap,
@@ -56,17 +55,6 @@ export const PRIMARY_NAV_TABS: WorkspaceTabDef[] = [
     description: 'Prezentare generală Plan G4 & KPI',
   },
   {
-    id: 'trading',
-    label: 'Trading',
-    shortLabel: 'Trading',
-    category: 'trading',
-    skeleton: 'trading',
-    Icon: CandlestickChart,
-    hasRefresh: true,
-    hasFilter: true,
-    description: 'Grafic GC=F, Order Book și comenzi',
-  },
-  {
     id: 'strategic',
     label: 'Plan G4',
     shortLabel: 'Plan G4',
@@ -75,7 +63,7 @@ export const PRIMARY_NAV_TABS: WorkspaceTabDef[] = [
     Icon: Target,
     hasRefresh: true,
     hasFilter: false,
-    description: 'Strategie 90 zile, WikiFX și decizii',
+    description: 'Strategic & Read-Only: Timeline 90z, conformitate, buget, WikiFX, decizii (JWT) și riscuri',
   },
   {
     id: 'hermes',
@@ -86,7 +74,7 @@ export const PRIMARY_NAV_TABS: WorkspaceTabDef[] = [
     Icon: Bot,
     hasRefresh: true,
     hasFilter: false,
-    description: 'Orchestrator Telegram & comenzi plan',
+    description: 'Operațional & Real-Time: comenzi, alerte risc, simulator execuție și jurnal audit',
   },
   {
     id: 'profile',
@@ -99,6 +87,17 @@ export const PRIMARY_NAV_TABS: WorkspaceTabDef[] = [
     hasFilter: false,
     description: 'Cont, rol și preferințe aplicație',
   },
+  {
+    id: 'signals',
+    label: 'Signals',
+    shortLabel: 'Signals',
+    category: 'trading',
+    skeleton: 'trading',
+    Icon: Signal,
+    hasRefresh: true,
+    hasFilter: true,
+    description: 'Grafic GC=F, Order Book, semnale și comenzi',
+  },
 ];
 
 /**
@@ -107,16 +106,6 @@ export const PRIMARY_NAV_TABS: WorkspaceTabDef[] = [
  */
 export const MORE_DRAWER_TABS: WorkspaceTabDef[] = [
   // Trading category
-  {
-    id: 'signals',
-    label: 'Signals',
-    category: 'trading',
-    skeleton: 'trading',
-    Icon: Signal,
-    hasRefresh: true,
-    hasFilter: true,
-    description: 'Semnale active și alerte de piață',
-  },
   {
     id: 'copy-trading',
     label: 'Copy Trading',
@@ -293,13 +282,13 @@ export const MORE_DRAWER_TABS: WorkspaceTabDef[] = [
   },
   {
     id: 'audit',
-    label: 'Audit',
+    label: 'Audit (Hermes)',
     category: 'core',
     skeleton: 'default',
     Icon: ShieldAlert,
     hasRefresh: true,
     hasFilter: true,
-    description: 'Jurnal conformitate și alerte',
+    description: 'Deschide Jurnalul de Audit live din Hermes',
   },
 ];
 
