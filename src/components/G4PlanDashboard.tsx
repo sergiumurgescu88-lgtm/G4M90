@@ -217,22 +217,16 @@ interface TCMemorandum {
 }
 
 
-interface TCVulnerability {
-  id: number; name: string; status_g4: string; industry_standard: string; impact: string; proposed_clause: string;
+interface AuditLag {
+  id: number; name: string; priority: string; impact: string; solution: string; status: string; alert?: boolean;
 }
-interface TCFlag {
-  id: number; name: string; description: string; correlation: string;
+interface AuditDepartment {
+  name: string; icon: string; color: string; critical: number; major: number; minor: number; lags: AuditLag[];
 }
-interface TCPhase {
-  duration: string; cost: string; impact: string; action: string;
-}
-interface TCMemorandum {
-  metadata: { author: string; role: string; date: string; classification: string; };
-  executive_summary: string;
-  vulnerabilities: TCVulnerability[];
-  technical_flags: TCFlag[];
-  strategic_alignment: { smb_capital: string; jeff_holden: string; industry_data: string; };
-  implementation_roadmap: { phase_1: TCPhase; phase_2: TCPhase; phase_3: TCPhase; };
+interface DeepResearchAudit {
+  metadata: { date: string; method: string; sources: string[]; };
+  summary: { total_lags: number; critical: number; major: number; minor: number; top_priority: string; };
+  departments: AuditDepartment[];
 }
 
 interface DecisionItem {
@@ -301,7 +295,7 @@ interface G4PlanData {
   budget: BudgetData;
   decisions: DecisionItem[];
   tc_audit_memorandum?: TCMemorandum;
-  tc_audit_memorandum?: TCMemorandum;
+  deep_research_audit?: DeepResearchAudit;
   marketing_entity_plan?: MarketingEntityPlan;
 }
 
@@ -425,6 +419,7 @@ export default function G4PlanDashboard({
 
   const [expandedVuln, setExpandedVuln] = useState<number | null>(null);
   const [copiedId, setCopiedId] = useState<number | null>(null);
+  const [expandedDept, setExpandedDept] = useState<number | null>(null);
   const copyClause = (id: number, text: string) => {
     navigator.clipboard.writeText(text).then(() => { setCopiedId(id); setTimeout(() => setCopiedId(null), 2000); });
   };
@@ -1725,6 +1720,101 @@ export default function G4PlanDashboard({
                   <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">{plan.tc_audit_memorandum.implementation_roadmap.phase_3.action}</p>
                 </div>
               </div>
+            </div>
+          </motion.section>
+        )}
+
+                {/* h) DEEP RESEARCH AUDIT — LAGURI PE DEPARTAMENTE */}
+        {plan.deep_research_audit && (
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ...FADE_TRANSITION, delay: 0.20 }} className="space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-500">
+                <Target className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Deep Research Audit — Laguri pe Departamente</h2>
+                <p className="text-xs text-slate-500">Analiză web + competitor research · {plan.deep_research_audit.metadata.date}</p>
+              </div>
+            </div>
+            <article className="frost-glass rounded-2xl border-l-4 border-purple-500 bg-gradient-to-r from-purple-500/5 to-transparent p-5">
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                <div className="rounded-xl bg-slate-100 p-3 text-center dark:bg-slate-800/50">
+                  <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{plan.deep_research_audit.summary.total_lags}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">Total Laguri</p>
+                </div>
+                <div className="rounded-xl bg-red-100 p-3 text-center dark:bg-red-900/30">
+                  <p className="text-2xl font-bold text-red-700 dark:text-red-300">{plan.deep_research_audit.summary.critical}</p>
+                  <p className="text-xs text-red-600 dark:text-red-400">Critice 🔴</p>
+                </div>
+                <div className="rounded-xl bg-amber-100 p-3 text-center dark:bg-amber-900/30">
+                  <p className="text-2xl font-bold text-amber-700 dark:text-amber-300">{plan.deep_research_audit.summary.major}</p>
+                  <p className="text-xs text-amber-600 dark:text-amber-400">Majore 🟡</p>
+                </div>
+                <div className="rounded-xl bg-emerald-100 p-3 text-center dark:bg-emerald-900/30">
+                  <p className="text-2xl font-bold text-emerald-700 dark:text-emerald-300">{plan.deep_research_audit.summary.minor}</p>
+                  <p className="text-xs text-emerald-600 dark:text-emerald-400">Minore 🟢</p>
+                </div>
+              </div>
+              <p className="mt-3 text-sm font-medium text-purple-700 dark:text-purple-300">🎯 Prioritate top: {plan.deep_research_audit.summary.top_priority}</p>
+            </article>
+            <div className="grid gap-4 md:grid-cols-2">
+              {plan.deep_research_audit.departments.map((dept, idx) => (
+                <article key={dept.name} className="frost-glass overflow-hidden rounded-2xl border border-slate-200/80 transition-all hover:border-purple-300 dark:border-slate-800 dark:hover:border-purple-500/50">
+                  <button onClick={() => setExpandedDept(expandedDept === idx ? null : idx)} className="flex w-full items-center justify-between gap-3 p-4 text-left">
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl">{dept.icon}</span>
+                      <div>
+                        <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{dept.name}</p>
+                        <div className="flex gap-1.5 text-xs">
+                          <span className="rounded bg-red-100 px-1.5 py-0.5 font-medium text-red-700 dark:bg-red-900/30 dark:text-red-300">{dept.critical}C</span>
+                          <span className="rounded bg-amber-100 px-1.5 py-0.5 font-medium text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">{dept.major}M</span>
+                          <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">{dept.minor}m</span>
+                        </div>
+                      </div>
+                    </div>
+                    <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform ${expandedDept === idx ? 'rotate-180' : ''}`} />
+                  </button>
+                  {expandedDept === idx && (
+                    <div className="border-t border-slate-200 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-900/30">
+                      <div className="space-y-2">
+                        {dept.lags.map((lag) => {
+                          const priorityColors: Record<string, string> = {
+                            critical: 'border-red-500 bg-red-50 dark:bg-red-950/30',
+                            major: 'border-amber-500 bg-amber-50 dark:bg-amber-950/30',
+                            minor: 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30'
+                          };
+                          const priorityLabels: Record<string, string> = {
+                            critical: '🔴 CRITIC',
+                            major: '🟡 MAJOR',
+                            minor: '🟢 MINOR'
+                          };
+                          const color = priorityColors[lag.priority] || priorityColors.minor;
+                          const label = priorityLabels[lag.priority] || '🟢 MINOR';
+                          return (
+                            <div key={lag.id} className={`rounded-lg border-l-4 p-3 ${color}`}>
+                              <div className="flex items-start justify-between gap-2">
+                                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                                  {lag.alert && '🚨 '}{lag.name}
+                                </p>
+                                <span className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-white/60 dark:bg-slate-800/60">
+                                  {label}
+                                </span>
+                              </div>
+                              <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">💥 {lag.impact}</p>
+                              <p className="mt-1 text-[11px] text-slate-700 dark:text-slate-300">✅ {lag.solution}</p>
+                              <div className="mt-1.5 flex items-center gap-2">
+                                <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${lag.status === 'in_progress' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' : lag.status === 'done' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' : 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-400'}`}>
+                                  {lag.status === 'in_progress' ? '⏳ În lucru' : lag.status === 'done' ? '✅ Gata' : '⏸️ De făcut'}
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </article>
+              ))}
             </div>
           </motion.section>
         )}

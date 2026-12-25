@@ -1835,7 +1835,7 @@ Dacă nu există rezultate concludente sau actualizări recente clare, mențione
         data = { urgencies };
       }
       else if (cmd === "/help") {
-        responseText = `🤖 COMENZI HERMES ORCHESTRATOR:\n- /status (Stare generală & Health Check)\n- /raport (Acțiuni zilnice)\n- /risc (Matricea de riscuri)\n- /compliance (Urgențe critice)\n- /urgente (Toate urgențele)\n- /tcaudit (Rezumat Memorandum T&C)\n- /clauze (Clauze juridice propuse)\n- /flags (Flag-uri tehnice pentru Dev)\n- /roadmap (Roadmap 3 Faze)\n- /benchmark (G4 vs. FundingPips/FTMO)\n- /smbcapital (Aliniere strategică)\n- /help (Această listă)`;
+        responseText = `🤖 COMENZI HERMES ORCHESTRATOR:\n- /status (Stare generală & Health Check)\n- /raport (Acțiuni zilnice)\n- /risc (Matricea de riscuri)\n- /compliance (Urgențe critice)\n- /urgente (Toate urgențele)\n- /tcaudit (Rezumat Memorandum T&C)\n- /clauze (Clauze juridice propuse)\n- /flags (Flag-uri tehnice pentru Dev)\n- /roadmap (Roadmap 3 Faze)\n- /benchmark (G4 vs. FundingPips/FTMO)\n- /smbcapital (Aliniere strategică)\n- /audit (Deep Research Audit - 32 laguri)\n- /lags <dept> (Detalii laguri: it/marketing/legal/support/product/financiar)\n- /help (Această listă)`;
         data = { commands: ["/status", "/raport", "/risc", "/compliance", "/urgente", "/help"] };
       }
 
@@ -1869,6 +1869,58 @@ Dacă nu există rezultate concludente sau actualizări recente clare, mențione
         const align = plan.tc_audit_memorandum.strategic_alignment;
         responseText = `🎯 ALINIERE STRATEGICĂ (Standarde de Elită):\n\n🏢 SMB Capital (Mike Bellafiore):\n${align.smb_capital}\n\n📈 Jeff Holden (Thesis-Driven Stops):\n${align.jeff_holden}\n\n📊 Date Industrie ($250k+ Payouts):\n${align.industry_data}`;
         data = { alignment: align };
+      }
+
+
+      else if (cmd === "/audit") {
+        const audit = plan.deep_research_audit;
+        if (!audit) {
+          responseText = "⚠️ Nu există audit disponibil.";
+        } else {
+          const depts = audit.departments.map((d: any) => `📌 ${d.icon} ${d.name}: ${d.lags.length} laguri (${d.critical}C/${d.major}M/${d.minor}m)`).join('\n');
+          responseText = `🔍 DEEP RESEARCH AUDIT (${audit.metadata.date}):\n\n📊 TOTAL: ${audit.summary.total_lags} laguri\n🔴 Critice: ${audit.summary.critical}\n🟡 Majore: ${audit.summary.major}\n🟢 Minore: ${audit.summary.minor}\n\n🎯 Prioritate: ${audit.summary.top_priority}\n\nDEPARTAMENTE:\n${depts}\n\n💡 Folosește /lags <departament> pentru detalii (it, marketing, legal, support, product, financiar)`;
+          data = { audit: audit.summary, departments: audit.departments };
+        }
+      }
+      else if (cmd.startsWith("/lags")) {
+        const audit = plan.deep_research_audit;
+        if (!audit) {
+          responseText = "⚠️ Nu există audit disponibil.";
+        } else {
+          const filter = cmd.replace("/lags", "").trim().toLowerCase();
+          let filteredDepts = audit.departments;
+          
+          if (filter && filter !== "all") {
+            const deptMap: Record<string, string> = {
+              "it": "IT / Tehnic",
+              "marketing": "Marketing / SEO",
+              "legal": "Legal / Compliance",
+              "support": "Support",
+              "product": "Product",
+              "financiar": "Financiar",
+              "risk": "Financiar"
+            };
+            const deptName = deptMap[filter];
+            if (deptName) {
+              filteredDepts = audit.departments.filter((d: any) => d.name.includes(deptName.split(" ")[0]));
+            }
+          }
+          
+          if (filteredDepts.length === 0) {
+            responseText = `⚠️ Departament necunoscut. Folosește: it, marketing, legal, support, product, financiar`;
+          } else {
+            const deptDetails = filteredDepts.map((d: any) => {
+              const lagsList = d.lags.map((l: any) => {
+                const icon = l.priority === "critical" ? "🔴" : l.priority === "major" ? "🟡" : "🟢";
+                const alert = l.alert ? " 🚨" : "";
+                return `  ${icon} #${l.id} ${l.name}${alert}\n     💥 ${l.impact}\n     ✅ ${l.solution}`;
+              }).join('\n');
+              return `📌 ${d.icon} ${d.name} (${d.critical}C/${d.major}M/${d.minor}m):\n${lagsList}`;
+            }).join('\n\n');
+            responseText = `🔍 LAGURI DETALIATE:\n\n${deptDetails}`;
+            data = { departments: filteredDepts };
+          }
+        }
       }
 
       else {

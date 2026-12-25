@@ -1275,5 +1275,346 @@
         "action": "Compliance Interview + dashboard avansat monitorizare risc"
       }
     }
+  },
+  "deep_research_audit": {
+    "metadata": {
+      "date": "2026-12-26",
+      "method": "Web research + competitor analysis",
+      "sources": [
+        "Trustpilot",
+        "WikiFX",
+        "ForexPeaceArmy",
+        "Google AI Overview",
+        "App Store",
+        "PropFirmProof",
+        "Companies House"
+      ]
+    },
+    "summary": {
+      "total_lags": 32,
+      "critical": 8,
+      "major": 16,
+      "minor": 8,
+      "top_priority": "Investigație retrageri blocate + Entity Repair"
+    },
+    "departments": [
+      {
+        "name": "IT / Tehnic",
+        "icon": "💻",
+        "color": "blue",
+        "critical": 1,
+        "major": 3,
+        "minor": 3,
+        "lags": [
+          {
+            "id": 1,
+            "name": "Favicon lipsă pe g4trade.com și g4markets.com",
+            "priority": "minor",
+            "impact": "Brand slab în browser",
+            "solution": "Adăugat deja pe g4trade.online — trebuie pus și pe celelalte 2 domenii",
+            "status": "in_progress"
+          },
+          {
+            "id": 2,
+            "name": "Schema.org lipsă pe ambele site-uri",
+            "priority": "major",
+            "impact": "Google nu înțelege ce sunt",
+            "solution": "Adăugare Organization + FinancialService schema",
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "name": "Fără Google Search Console verificat",
+            "priority": "major",
+            "impact": "Nu știm ce vede Google",
+            "solution": "Verificare imediată pe ambele domenii",
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "name": "Fără Google Business Profile",
+            "priority": "major",
+            "impact": "Lipsă local SEO",
+            "solution": "Creare profil pentru G4Markets",
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "name": "Viteza site-ului necunoscută",
+            "priority": "minor",
+            "impact": "SEO + UX",
+            "solution": "Test PageSpeed Insights",
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "name": "Mobile responsiveness necunoscut",
+            "priority": "minor",
+            "impact": "60%+ trafic mobile",
+            "solution": "Test responsive design",
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "name": "SSL Certificate — expirare necunoscută",
+            "priority": "minor",
+            "impact": "Security + SEO",
+            "solution": "Verificare expiry date",
+            "status": "pending"
+          }
+        ]
+      },
+      {
+        "name": "Marketing / SEO",
+        "icon": "📢",
+        "color": "purple",
+        "critical": 2,
+        "major": 3,
+        "minor": 2,
+        "lags": [
+          {
+            "id": 1,
+            "name": "Confuzie Google AI Overview (site vietnamez de jocuri)",
+            "priority": "critical",
+            "impact": "Clienții cred că ești site de jocuri",
+            "solution": "Entity Repair (planul de 30 zile)",
+            "status": "in_progress"
+          },
+          {
+            "id": 2,
+            "name": "Doar 7 review-uri Trustpilot",
+            "priority": "critical",
+            "impact": "Social proof slab",
+            "solution": "Campanie colectare review-uri (țintă: 200 în 90 zile)",
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "name": "WikiFX scor 1.33 / 1.71",
+            "priority": "major",
+            "impact": "Reputație slabă",
+            "solution": "Plan WikiFX din Planul G4 (țintă 4.0)",
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "name": "Fără prezență social media activă",
+            "priority": "major",
+            "impact": "Zero brand awareness",
+            "solution": "TikTok, IG, FB, YouTube (planul Blotato)",
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "name": "Fără blog/conținut SEO",
+            "priority": "major",
+            "impact": "Zero trafic organic",
+            "solution": "Blog cu articole despre trading, risk management",
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "name": "Fără email marketing",
+            "priority": "minor",
+            "impact": "Zero retenție",
+            "solution": "Newsletter săptămânal cu market analysis",
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "name": "Fără affiliate program",
+            "priority": "minor",
+            "impact": "Lipsă growth channel",
+            "solution": "Program de referal cu comisioane",
+            "status": "pending"
+          }
+        ]
+      },
+      {
+        "name": "Legal / Compliance",
+        "icon": "⚖️",
+        "color": "red",
+        "critical": 2,
+        "major": 2,
+        "minor": 1,
+        "lags": [
+          {
+            "id": 1,
+            "name": "T&C cu 6 vulnerabilități (Memorandum)",
+            "priority": "critical",
+            "impact": "Risc exploatare",
+            "solution": "Integrat în Planul G4 — Faza 1: 0-30 zile",
+            "status": "in_progress"
+          },
+          {
+            "id": 2,
+            "name": "Licență Anjouan Offshore (g4trade.com)",
+            "priority": "critical",
+            "impact": "Percepție offshore",
+            "solution": "Transparență totală despre reglementare",
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "name": "Fără pagină Legal clară",
+            "priority": "major",
+            "impact": "Confuzie clienți",
+            "solution": "Pagină dedicată T&C, Privacy, Risk Disclosure",
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "name": "Fără KYC/AML vizibil",
+            "priority": "major",
+            "impact": "Risc compliance",
+            "solution": "Pagină dedicată procesului KYC",
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "name": "Fără Risk Warning vizibil",
+            "priority": "minor",
+            "impact": "Risc legal",
+            "solution": "Banner obligatoriu pe toate paginile",
+            "status": "pending"
+          }
+        ]
+      },
+      {
+        "name": "Support / Customer Service",
+        "icon": "🎧",
+        "color": "amber",
+        "critical": 2,
+        "major": 2,
+        "minor": 1,
+        "lags": [
+          {
+            "id": 1,
+            "name": "Investitor vietnamez cu retrageri blocate",
+            "priority": "critical",
+            "impact": "Reputație distrusă",
+            "solution": "Investigație URGENTĂ — dacă e adevărat, e critic",
+            "status": "pending",
+            "alert": true
+          },
+          {
+            "id": 2,
+            "name": "Agent Readiness 3/100 (F)",
+            "priority": "critical",
+            "impact": "Suport slab",
+            "solution": "Training echipă suport + chatbot AI",
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "name": "Fără live chat pe site",
+            "priority": "major",
+            "impact": "Ratare conversii",
+            "solution": "Implementare Tawk.to (gratuit)",
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "name": "Fără FAQ detaliată",
+            "priority": "major",
+            "impact": "Tickete repetitive",
+            "solution": "FAQ cu 50+ întrebări frecvente",
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "name": "Fără sistem de tickete vizibil",
+            "priority": "minor",
+            "impact": "Clienți frustrați",
+            "solution": "Portal suport dedicat",
+            "status": "pending"
+          }
+        ]
+      },
+      {
+        "name": "Product / Trading",
+        "icon": "📊",
+        "color": "emerald",
+        "critical": 0,
+        "major": 4,
+        "minor": 1,
+        "lags": [
+          {
+            "id": 1,
+            "name": "g4trade.online nu e conectat la g4trade.com",
+            "priority": "major",
+            "impact": "Confuzie brand",
+            "solution": "Clarificare relație: g4markets.com → g4trade.com → g4trade.online",
+            "status": "pending"
+          },
+          {
+            "id": 2,
+            "name": "Fără demo account vizibil",
+            "priority": "major",
+            "impact": "Bariere intrare",
+            "solution": "Demo gratuit cu $10,000 virtual",
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "name": "Fără calculator de risc",
+            "priority": "major",
+            "impact": "Traderi novici pierd",
+            "solution": "Calculator integrat în dashboard",
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "name": "Fără educație trading",
+            "priority": "major",
+            "impact": "Ratare retenție",
+            "solution": "Secțiune Academy cu video-uri + articole",
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "name": "Fără competiții trading",
+            "priority": "minor",
+            "impact": "Lipsă engagement",
+            "solution": "Competiții lunare cu premii",
+            "status": "pending"
+          }
+        ]
+      },
+      {
+        "name": "Financiar / Risc",
+        "icon": "💰",
+        "color": "rose",
+        "critical": 1,
+        "major": 2,
+        "minor": 0,
+        "lags": [
+          {
+            "id": 1,
+            "name": "Fără segregare conturi clienți vizibilă",
+            "priority": "critical",
+            "impact": "Risc trust",
+            "solution": "Certificat de segregare conturi",
+            "status": "pending"
+          },
+          {
+            "id": 2,
+            "name": "Fără insurance fund vizibil",
+            "priority": "major",
+            "impact": "Risc systemic",
+            "solution": "Pagină Safety of Funds",
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "name": "Fără audit financiar public",
+            "priority": "major",
+            "impact": "Lipsă transparență",
+            "solution": "Audit anual de firmă independentă",
+            "status": "pending"
+          }
+        ]
+      }
+    ]
   }
 }
