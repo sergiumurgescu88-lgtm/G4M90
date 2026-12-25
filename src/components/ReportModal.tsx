@@ -19,6 +19,7 @@ interface ReportModalProps {
   ) => void;
   defaultDayNumber: number;
   editingReport?: UnifiedDailyReport | null;
+  currentUser?: string;
 }
 
 export function ReportModal({
@@ -27,6 +28,7 @@ export function ReportModal({
   onSave,
   defaultDayNumber,
   editingReport,
+  currentUser,
 }: ReportModalProps) {
   const [dayNumber, setDayNumber] = useState<number>(defaultDayNumber);
   const [author, setAuthor] = useState<string>('');
@@ -53,7 +55,7 @@ export function ReportModal({
       const wd = WORKING_DAYS.find((d) => d.dayNumber === defaultDayNumber) ?? WORKING_DAYS[0];
       const stage = G4_STAGES.find((s) => s.id === wd.stageId) ?? G4_STAGES[0];
       setDayNumber(wd.dayNumber);
-      setAuthor(stage.responsabil);
+      setAuthor(currentUser || stage.responsabil);
       setStatus('On Track');
       setDepartment('IT');
       setLucratAzi('');
@@ -62,7 +64,7 @@ export function ReportModal({
       setUrmeazaMaine('');
     }
     setError('');
-  }, [isOpen, editingReport, defaultDayNumber]);
+  }, [isOpen, editingReport, defaultDayNumber, currentUser]);
 
   if (!isOpen) return null;
 
@@ -72,7 +74,7 @@ export function ReportModal({
   const handleDayChange = (nextDay: number) => {
     setDayNumber(nextDay);
     const wd = WORKING_DAYS.find((d) => d.dayNumber === nextDay);
-    if (wd && !editingReport) {
+    if (wd && !editingReport && !currentUser) {
       const st = G4_STAGES.find((s) => s.id === wd.stageId);
       if (st) setAuthor(st.responsabil);
     }

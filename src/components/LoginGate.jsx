@@ -2,15 +2,13 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { AlertCircle, ArrowRight, Eye, EyeOff, Lock, Moon, Sun, User } from 'lucide-react';
 import { PLAN_META } from '../data/planG4';
+import { authenticateUser } from '../data/users';
 import LevitationCard from './antigravity/LevitationCard';
 import MagneticButton from './antigravity/MagneticButton';
 
 // Exemple momeală (exact 20 de hieroglife distincte fiecare)
 const USERNAME_DECOY_EXAMPLE = '𓂀𓃰𓆣𓇳𓈖𓊪𓋹𓌳𓍯𓎛𓏤𓀀𓁹𓂋𓃒𓄿𓅓𓆑𓇋𓈙';
 const PASSWORD_DECOY_EXAMPLE = '𓉐𓊖𓋴𓌗𓍢𓎟𓏏𓀂𓁐𓂝𓃭𓄹𓅱𓆤𓇯𓈗𓉔𓊃𓋨𓌅';
-
-const EXPECTED_USER = '1';
-const EXPECTED_PASS = '0';
 
 const ENTER_TRANSITION = {
   duration: 0.45,
@@ -27,9 +25,10 @@ export default function LoginGate({ onAuthenticated, isDark, onToggleTheme }) {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (username.trim() === EXPECTED_USER && password === EXPECTED_PASS) {
+    const matchedUser = authenticateUser(username, password);
+    if (matchedUser) {
       setErrorMessage('');
-      onAuthenticated();
+      onAuthenticated(matchedUser);
       return;
     }
 

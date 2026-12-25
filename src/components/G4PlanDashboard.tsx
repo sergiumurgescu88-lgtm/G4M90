@@ -28,6 +28,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { recordGlobalAuditAction } from '../data/users';
 
 type UrgencyStatus = 'critical' | 'high' | 'medium';
 type DecisionStatus = 'pending' | 'approved' | 'rejected';
@@ -282,6 +283,7 @@ interface G4PlanData {
 
 interface G4PlanDashboardProps {
   externalIsDark?: boolean;
+  currentUser?: string;
 }
 
 const DECISIONS_STORAGE_KEY = 'g4_amx_strategic_decisions_v1';
@@ -396,7 +398,10 @@ const TARGET_KEY_LABELS: Record<string, string> = {
   '6months': '6 luni',
 };
 
-export default function G4PlanDashboard({ externalIsDark }: G4PlanDashboardProps) {
+export default function G4PlanDashboard({
+  externalIsDark,
+  currentUser = 'User 1',
+}: G4PlanDashboardProps) {
   const [plan, setPlan] = useState<G4PlanData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -465,6 +470,16 @@ export default function G4PlanDashboard({ externalIsDark }: G4PlanDashboardProps
 
   const setDecisionStatus = (id: number, status: DecisionStatus) => {
     setDecisionOverrides((prev) => ({ ...prev, [String(id)]: status }));
+    const target = plan?.decisions.find((d) => d.id === id);
+    const label =
+      status === 'approved' ? 'Aprobat' : status === 'rejected' ? 'Respins' : 'În așteptare';
+    recordGlobalAuditAction(
+      'Decizie actualizată',
+      null,
+      currentUser,
+      `${currentUser} a schimbat decizia #${id}${target ? ` („${target.decision}”)` : ''} în „${label}”.`,
+      status === 'approved' ? 'Validare' : status === 'rejected' ? 'Atenție' : 'Info'
+    );
   };
 
   const toggleDecisionCheckbox = (id: number, currentStatus: DecisionStatus) => {
@@ -1449,7 +1464,16 @@ export default function G4PlanDashboard({ externalIsDark }: G4PlanDashboardProps
             {hasLocalDecisionChanges && (
               <button
                 type="button"
-                onClick={() => setDecisionOverrides({})}
+                onClick={() => {
+                  setDecisionOverrides({});
+                  recordGlobalAuditAction(
+                    'Resetare decizii',
+                    null,
+                    currentUser,
+                    `${currentUser} a resetat statusurile locale ale deciziilor.`,
+                    'Atenție'
+                  );
+                }}
                 className="inline-flex h-9 min-h-[36px] shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 sm:self-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />

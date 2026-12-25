@@ -107,6 +107,7 @@ export default function DailyReportModule({
   onReportDeleted,
   onReportEditRequest,
   onEmailGenerated,
+  currentUser = '',
 }) {
   const isControlled = Array.isArray(externalReports);
   const [internalReports, setInternalReports] = useState(getAllReportsSync);
@@ -119,7 +120,13 @@ export default function DailyReportModule({
   }, []);
 
   const [reportDate, setReportDate] = useState(defaultToday);
-  const [author, setAuthor] = useState('Sergiu');
+  const [author, setAuthor] = useState(currentUser || 'Sergiu');
+
+  useEffect(() => {
+    if (currentUser) {
+      setAuthor(currentUser);
+    }
+  }, [currentUser]);
   const [status, setStatus] = useState('On Track');
   const [department, setDepartment] = useState('IT');
   const [departmentManuallySelected, setDepartmentManuallySelected] = useState(false);
@@ -295,7 +302,7 @@ export default function DailyReportModule({
       weekday: wd ? wd.weekdayLabel : getWeekdayRo(reportDate),
       time: getCurrentTimeLabel(),
       stageId: wd ? wd.stageId : inferStageIdFromDate(reportDate),
-      author: author.trim() || 'Sergiu',
+      author: currentUser || author.trim() || 'Sergiu',
       status,
       department: resolvedDepartment,
       lucratAzi: lucratAzi.trim(),
@@ -444,10 +451,13 @@ export default function DailyReportModule({
                 <input
                   id="dr-author"
                   type="text"
-                  value={author}
+                  readOnly={Boolean(currentUser)}
+                  value={currentUser || author}
                   onChange={(e) => setAuthor(e.target.value)}
-                  placeholder="ex: Sergiu"
-                  className={INPUT_CLASS}
+                  placeholder="ex: User 1"
+                  className={`${INPUT_CLASS} ${
+                    currentUser ? 'cursor-default font-mono font-semibold text-[#8c6419] dark:text-[#f5df9e]' : ''
+                  }`}
                 />
               </div>
 

@@ -25,7 +25,7 @@ import {
 } from '../services/g4Database';
 import VoiceMicButton from './VoiceMicButton';
 
-const AUDIT_AUTHORS = ['Sergiu', 'Ionuț', 'Legal', 'IT'];
+const AUDIT_AUTHORS = ['User 1', 'User 2', 'User 3', 'Sergiu', 'Ionuț', 'Legal', 'IT'];
 
 const AUDIT_STAGES = [
   { value: '1', label: 'Etapa 1' },
@@ -35,10 +35,17 @@ const AUDIT_STAGES = [
 
 const AUDIT_ACTION_FILTERS = [
   'Toate',
+  'Autentificare',
+  'Deconectare',
   'Notă audit',
   'Raport creat',
   'Raport actualizat',
   'Raport șters',
+  'Actualizare etapă',
+  'Resetare etape',
+  'Actualizare întâlniri',
+  'Decizie actualizată',
+  'Resetare decizii',
   'Email generat',
   'Export date',
   'Import snapshot',
@@ -129,12 +136,19 @@ export default function AuditJournal({
   onImportSnapshotFile,
   importFeedback = '',
   prefillDraft = null,
+  currentUser = '',
 }) {
   const isControlled = Array.isArray(externalEntries);
   const [internalEntries, setInternalEntries] = useState(getAuditEntriesSync);
   const entries = isControlled ? externalEntries : internalEntries;
 
-  const [autor, setAutor] = useState(AUDIT_AUTHORS[0]);
+  const [autor, setAutor] = useState(currentUser || AUDIT_AUTHORS[0]);
+
+  useEffect(() => {
+    if (currentUser) {
+      setAutor(currentUser);
+    }
+  }, [currentUser]);
   const [stageId, setStageId] = useState('1');
   const [severitate, setSeveritate] = useState('Info');
   const [observatie, setObservatie] = useState('');
@@ -405,13 +419,14 @@ export default function AuditJournal({
       return;
     }
 
+    const effectiveAuthor = currentUser || autor;
     const newEntry = {
       id: `aud_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       timestamp: new Date().toISOString(),
       actiune: 'Notă audit',
       severitate,
       stageId: Number(stageId),
-      autor,
+      autor: effectiveAuthor,
       detalii: trimmed,
     };
 
@@ -431,7 +446,7 @@ export default function AuditJournal({
     analysisReqIdRef.current += 1;
     setIsAnalyzingSeverity(false);
     setError('');
-    setSuccessMessage(`Nota (${autor} · Etapa ${stageId}) a fost înregistrată.`);
+    setSuccessMessage(`Nota (${effectiveAuthor} · Etapa ${stageId}) a fost înregistrată.`);
     if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
     feedbackTimerRef.current = setTimeout(() => setSuccessMessage(''), 3500);
   };
@@ -545,20 +560,30 @@ export default function AuditJournal({
                   htmlFor="aj-author"
                   className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                 >
-                  Autor
+                  Autor {currentUser ? '(cont conectat)' : ''}
                 </label>
-                <select
-                  id="aj-author"
-                  value={autor}
-                  onChange={(e) => setAutor(e.target.value)}
-                  className={CONTROL_CLASS}
-                >
-                  {AUDIT_AUTHORS.map((name) => (
-                    <option key={name} value={name}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
+                {currentUser ? (
+                  <input
+                    id="aj-author"
+                    type="text"
+                    readOnly
+                    value={currentUser}
+                    className={`${CONTROL_CLASS} cursor-default font-mono font-semibold text-[#8c6419] dark:text-[#f5df9e]`}
+                  />
+                ) : (
+                  <select
+                    id="aj-author"
+                    value={autor}
+                    onChange={(e) => setAutor(e.target.value)}
+                    className={CONTROL_CLASS}
+                  >
+                    {AUDIT_AUTHORS.map((name) => (
+                      <option key={name} value={name}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
 
               <div>

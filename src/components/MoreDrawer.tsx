@@ -12,6 +12,7 @@ interface MoreDrawerProps {
   isDark?: boolean;
   onToggleTheme?: () => void;
   onLogout?: () => void;
+  currentUser?: string;
 }
 
 export default function MoreDrawer({
@@ -22,6 +23,7 @@ export default function MoreDrawer({
   isDark = true,
   onToggleTheme,
   onLogout,
+  currentUser = 'User 1',
 }: MoreDrawerProps) {
   useEffect(() => {
     if (!open) return undefined;
@@ -80,7 +82,7 @@ export default function MoreDrawer({
                   Toate modulele
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {MORE_DRAWER_TABS.length} module disponibile
+                  {currentUser} · {MORE_DRAWER_TABS.length} module disponibile
                 </p>
               </div>
               <button
@@ -190,7 +192,7 @@ export default function MoreDrawer({
                   Toate modulele
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {MORE_DRAWER_TABS.length} module suplimentare
+                  {currentUser} · {MORE_DRAWER_TABS.length} module suplimentare
                 </p>
               </div>
               <MagneticButton

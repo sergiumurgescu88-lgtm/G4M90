@@ -46,6 +46,7 @@ import DocumentAnalyzer from './DocumentAnalyzer';
 import HermesCronMap from './HermesCronMap';
 import HermesRiskWidget from './HermesRiskWidget';
 import { ReportModal } from './ReportModal';
+import { AUDIT_UPDATED_EVENT } from '../data/users';
 
 const STORAGE_KEYS = {
   theme: 'g4_amx_theme',
@@ -176,6 +177,7 @@ export default function Plan90Dashboard({
   externalIsDark,
   hideHeader = false,
   openNewReportSignal = 0,
+  currentUser = 'User 1',
 }) {
   const [internalTab, setInternalTab] = useState('prezentare');
   const activeTab = externalTab ?? internalTab;
@@ -256,6 +258,18 @@ export default function Plan90Dashboard({
   }, [auditEntries]);
 
   useEffect(() => {
+    const onAuditUpdated = (event) => {
+      if (Array.isArray(event?.detail)) {
+        setAuditEntries(event.detail);
+      } else {
+        setAuditEntries(readStorageArray(STORAGE_KEYS.audit, STORAGE_KEYS.auditLegacy));
+      }
+    };
+    window.addEventListener(AUDIT_UPDATED_EVENT, onAuditUpdated);
+    return () => window.removeEventListener(AUDIT_UPDATED_EVENT, onAuditUpdated);
+  }, []);
+
+  useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.stageDays, JSON.stringify(stageDays));
     } catch {
@@ -278,7 +292,7 @@ export default function Plan90Dashboard({
       actiune,
       severitate,
       stageId,
-      autor,
+      autor: currentUser || autor || 'User 1',
       detalii,
     };
     setAuditEntries((prev) => [entry, ...prev]);
@@ -288,7 +302,16 @@ export default function Plan90Dashboard({
     const targetStage = G4_STAGES.find((s) => s.id === stageId);
     if (!targetStage) return;
     const clamped = Math.max(0, Math.min(targetStage.zileLucratoare, Math.round(nextValue)));
+    const prevValue = stageDays[stageId] ?? 0;
+    if (clamped === prevValue) return;
     setStageDays((prev) => ({ ...prev, [stageId]: clamped }));
+    appendAudit(
+      'Actualizare etapă',
+      stageId,
+      currentUser,
+      `${currentUser} a modificat progresul pentru ${targetStage.cod}: ${prevValue} → ${clamped} zile.`,
+      'Info'
+    );
   };
 
   const isStageDaysModified =
@@ -298,6 +321,27 @@ export default function Plan90Dashboard({
 
   const handleResetStageDays = () => {
     setStageDays({ ...DEFAULT_STAGE_DAYS });
+    appendAudit(
+      'Resetare etape',
+      null,
+      currentUser,
+      `${currentUser} a resetat zilele parcurse pentru toate etapele la valorile inițiale.`,
+      'Atenție'
+    );
+  };
+
+  const handleUpdateMeetingsHeld = (nextValue) => {
+    const clamped = Math.max(0, Math.min(ETAPA_1_MEETINGS_PLANNED, Math.round(nextValue)));
+    if (clamped === meetingsHeld) return;
+    const prevValue = meetingsHeld;
+    setMeetingsHeld(clamped);
+    appendAudit(
+      'Actualizare întâlniri',
+      1,
+      currentUser,
+      `${currentUser} a actualizat întâlnirile ținute (Etapa 1): ${prevValue} → ${clamped} / ${ETAPA_1_MEETINGS_PLANNED}.`,
+      'Info'
+    );
   };
 
   const enrichedStages = useMemo(() => {
@@ -454,14 +498,16 @@ export default function Plan90Dashboard({
       appendAudit(
         'Raport actualizat',
         payload.stageId,
-        payload.author,
-        `Actualizat raport Ziua ${payload.dayNumber ?? '-'} (${payload.displayDate}) · ${payload.status} · ${payload.department}.`,
+        currentUser,
+        `${currentUser} a actualizat raport Ziua ${payload.dayNumber ?? '-'} (${payload.displayDate}) · ${payload.status} · ${payload.department}.`,
         payload.status === 'Blocked' ? 'Atenție' : 'Info'
       );
     } else {
       const newReport = {
         id: createId('rep'),
         ...payload,
+        author: payload.author || currentUser,
+        performedBy: currentUser,
         time: getCurrentTimeLabel(),
         createdAt: nowIso,
       };
@@ -469,15 +515,20 @@ export default function Plan90Dashboard({
       appendAudit(
         'Raport creat',
         payload.stageId,
-        payload.author,
-        `Depus raport pentru Ziua ${payload.dayNumber ?? '-'} (${payload.displayDate}) · ${payload.status} · dependență ${payload.department}.`,
+        currentUser,
+        `${currentUser} a depus raport pentru Ziua ${payload.dayNumber ?? '-'} (${payload.displayDate}) · ${payload.status} · dependență ${payload.department}.`,
         payload.status === 'Blocked' ? 'Critic' : 'Validare'
       );
     }
   };
 
   const handleAddInlineReport = (newReport) => {
-    setReports((prev) => [newReport, ...prev]);
+    const attributed = {
+      ...newReport,
+      author: newReport.author || currentUser,
+      performedBy: currentUser,
+    };
+    setReports((prev) => [attributed, ...prev]);
     const riskSuffix =
       typeof newReport.riskScore === 'number'
         ? ` · Risk Score AI: ${newReport.riskScore}/10`
@@ -485,8 +536,8 @@ export default function Plan90Dashboard({
     appendAudit(
       'Raport creat',
       newReport.stageId,
-      newReport.author,
-      `Depus raport zilnic (${newReport.status} · dependență ${newReport.department}${riskSuffix}) pentru ${newReport.displayDate}.`,
+      currentUser,
+      `${currentUser} a depus raport zilnic (${newReport.status} · dependență ${newReport.department}${riskSuffix}) pentru ${newReport.displayDate}.`,
       newReport.status === 'Blocked' ? 'Critic' : 'Validare'
     );
   };
@@ -496,8 +547,8 @@ export default function Plan90Dashboard({
     appendAudit(
       'Raport șters',
       report.stageId,
-      report.author,
-      `Șters raport din ${report.displayDate}.`,
+      currentUser,
+      `${currentUser} a șters raportul din ${report.displayDate}.`,
       'Atenție'
     );
   };
@@ -506,14 +557,17 @@ export default function Plan90Dashboard({
     appendAudit(
       'Email generat',
       emailPayload.stageId ?? null,
-      PLAN_META.echipa,
-      `Email management copiat pentru ${emailPayload.dateLabel} către ${emailPayload.recipients}.`,
+      currentUser,
+      `${currentUser} a copiat email management pentru ${emailPayload.dateLabel} către ${emailPayload.recipients}.`,
       'Info'
     );
   };
 
   const handleAddAuditEntry = (newEntry) => {
-    setAuditEntries((prev) => [newEntry, ...prev]);
+    setAuditEntries((prev) => [
+      { ...newEntry, autor: currentUser || newEntry.autor || 'User 1' },
+      ...prev,
+    ]);
   };
 
   const handleDeleteAuditEntry = (entry) => {
@@ -538,7 +592,13 @@ export default function Plan90Dashboard({
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    appendAudit('Export date', null, PLAN_META.echipa, `Export realizat: ${auditLabel}.`, 'Info');
+    appendAudit(
+      'Export date',
+      null,
+      currentUser,
+      `${currentUser} a realizat export: ${auditLabel}.`,
+      'Info'
+    );
   };
 
   const handleExportStagesCsv = () => {
@@ -631,8 +691,8 @@ export default function Plan90Dashboard({
             actiune: 'Import snapshot',
             severitate: 'Validare',
             stageId: null,
-            autor: PLAN_META.echipa,
-            detalii: `Snapshot restaurat din ${file.name}.`,
+            autor: currentUser,
+            detalii: `${currentUser} a restaurat snapshot din ${file.name}.`,
           },
           ...parsed.auditEntries,
         ]);
@@ -1508,7 +1568,7 @@ export default function Plan90Dashboard({
                     <div className="inline-flex items-center gap-1">
                       <button
                         type="button"
-                        onClick={() => setMeetingsHeld((prev) => Math.max(0, prev - 1))}
+                        onClick={() => handleUpdateMeetingsHeld(meetingsHeld - 1)}
                         disabled={meetingsHeld <= 0}
                         aria-label="Scade numărul de ședințe ținute"
                         className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
@@ -1517,9 +1577,7 @@ export default function Plan90Dashboard({
                       </button>
                       <button
                         type="button"
-                        onClick={() =>
-                          setMeetingsHeld((prev) => Math.min(ETAPA_1_MEETINGS_PLANNED, prev + 1))
-                        }
+                        onClick={() => handleUpdateMeetingsHeld(meetingsHeld + 1)}
                         disabled={meetingsHeld >= ETAPA_1_MEETINGS_PLANNED}
                         aria-label="Crește numărul de ședințe ținute"
                         className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
@@ -1595,6 +1653,7 @@ export default function Plan90Dashboard({
                 setIsReportModalOpen(true);
               }}
               onEmailGenerated={handleEmailGenerated}
+              currentUser={currentUser}
             />
           )}
 
@@ -1612,6 +1671,7 @@ export default function Plan90Dashboard({
                     onImportSnapshotFile={handleImportSnapshotFile}
                     importFeedback={importFeedback}
                     prefillDraft={auditDraft}
+                    currentUser={currentUser}
                   />
                 </div>
 
@@ -1644,6 +1704,7 @@ export default function Plan90Dashboard({
           onSave={handleSaveModalReport}
           defaultDayNumber={modalDefaultDay}
           editingReport={editingReport}
+          currentUser={currentUser}
         />
       </div>
     </MotionConfig>

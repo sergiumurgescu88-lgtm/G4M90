@@ -16,6 +16,12 @@ import TabSkeleton from './TabSkeleton';
 import AmbientBackground from './antigravity/AmbientBackground';
 import MagneticButton from './antigravity/MagneticButton';
 import { PRIMARY_NAV_TABS, getTabDefinition } from './navigationConfig';
+import {
+  SESSION_UNLOCK_KEY,
+  SESSION_USER_KEY,
+  readSessionUser,
+  recordGlobalAuditAction,
+} from '../data/users';
 
 // Lazy-load unvisited tabs for fast mobile initial load
 const Plan90Dashboard = lazy(() => import('./Plan90Dashboard'));
@@ -28,7 +34,6 @@ const CommercialCategoryTab = lazy(() => import('./tabs/CommercialCategoryTab'))
 const TradingChatTab = lazy(() => import('./tabs/TradingChatTab'));
 
 const THEME_STORAGE_KEY = 'g4_amx_theme';
-const SESSION_UNLOCK_KEY = 'g4_amx_session_unlocked';
 
 const TAB_SPRING = {
   type: 'spring',
@@ -80,6 +85,7 @@ const COMMERCIAL_TAB_IDS = new Set([
 
 export default function AppLayout() {
   const [isAuthenticated, setIsAuthenticated] = useState(getInitialAuth);
+  const [currentUser, setCurrentUser] = useState(() => readSessionUser() || 'User 1');
   const [activeTab, setActiveTab] = useState('prezentare');
   const [strategicMode, setStrategicMode] = useState('view');
   const [openNewReportSignal, setOpenNewReportSignal] = useState(0);
@@ -105,19 +111,37 @@ export default function AppLayout() {
     setFilterOpen(false);
   };
 
-  const handleAuthenticated = () => {
+  const handleAuthenticated = (matchedUser) => {
+    const userLabel = matchedUser?.label || 'User 1';
+    setCurrentUser(userLabel);
     setIsAuthenticated(true);
     try {
       sessionStorage.setItem(SESSION_UNLOCK_KEY, 'true');
+      sessionStorage.setItem(SESSION_USER_KEY, userLabel);
     } catch {
       // Ignore storage quota/availability errors
     }
+    recordGlobalAuditAction(
+      'Autentificare',
+      null,
+      userLabel,
+      `${userLabel} s-a autentificat în aplicație.`,
+      'Info'
+    );
   };
 
   const handleLogout = () => {
+    recordGlobalAuditAction(
+      'Deconectare',
+      null,
+      currentUser,
+      `${currentUser} s-a deconectat din aplicație.`,
+      'Info'
+    );
     setIsAuthenticated(false);
     try {
       sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+      sessionStorage.removeItem(SESSION_USER_KEY);
     } catch {
       // Ignore storage quota/availability errors
     }
@@ -162,9 +186,13 @@ export default function AppLayout() {
             </div>
           </div>
           {strategicMode === 'admin' ? (
-            <G4PlanAdmin key={`admin-${refreshSignal}`} />
+            <G4PlanAdmin key={`admin-${refreshSignal}`} currentUser={currentUser} />
           ) : (
-            <G4PlanDashboard key={`plan-${refreshSignal}`} externalIsDark={isDark} />
+            <G4PlanDashboard
+              key={`plan-${refreshSignal}`}
+              externalIsDark={isDark}
+              currentUser={currentUser}
+            />
           )}
         </div>
       );
@@ -216,6 +244,7 @@ export default function AppLayout() {
         externalIsDark={isDark}
         hideHeader
         openNewReportSignal={openNewReportSignal}
+        currentUser={currentUser}
       />
     );
   };
@@ -305,8 +334,14 @@ export default function AppLayout() {
               })}
             </nav>
 
-            {/* Dreapta: Acțiuni contextuale magnetice, min 44x44px */}
+            {/* Dreapta: Utilizator activ + Acțiuni contextuale magnetice, min 44x44px */}
             <div className="flex shrink-0 items-center gap-1.5">
+              <span
+                className="hidden whitespace-nowrap px-2 font-mono text-xs font-medium text-slate-600 lg:inline dark:text-[#f5df9e]"
+                title={`Conectat ca ${currentUser}`}
+              >
+                {currentUser}
+              </span>
               {activeDef.hasRefresh && (
                 <MagneticButton
                   onClick={() => setRefreshSignal((prev) => prev + 1)}
@@ -460,6 +495,7 @@ export default function AppLayout() {
           isDark={isDark}
           onToggleTheme={() => setIsDark((prev) => !prev)}
           onLogout={handleLogout}
+          currentUser={currentUser}
         />
 
         {/* Asistentul AI plutitor */}

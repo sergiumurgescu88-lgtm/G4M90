@@ -14,6 +14,7 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
+import { recordGlobalAuditAction } from '../data/users';
 
 type DecisionStatus = 'pending' | 'approved' | 'rejected';
 
@@ -63,7 +64,11 @@ function getStatusMeta(status: DecisionStatus) {
   }
 }
 
-export default function G4PlanAdmin() {
+interface G4PlanAdminProps {
+  currentUser?: string;
+}
+
+export default function G4PlanAdmin({ currentUser = 'User 1' }: G4PlanAdminProps) {
   // JWT kept strictly in React memory — never written to localStorage/sessionStorage
   const [adminToken, setAdminToken] = useState<string | null>(null);
   const [authStatus, setAuthStatus] = useState<AuthStatusResponse | null>(null);
@@ -275,9 +280,17 @@ export default function G4PlanAdmin() {
         setDecisions(data.decisions as DecisionItem[]);
       }
 
+      recordGlobalAuditAction(
+        'Decizie actualizată',
+        null,
+        currentUser,
+        `${currentUser} (Admin Panel) a salvat decizia #${targetId}: ${previousStatus} → ${nextStatus}.`,
+        nextStatus === 'approved' ? 'Validare' : nextStatus === 'rejected' ? 'Atenție' : 'Info'
+      );
+
       setToast({
         type: 'success',
-        message: `Decizia #${targetId} a fost actualizată la „${nextStatus}”.`,
+        message: `Decizia #${targetId} a fost actualizată la „${nextStatus}” de ${currentUser}.`,
       });
     } catch (err) {
       // Rollback optimistic UI update on server error
