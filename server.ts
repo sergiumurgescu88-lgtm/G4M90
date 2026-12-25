@@ -1835,9 +1835,42 @@ Dacă nu există rezultate concludente sau actualizări recente clare, mențione
         data = { urgencies };
       }
       else if (cmd === "/help") {
-        responseText = `🤖 COMENZI HERMES ORCHESTRATOR:\n- /status (Stare generală & Health Check)\n- /raport (Acțiuni zilnice)\n- /risc (Matricea de riscuri)\n- /compliance (Urgențe critice)\n- /urgente (Toate urgențele)\n- /help (Această listă)`;
+        responseText = `🤖 COMENZI HERMES ORCHESTRATOR:\n- /status (Stare generală & Health Check)\n- /raport (Acțiuni zilnice)\n- /risc (Matricea de riscuri)\n- /compliance (Urgențe critice)\n- /urgente (Toate urgențele)\n- /tcaudit (Rezumat Memorandum T&C)\n- /clauze (Clauze juridice propuse)\n- /flags (Flag-uri tehnice pentru Dev)\n- /roadmap (Roadmap 3 Faze)\n- /benchmark (G4 vs. FundingPips/FTMO)\n- /smbcapital (Aliniere strategică)\n- /help (Această listă)`;
         data = { commands: ["/status", "/raport", "/risc", "/compliance", "/urgente", "/help"] };
       }
+
+      else if (cmd === "/tcaudit") {
+        const memo = plan.tc_audit_memorandum;
+        const vulns = memo.vulnerabilities.map((v: any) => `🔴 #${v.id} ${v.name}: ${v.impact}`).join('\n');
+        responseText = `📋 MEMORANDUM T&C (Autor: ${memo.metadata.author})\n\n${memo.executive_summary}\n\nVULNERABILITĂȚI IDENTIFICATE:\n${vulns}`;
+        data = { summary: memo.executive_summary, vulnerabilities: memo.vulnerabilities };
+      }
+      else if (cmd === "/clauze") {
+        const clauses = plan.tc_audit_memorandum.vulnerabilities.map((v: any) => `⚖️ #${v.id} ${v.name}:\n${v.proposed_clause}`).join('\n\n');
+        responseText = `⚖️ CLAUZE JURIDICE PROPUSE (Gata de copy-paste în T&C):\n\n${clauses}`;
+        data = { clauses: plan.tc_audit_memorandum.vulnerabilities };
+      }
+      else if (cmd === "/flags") {
+        const flags = plan.tc_audit_memorandum.technical_flags.map((f: any) => `🚩 #${f.id} ${f.name}: ${f.description}`).join('\n');
+        responseText = `🚩 FLAG-URI TEHNICE PENTRU ECHIPA DE DEV:\n\n${flags}`;
+        data = { flags: plan.tc_audit_memorandum.technical_flags };
+      }
+      else if (cmd === "/roadmap") {
+        const phases = plan.tc_audit_memorandum.implementation_roadmap;
+        responseText = `🗺️ ROADMAP IMPLEMENTARE:\n\n🔴 FAZA 1 (${phases.phase_1.duration}, ${phases.phase_1.cost}, ${phases.phase_1.impact}):\n${phases.phase_1.action}\n\n🟡 FAZA 2 (${phases.phase_2.duration}, ${phases.phase_2.cost}, ${phases.phase_2.impact}):\n${phases.phase_2.action}\n\n🟢 FAZA 3 (${phases.phase_3.duration}, ${phases.phase_3.cost}, ${phases.phase_3.impact}):\n${phases.phase_3.action}`;
+        data = { roadmap: phases };
+      }
+      else if (cmd === "/benchmark") {
+        const vulns = plan.tc_audit_memorandum.vulnerabilities.map((v: any) => `📊 #${v.id} ${v.name}:\nG4: ${v.status_g4}\nIndustrie: ${v.industry_standard}`).join('\n\n');
+        responseText = `📊 BENCHMARK G4 vs. FUNDINGPIPS/FTMO:\n\n${vulns}`;
+        data = { benchmark: plan.tc_audit_memorandum.vulnerabilities };
+      }
+      else if (cmd === "/smbcapital") {
+        const align = plan.tc_audit_memorandum.strategic_alignment;
+        responseText = `🎯 ALINIERE STRATEGICĂ (Standarde de Elită):\n\n🏢 SMB Capital (Mike Bellafiore):\n${align.smb_capital}\n\n📈 Jeff Holden (Thesis-Driven Stops):\n${align.jeff_holden}\n\n📊 Date Industrie ($250k+ Payouts):\n${align.industry_data}`;
+        data = { alignment: align };
+      }
+
       else {
         responseText = `❓ Comandă necunoscută: "${command}". Folosește /help.`;
         data = { error: "Unknown command" };

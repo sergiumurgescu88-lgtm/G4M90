@@ -14,6 +14,7 @@ import {
   TrendingUp,
   Wallet,
   XCircle,
+  Copy,
 } from 'lucide-react';
 import {
   Bar,
@@ -185,6 +186,55 @@ interface MarketingEntityPlan {
   kpis: { monthly: Array<{month: number; metric: string; target: string | number}> };
 }
 
+
+interface TCVulnerability {
+  id: number;
+  name: string;
+  status_g4: string;
+  industry_standard: string;
+  impact: string;
+  proposed_clause: string;
+}
+interface TCFlag {
+  id: number;
+  name: string;
+  description: string;
+  correlation: string;
+}
+interface TCPhase {
+  duration: string;
+  cost: string;
+  impact: string;
+  action: string;
+}
+interface TCMemorandum {
+  metadata: { author: string; role: string; date: string; classification: string; };
+  executive_summary: string;
+  vulnerabilities: TCVulnerability[];
+  technical_flags: TCFlag[];
+  strategic_alignment: { smb_capital: string; jeff_holden: string; industry_data: string; };
+  implementation_roadmap: { phase_1: TCPhase; phase_2: TCPhase; phase_3: TCPhase; };
+}
+
+
+interface TCVulnerability {
+  id: number; name: string; status_g4: string; industry_standard: string; impact: string; proposed_clause: string;
+}
+interface TCFlag {
+  id: number; name: string; description: string; correlation: string;
+}
+interface TCPhase {
+  duration: string; cost: string; impact: string; action: string;
+}
+interface TCMemorandum {
+  metadata: { author: string; role: string; date: string; classification: string; };
+  executive_summary: string;
+  vulnerabilities: TCVulnerability[];
+  technical_flags: TCFlag[];
+  strategic_alignment: { smb_capital: string; jeff_holden: string; industry_data: string; };
+  implementation_roadmap: { phase_1: TCPhase; phase_2: TCPhase; phase_3: TCPhase; };
+}
+
 interface DecisionItem {
   id: number;
   decision: string;
@@ -250,6 +300,8 @@ interface G4PlanData {
   action_items_post_meeting?: PostMeetingActions;
   budget: BudgetData;
   decisions: DecisionItem[];
+  tc_audit_memorandum?: TCMemorandum;
+  tc_audit_memorandum?: TCMemorandum;
   marketing_entity_plan?: MarketingEntityPlan;
 }
 
@@ -370,6 +422,13 @@ export default function G4PlanDashboard({
   const [expandedUrgencies, setExpandedUrgencies] = useState<Record<number, boolean>>({
     1: true,
   });
+
+  const [expandedVuln, setExpandedVuln] = useState<number | null>(null);
+  const [copiedId, setCopiedId] = useState<number | null>(null);
+  const copyClause = (id: number, text: string) => {
+    navigator.clipboard.writeText(text).then(() => { setCopiedId(id); setTimeout(() => setCopiedId(null), 2000); });
+  };
+
   const [strategicReports] = useState<UnifiedDailyReport[]>(() => {
     try {
       const raw = localStorage.getItem('g4_amx_reports_v2');
@@ -1562,6 +1621,108 @@ export default function G4PlanDashboard({
                 <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-3">📡 Canale</h3>
                 <div className="space-y-2">
                   {plan.marketing_entity_plan.channel_strategy.channels.map((c) => <div key={c.name} className="flex justify-between items-center text-sm border-b border-slate-200 pb-1 dark:border-slate-700"><span className="font-semibold text-slate-800 dark:text-slate-200">{c.name}</span><span className="text-xs text-slate-500">{c.frequency}</span></div>)}
+                </div>
+              </div>
+            </div>
+          </motion.section>
+        )}
+
+        {/* e) RISCURI & REDUCERE + ACȚIUNI POST-ȘEDINȚĂ */}
+        
+        {/* g) AUDIT T&C & VULNERABILITĂȚI CONTRACTUALE (Memorandum) */}
+        {plan.tc_audit_memorandum && (
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ...FADE_TRANSITION, delay: 0.18 }} className="space-y-6">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Audit T&C & Vulnerabilități Contractuale</h2>
+
+            {/* Rezumat Executiv */}
+            <article className="frost-glass rounded-2xl p-5 border border-red-500/30 bg-red-500/5 dark:bg-red-950/20">
+              <div className="flex items-center gap-2 mb-2">
+                <ShieldAlert className="h-5 w-5 text-red-500" />
+                <h3 className="text-lg font-bold text-red-900 dark:text-red-300">📋 Rezumat Executiv</h3>
+              </div>
+              <p className="text-sm text-slate-700 dark:text-slate-300">{plan.tc_audit_memorandum.executive_summary}</p>
+              <p className="text-xs text-slate-500 mt-2">Autor: {plan.tc_audit_memorandum.metadata.author} · {plan.tc_audit_memorandum.metadata.date} · {plan.tc_audit_memorandum.metadata.classification}</p>
+            </article>
+
+            {/* 6 Vulnerabilități */}
+            <div className="space-y-3">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">🔴 Vulnerabilități Identificate ({plan.tc_audit_memorandum.vulnerabilities.length})</h3>
+              {plan.tc_audit_memorandum.vulnerabilities.map((v) => (
+                <article key={v.id} className="frost-glass rounded-2xl p-4 border-l-4 border-red-500">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                      <span className="mr-1.5 font-mono text-xs text-slate-400">0{v.id}</span>{v.name}
+                    </p>
+                    <span className="shrink-0 rounded-md px-2 py-0.5 text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-300">Critic</span>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400"><strong>G4 actual:</strong> {v.status_g4}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400"><strong>Industrie:</strong> {v.industry_standard}</p>
+                  <p className="mt-1 text-xs text-slate-700 dark:text-slate-300"><strong>Impact:</strong> {v.impact}</p>
+                </article>
+              ))}
+            </div>
+
+            {/* Tabel Clauze Propuse */}
+            <div className="frost-glass rounded-2xl p-5">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-3">⚖️ Clauze Juridice Propuse (Gata de Copy-Paste)</h3>
+              <div className="space-y-3">
+                {plan.tc_audit_memorandum.vulnerabilities.map((v) => (
+                  <div key={v.id} className="rounded-lg bg-slate-100 p-3 dark:bg-slate-800/50">
+                    <p className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">#{v.id} {v.name}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 italic">{v.proposed_clause}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Flag-uri Tehnice + Aliniere Strategică */}
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="frost-glass rounded-2xl p-5">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-3">🚩 Flag-uri Tehnice (Echipa Dev)</h3>
+                <div className="space-y-2">
+                  {plan.tc_audit_memorandum.technical_flags.map((f) => (
+                    <div key={f.id} className="rounded-lg bg-amber-100 p-2 dark:bg-amber-900/30">
+                      <p className="text-xs font-bold text-amber-900 dark:text-amber-300">#{f.id} {f.name}</p>
+                      <p className="text-xs text-amber-800 dark:text-amber-200">{f.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="frost-glass rounded-2xl p-5">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-3">🎯 Aliniere Strategică</h3>
+                <div className="space-y-3 text-xs">
+                  <div className="rounded-lg bg-emerald-100 p-2 dark:bg-emerald-900/30">
+                    <p className="font-bold text-emerald-900 dark:text-emerald-300">🏢 SMB Capital</p>
+                    <p className="text-emerald-800 dark:text-emerald-200">{plan.tc_audit_memorandum.strategic_alignment.smb_capital}</p>
+                  </div>
+                  <div className="rounded-lg bg-blue-100 p-2 dark:bg-blue-900/30">
+                    <p className="font-bold text-blue-900 dark:text-blue-300">📈 Jeff Holden</p>
+                    <p className="text-blue-800 dark:text-blue-200">{plan.tc_audit_memorandum.strategic_alignment.jeff_holden}</p>
+                  </div>
+                  <div className="rounded-lg bg-purple-100 p-2 dark:bg-purple-900/30">
+                    <p className="font-bold text-purple-900 dark:text-purple-300">📊 Date Industrie</p>
+                    <p className="text-purple-800 dark:text-purple-200">{plan.tc_audit_memorandum.strategic_alignment.industry_data}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Roadmap 3 Faze */}
+            <div className="frost-glass rounded-2xl p-5">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">🗺️ Roadmap Implementare</h3>
+              <div className="space-y-4">
+                <div className="border-l-4 border-red-500 pl-4">
+                  <h4 className="font-semibold text-red-800 dark:text-red-300">FAZA 1 ({plan.tc_audit_memorandum.implementation_roadmap.phase_1.duration}, {plan.tc_audit_memorandum.implementation_roadmap.phase_1.cost}, {plan.tc_audit_memorandum.implementation_roadmap.phase_1.impact})</h4>
+                  <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">{plan.tc_audit_memorandum.implementation_roadmap.phase_1.action}</p>
+                </div>
+                <div className="border-l-4 border-amber-500 pl-4">
+                  <h4 className="font-semibold text-amber-800 dark:text-amber-300">FAZA 2 ({plan.tc_audit_memorandum.implementation_roadmap.phase_2.duration}, {plan.tc_audit_memorandum.implementation_roadmap.phase_2.cost}, {plan.tc_audit_memorandum.implementation_roadmap.phase_2.impact})</h4>
+                  <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">{plan.tc_audit_memorandum.implementation_roadmap.phase_2.action}</p>
+                </div>
+                <div className="border-l-4 border-emerald-500 pl-4">
+                  <h4 className="font-semibold text-emerald-800 dark:text-emerald-300">FAZA 3 ({plan.tc_audit_memorandum.implementation_roadmap.phase_3.duration}, {plan.tc_audit_memorandum.implementation_roadmap.phase_3.cost}, {plan.tc_audit_memorandum.implementation_roadmap.phase_3.impact})</h4>
+                  <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">{plan.tc_audit_memorandum.implementation_roadmap.phase_3.action}</p>
                 </div>
               </div>
             </div>

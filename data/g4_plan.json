@@ -1165,5 +1165,115 @@
         }
       ]
     }
+  },
+  "tc_audit_memorandum": {
+    "metadata": {
+      "author": "Sergiu Murgescu",
+      "role": "Lead Risk & Compliance Strategist",
+      "date": "2026-12-04",
+      "classification": "Internal Use Only"
+    },
+    "executive_summary": "6 vulnerabilități structurale identificate în T&C G4 Markets vs. FundingPips/FTMO. Soluția propusă aliniază regulile la cele mai bune practici din industrie și la principiile de risk management instituțional (SMB Capital, Jeff Holden).",
+    "vulnerabilities": [
+      {
+        "id": 1,
+        "name": "Acces Terț (AnyDesk/TeamViewer)",
+        "status_g4": "Menționat vag ca 'third-party strategy'",
+        "industry_standard": "FundingPips/FTMO: Explicit interzis",
+        "impact": "Risc major de fraudă, AML, challenge passing",
+        "proposed_clause": "Serviciile G4 Markets sunt destinate exclusiv uzului personal al Traderului înregistrat. Este strict interzisă permiterea accesului oricărei terțe persoane la Conturile de Evaluare sau Funded, sau la datele aferente acestora. Aceasta include, dar nu se limitează la: partajarea credențialelor de login, utilizarea unor aplicații de control la distanță (ex: AnyDesk, TeamViewer, Chrome Remote Desktop, etc.) pentru a facilita tranzacționarea de către o altă persoană, sau executarea de tranzacții în numele ori în coordonare cu o terță persoană. Orice încălcare a acestei prevederi va fi considerată o încălcare gravă (Hard Breach) a Acordului, ducând la rezilierea imediată a tuturor conturilor și confiscarea oricăror profituri."
+      },
+      {
+        "id": 2,
+        "name": "Expunere Cumulată (Split Positions)",
+        "status_g4": "Nu există regulă pe active corelate",
+        "industry_standard": "FundingPips (App. B, Sec. 7): Interzis",
+        "impact": "5 poziții × 1% = 5% risc real deghizat",
+        "proposed_clause": "Pentru a preveni strategiile de tip 'all-in' deghizate, riscul total combinat (măsurat prin potențialul maxim de drawdown al tuturor pozițiilor deschise) în aceeași direcție pe o anumită valută sau active puternic corelate (ex: XAUUSD, XAGUSD, EURUSD, GBPUSD, USDCHF) nu trebuie să depășească 2% din Balanța Inițială a Contului în niciun moment. Deschiderea unor poziții multiple care, cumulativ, încalcă acest prag, va fi tratată ca o singură 'Idee de Tranzacționare' și poate duce la anularea tranzacțiilor sau la breach."
+      },
+      {
+        "id": 3,
+        "name": "Martingale vs. Pyramiding Disciplinat",
+        "status_g4": "Definiție vagă pentru 'Gambling'",
+        "industry_standard": "FundingPips: Definește clar 'Churning, Gaming, Fullporting'",
+        "impact": "Bot-uri care ard conturi și cumpără altele noi",
+        "proposed_clause": "Adăugarea la o poziție pierzătoare ('averaging down') pentru a reduce prețul mediu de intrare este strict interzisă, cu excepția cazului în care aceasta este declanșată de un nou setup tehnic, independent valid, cu propriul Stop Loss definit (conform principiului 'Thesis-Driven Stops'). Dublarea sau creșterea secvențială a dimensiunii pozițiilor pe tranzacții pierzătoare consecutive, în scopul recuperării pierderilor, va fi identificată automat de sistemele noastre ca o 'Practică de Joc de Noroc' (Gambling Practice) și va duce la breach-ul imediat al contului. Notă: Pyramiding (adăugarea la poziții câștigătoare) este permis DOAR dacă fiecare adăugare ulterioară utilizează o unitate de risc mai mică (ex: 0.5R) decât intrarea inițială și este însoțită de mutarea Stop Loss-ului în profit, reducând astfel riscul total al portofoliului."
+      },
+      {
+        "id": 4,
+        "name": "Consistența Dimensiunii Pozițiilor (Anti-Moonshot)",
+        "status_g4": "Fără regulă de consistență",
+        "industry_standard": "SMB Capital: Consistența lotului obligatorie",
+        "impact": "Traderi care fac 20 trade-uri mici + 1 moonshot pentru noroc",
+        "proposed_clause": "Pentru a asigura consistența tranzacționării și a preveni dependența de variația statistică, dimensiunea lotului sau expunerea la risc a unei singure tranzacții nu trebuie să depășească de 3 ori (3x) dimensiunea medie a lotului din ultimele 10 tranzacții executate de Trader în cadrul aceleiași faze de evaluare. Tranzacțiile care încalcă acest raport pot fi supuse unei revizuiri, iar profiturile derivate din acestea pot fi anulate."
+      },
+      {
+        "id": 5,
+        "name": "Limita Agregată de Capital per Client (Anti-Multi-Account Farming)",
+        "status_g4": "Fiecare cont izolat, fără memorie",
+        "industry_standard": "FundingPips: 'Previous Accounts Performance may be considered'",
+        "impact": "Boți care ard 3 conturi și cumpără al 4-lea neobservat",
+        "proposed_clause": "O singură persoană fizică sau un grup de persoane afiliate care acționează în mod concertat (identificate prin detalii KYC potrivite, adrese IP, amprente de dispozitiv sau metode de plată comune) nu poate deține un Capital Simulat Inițial agregat care să depășească 300.000 USD în cadrul tuturor conturilor active la G4 Markets. Această regulă este concepută pentru a preveni exploatarea sistemică a platformei prin strategii automatizate, de înaltă frecvență sau de copiere a tranzacțiilor pe mai multe conturi."
+      },
+      {
+        "id": 6,
+        "name": "Dreptul de a Reclasifica, Consolida sau Anula Tranzacții",
+        "status_g4": "Imposibil de anulat profituri din bug-uri/latențe",
+        "industry_standard": "—",
+        "impact": "Exploatare latență fără consecințe",
+        "proposed_clause": "G4 Markets își rezervă dreptul exclusiv și discreționar de a investiga, reclasifica, consolida sau anula orice tranzacție sau serie de tranzacții care sunt considerate a exploata latența platformei, erorile de preț, întârzierile fluxului de date sau care încalcă spiritul acestor Reguli de Gestionare a Riscului. În astfel de evenimente, profiturile generate din tranzacțiile incriminate vor fi eliminate din balanța contului, iar contul poate fi supus rezilierii imediate."
+      }
+    ],
+    "technical_flags": [
+      {
+        "id": 1,
+        "name": "Max 2 Trades/Day (Anti-Revenge Trading)",
+        "description": "Dashboard-ul să afișeze un warning portocaliu dacă un cont depășește 2 trade-uri pe zi, cu accent pe zilele cu pierderi.",
+        "correlation": "peste 2 trade-uri/zi corelează direct cu 'revenge trading' și breach"
+      },
+      {
+        "id": 2,
+        "name": "Detector de Corelație (Cumulative Exposure)",
+        "description": "Un script care calculează marja totală blocată pe XAUUSD + USDCHF + EURUSD. Dacă suma depășește 2% din balanță, se declanșează un flag de 'Potential Cumulative Exposure Breach'.",
+        "correlation": "active corelate × risc mic per poziție = risc real mare"
+      },
+      {
+        "id": 3,
+        "name": "Flag de 'Hope-Based Trading' (Anti-Martingale)",
+        "description": "Dacă sistemul detectează o nouă intrare în aceeași direcție ca o poziție deschisă care este deja pe pierdere (fără ca prima poziție să fi fost închisă), se marchează ca 'Potential Martingale/Averaging Down'.",
+        "correlation": "averaging down fără setup tehnic nou = gambling"
+      },
+      {
+        "id": 4,
+        "name": "Validator Lot Size (Anti-Moonshot)",
+        "description": "Alertă automată dacă dimensiunea lotului curent depășește de 3 ori media ultimelor 10 loturi.",
+        "correlation": "lot mare izolat = dependență de noroc, nu skill"
+      }
+    ],
+    "strategic_alignment": {
+      "smb_capital": "Regula de consistență a lotului și interzicerea Martingale forțează traderii să se bazeze pe 'process-driven, observation-based' trading, nu pe 'chasing legendary big shorts' sau noroc. Benchmark-ul de 3 zile verzi din 5 este susținut de limitarea trade-urilor zilnice.",
+      "jeff_holden": "Regula care interzice adăugarea la pierzători 'din speranță' obligă traderul să aibă o 'independently valid technical setup' (o nouă teză) pentru orice intrare, exact cum predică Holden.",
+      "industry_data": "Analiza portofoliilor de succes arată clar că peste 2 trade-uri/zi corelează direct cu 'revenge trading' și breach. Limitarea expunerii cumulative elimină 'variance' și forțează traderul să se oprească la 2-3 setup-uri de înaltă probabilitate pe zi."
+    },
+    "implementation_roadmap": {
+      "phase_1": {
+        "duration": "0-30 zile",
+        "cost": "$0",
+        "impact": "CRITIC",
+        "action": "Integrare clauze în T&C (AnyDesk, Expunere Cumulată, Martingale)"
+      },
+      "phase_2": {
+        "duration": "30-90 zile",
+        "cost": "$5,000-$8,000",
+        "impact": "Ridicat",
+        "action": "Flag-uri automate în backend (Cumulative Exposure + Previous Account Performance)"
+      },
+      "phase_3": {
+        "duration": "90+ zile",
+        "cost": "TBD",
+        "impact": "Optimizare",
+        "action": "Compliance Interview + dashboard avansat monitorizare risc"
+      }
+    }
   }
 }
