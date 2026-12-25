@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ro" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Plan 90 — Planul G4</title>
+    <meta
+      name="description"
+      content="Tablou de bord interactiv pentru monitorizarea etapelor (30, 45 și 15 zile lucrătoare), statusului și progresului din Planul G4."
+    />
+    <meta property="og:title" content="Plan 90 — Planul G4" />
+    <meta
+      property="og:description"
+      content="Tablou de bord interactiv pentru monitorizarea etapelor (30, 45 și 15 zile lucrătoare), statusului și progresului din Planul G4."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050914" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Egyptian+Hieroglyphs&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('g4_amx_theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#eef3fa] text-slate-900 dark:bg-[#050914] dark:text-slate-100 antialiased selection:bg-[#e8c574]/30 selection:text-[#fff6df]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
