@@ -268,6 +268,8 @@ interface QuickWin {
   effort: string;
   impact: string;
   cost: string;
+  problem_solved: string;
+  daily_actions: string[];
 }
 interface CompetitorSocialResearch {
   metadata: { date: string; method: string; sources: string[]; };
@@ -489,6 +491,7 @@ export default function G4PlanDashboard({
 
   const [expandedGap, setExpandedGap] = useState<number | null>(null);
   const [expandedClipCategory, setExpandedClipCategory] = useState<string | null>(null);
+  const [expandedQuickWin, setExpandedQuickWin] = useState<number | null>(null);
 
   const copyClause = (id: number, text: string) => {
     navigator.clipboard.writeText(text).then(() => { setCopiedId(id); setTimeout(() => setCopiedId(null), 2000); });
@@ -2006,15 +2009,15 @@ export default function G4PlanDashboard({
               </div>
             </div>
 
-            {/* Quick Wins */}
+            {/* Quick Wins - Expandabile */}
             <div className="space-y-3">
               <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
-                <span>⚡</span> {plan.competitor_social_research.quick_wins.title}
+                <span>⚡</span> {plan.competitor_social_research.quick_wins.title} <span className="text-xs font-normal text-slate-500">(Click pentru plan de acțiune)</span>
               </h3>
               <div className="grid gap-2 md:grid-cols-2">
                 {plan.competitor_social_research.quick_wins.wins.map((w) => (
-                  <div key={w.id} className="frost-glass rounded-xl border border-slate-200/80 p-3 dark:border-slate-800">
-                    <div className="flex items-start gap-2">
+                  <article key={w.id} className="frost-glass overflow-hidden rounded-xl border border-slate-200/80 transition-all hover:border-amber-400 dark:border-slate-800 dark:hover:border-amber-500/50">
+                    <button onClick={() => setExpandedQuickWin(expandedQuickWin === w.id ? null : w.id)} className="flex w-full items-start gap-2 p-3 text-left">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 font-mono text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">{w.id}</span>
                       <div className="flex-1">
                         <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{w.action}</p>
@@ -2024,8 +2027,26 @@ export default function G4PlanDashboard({
                           <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">💰 {w.cost}</span>
                         </div>
                       </div>
-                    </div>
-                  </div>
+                      <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform ${expandedQuickWin === w.id ? 'rotate-180' : ''}`} />
+                    </button>
+                    {expandedQuickWin === w.id && (
+                      <div className="border-t border-slate-200 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-900/30">
+                        <div className="mb-3 rounded-lg bg-red-50 p-2 dark:bg-red-950/30">
+                          <p className="text-[11px] font-bold text-red-800 dark:text-red-300">💥 Problema rezolvată:</p>
+                          <p className="text-[11px] text-red-700 dark:text-red-200">{w.problem_solved}</p>
+                        </div>
+                        <p className="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">📅 Plan de acțiune (7 zile):</p>
+                        <ul className="space-y-1.5">
+                          {w.daily_actions.map((action, idx) => (
+                            <li key={idx} className="flex items-start gap-1.5 text-[11px] text-slate-600 dark:text-slate-400">
+                              <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"></span>
+                              <span>{action}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </article>
                 ))}
               </div>
             </div>

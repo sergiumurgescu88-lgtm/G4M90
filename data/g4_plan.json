@@ -2068,73 +2068,133 @@
       "wins": [
         {
           "id": 1,
-          "action": "Adaugă Scaling Plan pe site — 'Dublează contul la fiecare 10% profit'",
+          "action": "Adaugă Scaling Plan pe site",
           "effort": "Mic",
           "impact": "Mare",
-          "cost": "$0"
+          "cost": "$0",
+          "problem_solved": "Traderii aleg firme unde pot crește capitalul. Lipsa acestui avantaj vizibil ne costă conversii la checkout.",
+          "daily_actions": [
+            "Ziua 1: Redactare text oficial: 'Dublează contul la fiecare 10% profit până la $X'.",
+            "Ziua 2: Actualizare Landing Page, secțiunea de prețuri și FAQ cu noile reguli.",
+            "Ziua 3: Testare afișare pe mobil/desktop și anunț pe canalele de social media."
+          ]
         },
         {
           "id": 2,
-          "action": "Refund fee la primul payout — 'Taxa de challenge se returnează'",
+          "action": "Refund fee la primul payout",
           "effort": "Mic",
           "impact": "Mare",
-          "cost": "$0 (doar text)"
+          "cost": "$0 (doar text)",
+          "problem_solved": "Elimină bariera psihologică de intrare. Traderii ezită să plătească taxa fără garanția returnării ei la succes.",
+          "daily_actions": [
+            "Ziua 1: Adăugare badge vizibil 'Taxă 100% Returnabilă la primul payout' pe pagina de prețuri.",
+            "Ziua 2: Actualizare T&C cu clauza oficială de refund.",
+            "Ziua 3: Verificare flux de checkout pentru a confirma că mesajul este vizibil înainte de plată."
+          ]
         },
         {
           "id": 3,
-          "action": "Pagină 'Payout Proof' — Screenshot-uri reale cu payout-uri",
+          "action": "Pagină 'Payout Proof'",
           "effort": "Mic",
           "impact": "Mare",
-          "cost": "$0"
+          "cost": "$0",
+          "problem_solved": "Lipsa dovezilor sociale (social proof) creează neîncredere. Traderii vor să vadă că alții chiar primesc banii.",
+          "daily_actions": [
+            "Ziua 1: Colectare 5-10 screenshot-uri reale (anonimizate) cu confirmări de payout.",
+            "Ziua 2: Creare pagină dedicată '/payout-proof' sau secțiune pe homepage cu aceste dovezi.",
+            "Ziua 3: Adăugare link către această pagină în footer și în email-urile de onboarding."
+          ]
         },
         {
           "id": 4,
-          "action": "Referral Program 20% — 'Invită un prieten, primești 20% discount'",
+          "action": "Referral Program 20%",
           "effort": "Mediu",
           "impact": "Mare",
-          "cost": "$0"
+          "cost": "$0",
+          "problem_solved": "Growth organic zero. Fiecare trader mulțumit este un canal de marketing gratuit dacă este incentivizat corect.",
+          "daily_actions": [
+            "Ziua 1: Configurare sistem de coduri unice de referral în dashboard-ul traderului.",
+            "Ziua 2: Redactare reguli clare: 'Invită un prieten, primești 20% discount la următorul challenge'.",
+            "Ziua 3: Lansare campanie email către baza de date existentă pentru a activa programul."
+          ]
         },
         {
           "id": 5,
-          "action": "Prima postare TikTok — 'De ce am interzis Martingale la G4'",
+          "action": "Prima postare TikTok: 'De ce am interzis Martingale'",
           "effort": "Mic",
           "impact": "Mediu",
-          "cost": "$0"
+          "cost": "$0",
+          "problem_solved": "Zero prezență pe platformele unde se află traderii retail. Trebuie să educăm piața, nu doar să vindem.",
+          "daily_actions": [
+            "Ziua 1: Scriere script de 45 secunde bazat pe hook-ul viral: 'Greșeala de $5,000 pe care o fac TOȚI traderii noi'.",
+            "Ziua 2: Filmare și editare rapidă (CapCut) cu subtitrări dinamice.",
+            "Ziua 3: Publicare pe TikTok, IG Reels și YouTube Shorts cu hashtag-ul #G4Markets."
+          ]
         },
         {
           "id": 6,
-          "action": "Prima postare Instagram — '3 reguli care te protejează'",
+          "action": "Prima postare Instagram: '3 reguli care te protejează'",
           "effort": "Mic",
           "impact": "Mediu",
-          "cost": "$0"
+          "cost": "$0",
+          "problem_solved": "Percepția că regulile noastre sunt 'capcane'. Trebuie să le reframe-ăm ca 'protecție pentru traderii serioși'.",
+          "daily_actions": [
+            "Ziua 1: Design carusel Instagram (Canva) cu 3 slide-uri: Consistență, Anti-Martingale, Scaling.",
+            "Ziua 2: Redactare caption educativ care explică 'De ce' din spatele fiecărei reguli.",
+            "Ziua 3: Publicare + interacțiune activă în comentarii pentru a construi comunitate."
+          ]
         },
         {
           "id": 7,
-          "action": "Primul articol blog — 'G4 Markets vs. FTMO: Analiză onestă'",
+          "action": "Primul articol blog: 'G4 Markets vs. FTMO: Analiză onestă'",
           "effort": "Mediu",
           "impact": "Mare",
-          "cost": "$0"
+          "cost": "$0",
+          "problem_solved": "Zero trafic organic SEO. Traderii caută comparații înainte să cumpere; trebuie să fim noi cei care fac comparația.",
+          "daily_actions": [
+            "Ziua 1: Scriere articol obiectiv (800-1000 cuvinte) folosind datele din tabelul competitor.",
+            "Ziua 2: Optimizare SEO (titlu, meta description, heading-uri) și adăugare imagini.",
+            "Ziua 3: Publicare pe blog + distribuire link pe LinkedIn și în newsletter."
+          ]
         },
         {
           "id": 8,
-          "action": "Live Chat (Tawk.to) — Gratuit, instalare în 30 min",
+          "action": "Live Chat (Tawk.to)",
           "effort": "Mic",
           "impact": "Mediu",
-          "cost": "$0"
+          "cost": "$0",
+          "problem_solved": "Ratare conversii din cauza întrebărilor nerăspundite instant. Încrederea se câștigă în primele 30 de secunde.",
+          "daily_actions": [
+            "Ziua 1: Creare cont gratuit Tawk.to și generare cod de embed.",
+            "Ziua 2: Instalare cod în `<head>` al site-ului și configurare mesaje de bun venit automate.",
+            "Ziua 3: Testare flux de chat de pe mobil și desktop + asignare notificări pe email/telefon."
+          ]
         },
         {
           "id": 9,
-          "action": "FAQ cu 20 întrebări — 'Ce e Martingale?', 'Cum funcționează payout-ul?'",
+          "action": "FAQ cu 20 întrebări esențiale",
           "effort": "Mic",
           "impact": "Mediu",
-          "cost": "$0"
+          "cost": "$0",
+          "problem_solved": "Tickete repetitive de suport care încarcă echipa. Traderii vor răspunsuri imediate, nu să aștepte un email.",
+          "daily_actions": [
+            "Ziua 1: Listare cele mai frecvente 20 întrebări din istoricul de suport (ex: 'Ce e Martingale?', 'Când primesc payout-ul?').",
+            "Ziua 2: Redactare răspunsuri clare, concise, cu link-uri către secțiunile relevante din T&C.",
+            "Ziua 3: Publicare pagină FAQ dedicată și adăugare link în meniu și în email-urile automate."
+          ]
         },
         {
           "id": 10,
-          "action": "Banner 'Risk Warning' — Pe toate paginile",
+          "action": "Banner 'Risk Warning' pe toate paginile",
           "effort": "Mic",
           "impact": "Mic",
-          "cost": "$0"
+          "cost": "$0",
+          "problem_solved": "Risc legal și de compliance. Regulatorii și partenerii de plată cer avertismente clare despre riscul trading-ului.",
+          "daily_actions": [
+            "Ziua 1: Redactare text standard de avertisment de risc (conform recomandărilor juridice).",
+            "Ziua 2: Implementare banner discret dar vizibil în footer-ul global al site-ului.",
+            "Ziua 3: Verificare afișare corectă pe toate subdomeniile (g4trade.online, g4markets.com)."
+          ]
         }
       ]
     },
