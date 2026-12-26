@@ -1616,5 +1616,556 @@
         ]
       }
     ]
+  },
+  "competitor_social_research": {
+    "metadata": {
+      "date": "2026-12-26",
+      "method": "Web research + competitor analysis + social media trends 2026",
+      "sources": [
+        "FTMO",
+        "FundingPips",
+        "The5ers",
+        "TikTok viral hooks data",
+        "Reddit r/Daytrading",
+        "Trustpilot"
+      ]
+    },
+    "competitor_comparison": {
+      "title": "G4 vs. Liderii de Piață",
+      "criteria": [
+        {
+          "name": "Fondat",
+          "FTMO": "2015 (11 ani)",
+          "FundingPips": "2022 (4 ani)",
+          "The5ers": "2011 (15 ani)",
+          "G4": "2025 (nou)"
+        },
+        {
+          "name": "Preț start challenge",
+          "FTMO": "$62-119",
+          "FundingPips": "$23-29 (cel mai ieftin)",
+          "The5ers": "$260-405",
+          "G4": "TBD"
+        },
+        {
+          "name": "Profit Split",
+          "FTMO": "80-90%",
+          "FundingPips": "60-100%",
+          "The5ers": "50-100%",
+          "G4": "80%"
+        },
+        {
+          "name": "Payouts",
+          "FTMO": "Lunar + Scaling",
+          "FundingPips": "Săptămânal",
+          "The5ers": "Lunar",
+          "G4": "TBD"
+        },
+        {
+          "name": "Platforme",
+          "FTMO": "MT4/MT5 + cTrader",
+          "FundingPips": "MT5 + cTrader + MatchTrader",
+          "The5ers": "MT5",
+          "G4": "cTrader"
+        },
+        {
+          "name": "Scaling Plan",
+          "FTMO": "+25% la 4 luni",
+          "FundingPips": "Automat",
+          "The5ers": "Dublează la 10% profit",
+          "G4": "❌ Nu avem"
+        },
+        {
+          "name": "Refund fee",
+          "FTMO": "✅ La primul payout",
+          "FundingPips": "✅ La primul payout",
+          "The5ers": "✅",
+          "G4": "❌ Nu avem"
+        },
+        {
+          "name": "Trustpilot",
+          "FTMO": "4.8★ (55k+)",
+          "FundingPips": "4.1★ (1,288)",
+          "The5ers": "4.6★ (12k+)",
+          "G4": "7 review-uri"
+        },
+        {
+          "name": "Referral Program",
+          "FTMO": "✅ 20% discount",
+          "FundingPips": "✅ Coduri affiliate",
+          "The5ers": "✅",
+          "G4": "❌ Nu avem"
+        },
+        {
+          "name": "Live Chat",
+          "FTMO": "✅ 24/7",
+          "FundingPips": "✅",
+          "The5ers": "✅",
+          "G4": "❌ Nu avem"
+        },
+        {
+          "name": "Academy/Educație",
+          "FTMO": "✅ Blog + Webinars",
+          "FundingPips": "✅ Blog",
+          "The5ers": "✅ Ghiduri",
+          "G4": "❌ Nu avem"
+        },
+        {
+          "name": "Tools gratuite",
+          "FTMO": "✅ 35+ FXBlue",
+          "FundingPips": "❌",
+          "The5ers": "❌",
+          "G4": "❌ Nu avem"
+        }
+      ]
+    },
+    "top_10_gaps": {
+      "title": "Ce fac competitorii mai bine decât noi",
+      "gaps": [
+        {
+          "id": 1,
+          "name": "Scaling Plan vizibil — The5ers dublează contul la fiecare 10% profit până la $4M",
+          "impact": "Traderii aleg firme unde pot crește",
+          "solution": "Adoptăm model The5ers: dublare la 10% profit",
+          "priority": "critical"
+        },
+        {
+          "id": 2,
+          "name": "Refund la primul payout — Toți competitorii rambursează taxa de challenge",
+          "impact": "Bariere de intrare psihologică",
+          "solution": "Adăugăm text 'Taxa se returnează la primul payout'",
+          "priority": "critical"
+        },
+        {
+          "id": 3,
+          "name": "Payouts săptămânale (FundingPips) — Traderii vor bani rapid",
+          "impact": "FundingPips crește rapid datorită acestui avantaj",
+          "solution": "Evaluăm payouts săptămânale sau bi-săptămânale",
+          "priority": "major"
+        },
+        {
+          "id": 4,
+          "name": "35+ tools gratuite FXBlue (FTMO) — Analiză, statistici, optimizare",
+          "impact": "FTMO justifică prețul mai mare prin tools",
+          "solution": "Integrăm tools similare sau parteneriat FXBlue",
+          "priority": "major"
+        },
+        {
+          "id": 5,
+          "name": "Swing Account (FTMO) — Fără restricții la news/weekend",
+          "impact": "Atrage traderii de swing trading",
+          "solution": "Creăm tip de cont 'Swing' fără restricții news",
+          "priority": "major"
+        },
+        {
+          "id": 6,
+          "name": "Referral 20% discount (FTMO) — Fiecare trader aduce altul",
+          "impact": "Growth organic zero",
+          "solution": "Lansăm referral program 20% discount",
+          "priority": "major"
+        },
+        {
+          "id": 7,
+          "name": "Blog activ + SEO — FundingPips publică săptămânal",
+          "impact": "Zero trafic organic",
+          "solution": "2 articole/săptămână pe blog",
+          "priority": "major"
+        },
+        {
+          "id": 8,
+          "name": "Social media challenge-uri — FundingPips: '$50,000 cash prize'",
+          "impact": "Zero prezență socială",
+          "solution": "Lansăm '$500 Cash Prize Challenge' cu #G4Markets",
+          "priority": "major"
+        },
+        {
+          "id": 9,
+          "name": "Transparență payout-uri — FTMO afișează '99.8% on-time payout rate'",
+          "impact": "Lipsă trust",
+          "solution": "Pagină 'Payout Proof' cu statistici reale",
+          "priority": "major"
+        },
+        {
+          "id": 10,
+          "name": "Consistency Rule 40% (The5ers) — Cel mai profitabil trade ≤ 40% din total",
+          "impact": "The5ers filtrează norocul",
+          "solution": "Adoptăm Consistency Rule 30-40%",
+          "priority": "major"
+        }
+      ]
+    },
+    "social_media_insights": {
+      "title": "Ce funcționează în nișa prop firm (2026)",
+      "trending_hooks": [
+        {
+          "id": 1,
+          "hook": "Predict the Future",
+          "engagement": "5.93%",
+          "trend": "Climbing",
+          "example": "Am știut că voi pierde înainte să intru în trade..."
+        },
+        {
+          "id": 2,
+          "hook": "Controversial Statement",
+          "engagement": "High",
+          "trend": "Stable",
+          "example": "Prop firms sunt o țeapă. Dar nu toate."
+        },
+        {
+          "id": 3,
+          "hook": "Don't answer too fast",
+          "engagement": "High",
+          "trend": "Stable",
+          "example": "Răspunsul la final — ține viewer-ul până la capăt"
+        },
+        {
+          "id": 4,
+          "hook": "Comments argue with each other",
+          "engagement": "Very High",
+          "trend": "Climbing",
+          "example": "Ești de acord că Martingale ar trebui interzis?"
+        },
+        {
+          "id": 5,
+          "hook": "Visual contrast",
+          "engagement": "High",
+          "trend": "Stable",
+          "example": "Contul meu înainte vs. după ce am aplicat regula de 2%"
+        }
+      ],
+      "top_30_clip_ideas": {
+        "categoria_1_pierderi_virale": [
+          {
+            "id": 1,
+            "hook": "Am pierdut $10,000 în 3 zile. Iată ce am învățat.",
+            "type": "Storytelling"
+          },
+          {
+            "id": 2,
+            "hook": "Prop firms NU vor să știi asta despre drawdown.",
+            "type": "Controversial"
+          },
+          {
+            "id": 3,
+            "hook": "Am trecut 3 challenge-uri. Al 4-lea m-a învățat totul.",
+            "type": "Transformation"
+          },
+          {
+            "id": 4,
+            "hook": "De ce 90% din traderi pică challenge-ul în prima săptămână.",
+            "type": "Statistică"
+          },
+          {
+            "id": 5,
+            "hook": "Greșeala de $5,000 pe care o fac TOȚI traderii noi.",
+            "type": "Warning"
+          }
+        ],
+        "categoria_2_cum_am_trecut": [
+          {
+            "id": 6,
+            "hook": "Am trecut challenge-ul de $100K în 12 zile. Iată strategia.",
+            "type": "Tutorial"
+          },
+          {
+            "id": 7,
+            "hook": "3 reguli simple care m-au ajutat să iau primul payout.",
+            "type": "Listicle"
+          },
+          {
+            "id": 8,
+            "hook": "De la $0 la $10,000 payout în 60 de zile — jurnalul meu.",
+            "type": "Documentar"
+          },
+          {
+            "id": 9,
+            "hook": "Cum am trecut FTMO din prima încercare (fără noroc).",
+            "type": "Authority"
+          },
+          {
+            "id": 10,
+            "hook": "Singurul indicator de care ai nevoie pentru prop firm.",
+            "type": "Contrarian"
+          }
+        ],
+        "categoria_3_de_ce_g4_e_diferit": [
+          {
+            "id": 11,
+            "hook": "De ce INTERZICEM Martingale la G4 Markets (și de ce îți place).",
+            "type": "Educațional"
+          },
+          {
+            "id": 12,
+            "hook": "Am analizat 100 de conturi breach. Iată ce au în comun.",
+            "type": "Data-driven"
+          },
+          {
+            "id": 13,
+            "hook": "Diferența dintre un trader de elită și un gambler (în 30 secunde).",
+            "type": "Comparison"
+          },
+          {
+            "id": 14,
+            "hook": "De ce nu oferim voucher de 50€ pentru review-uri.",
+            "type": "Transparență"
+          },
+          {
+            "id": 15,
+            "hook": "Cum detectăm boturile în 48 de ore — behind the scenes.",
+            "type": "Technical"
+          }
+        ],
+        "categoria_4_dezbateri": [
+          {
+            "id": 16,
+            "hook": "Regula noastră de 2% expunere cumulată — genială sau nebunie?",
+            "type": "Poll"
+          },
+          {
+            "id": 17,
+            "hook": "Un trader a zis că regulile noastre sunt prea stricte. Are dreptate?",
+            "type": "Controversial"
+          },
+          {
+            "id": 18,
+            "hook": "FTMO vs G4 Markets — care are reguli mai bune?",
+            "type": "Comparison"
+          },
+          {
+            "id": 19,
+            "hook": "Dacă ai 5 poziții de 1% pe EURUSD, ești în breach. Discutăm.",
+            "type": "Educațional"
+          },
+          {
+            "id": 20,
+            "hook": "Anti-Martingale: protecție sau control excesiv?",
+            "type": "Debate"
+          }
+        ],
+        "categoria_5_educatie_rapida": [
+          {
+            "id": 21,
+            "hook": "Ce e 'Thesis-Driven Stops' și de ce îți salvează contul.",
+            "type": "Concept"
+          },
+          {
+            "id": 22,
+            "hook": "Diferența dintre Martingale și Pyramiding (în 20 secunde).",
+            "type": "Clarificare"
+          },
+          {
+            "id": 23,
+            "hook": "De ce 2 trade-uri/zi e limita de aur.",
+            "type": "Statistică"
+          },
+          {
+            "id": 24,
+            "hook": "Cum calculezi riscul cumulativ pe active corelate.",
+            "type": "Tutorial"
+          },
+          {
+            "id": 25,
+            "hook": "Ce e 'churning' și de ce te costă un cont funded.",
+            "type": "Definiție"
+          }
+        ],
+        "categoria_6_payout_proof": [
+          {
+            "id": 26,
+            "hook": "Am primit $8,500 payout de la G4 Markets. Iată procesul.",
+            "type": "Testimonial"
+          },
+          {
+            "id": 27,
+            "hook": "Ziua payout-ului — ce se întâmplă în spate.",
+            "type": "Behind the scenes"
+          },
+          {
+            "id": 28,
+            "hook": "Primul meu payout vs. al 5-lea — ce s-a schimbat.",
+            "type": "Evolution"
+          },
+          {
+            "id": 29,
+            "hook": "Cât durează REALLY un payout la G4 Markets.",
+            "type": "Transparență"
+          },
+          {
+            "id": 30,
+            "hook": "Am cerut payout în timpul weekend-ului. Ce s-a întâmplat?",
+            "type": "Story"
+          }
+        ]
+      }
+    },
+    "seo_keywords": {
+      "title": "Cuvinte cheie + Oportunități SEO",
+      "keywords": [
+        {
+          "keyword": "best prop firm 2026",
+          "volume": "Foarte mare",
+          "competition": "Foarte mare",
+          "opportunity": "Blog comparativ"
+        },
+        {
+          "keyword": "FTMO vs FundingPips",
+          "volume": "Mare",
+          "competition": "Mare",
+          "opportunity": "Articol neutru"
+        },
+        {
+          "keyword": "cheapest prop firm challenge",
+          "volume": "Mare",
+          "competition": "Mare",
+          "opportunity": "Landing page"
+        },
+        {
+          "keyword": "how to pass prop firm challenge",
+          "volume": "Mare",
+          "competition": "Medie",
+          "opportunity": "Ghid educațional"
+        },
+        {
+          "keyword": "prop firm payout proof",
+          "volume": "Mediu",
+          "competition": "Mică",
+          "opportunity": "Video testimoniale"
+        },
+        {
+          "keyword": "prop firm rules explained",
+          "volume": "Mediu",
+          "competition": "Mică",
+          "opportunity": "Seria 'De ce interzicem...'"
+        },
+        {
+          "keyword": "is prop firm legit",
+          "volume": "Mediu",
+          "competition": "Mică",
+          "opportunity": "Pagină transparență"
+        },
+        {
+          "keyword": "prop firm scaling plan",
+          "volume": "Mic",
+          "competition": "Foarte mică",
+          "opportunity": "Articol + infografic"
+        },
+        {
+          "keyword": "anti-martingale trading rule",
+          "volume": "Foarte mic",
+          "competition": "Zero",
+          "opportunity": "OPORTUNITATE UNICĂ G4"
+        },
+        {
+          "keyword": "cumulative exposure prop firm",
+          "volume": "Zero",
+          "competition": "Zero",
+          "opportunity": "OPORTUNITATE UNICĂ G4"
+        }
+      ]
+    },
+    "quick_wins": {
+      "title": "10 Quick Wins (implementare în 7 zile)",
+      "wins": [
+        {
+          "id": 1,
+          "action": "Adaugă Scaling Plan pe site — 'Dublează contul la fiecare 10% profit'",
+          "effort": "Mic",
+          "impact": "Mare",
+          "cost": "$0"
+        },
+        {
+          "id": 2,
+          "action": "Refund fee la primul payout — 'Taxa de challenge se returnează'",
+          "effort": "Mic",
+          "impact": "Mare",
+          "cost": "$0 (doar text)"
+        },
+        {
+          "id": 3,
+          "action": "Pagină 'Payout Proof' — Screenshot-uri reale cu payout-uri",
+          "effort": "Mic",
+          "impact": "Mare",
+          "cost": "$0"
+        },
+        {
+          "id": 4,
+          "action": "Referral Program 20% — 'Invită un prieten, primești 20% discount'",
+          "effort": "Mediu",
+          "impact": "Mare",
+          "cost": "$0"
+        },
+        {
+          "id": 5,
+          "action": "Prima postare TikTok — 'De ce am interzis Martingale la G4'",
+          "effort": "Mic",
+          "impact": "Mediu",
+          "cost": "$0"
+        },
+        {
+          "id": 6,
+          "action": "Prima postare Instagram — '3 reguli care te protejează'",
+          "effort": "Mic",
+          "impact": "Mediu",
+          "cost": "$0"
+        },
+        {
+          "id": 7,
+          "action": "Primul articol blog — 'G4 Markets vs. FTMO: Analiză onestă'",
+          "effort": "Mediu",
+          "impact": "Mare",
+          "cost": "$0"
+        },
+        {
+          "id": 8,
+          "action": "Live Chat (Tawk.to) — Gratuit, instalare în 30 min",
+          "effort": "Mic",
+          "impact": "Mediu",
+          "cost": "$0"
+        },
+        {
+          "id": 9,
+          "action": "FAQ cu 20 întrebări — 'Ce e Martingale?', 'Cum funcționează payout-ul?'",
+          "effort": "Mic",
+          "impact": "Mediu",
+          "cost": "$0"
+        },
+        {
+          "id": 10,
+          "action": "Banner 'Risk Warning' — Pe toate paginile",
+          "effort": "Mic",
+          "impact": "Mic",
+          "cost": "$0"
+        }
+      ]
+    },
+    "strategic_conclusion": {
+      "title": "Concluzie Strategică",
+      "cannot_compete_on": [
+        "FTMO pe reputație (11 ani vs. 1 an)",
+        "FundingPips pe preț ($23 vs. orice)"
+      ],
+      "can_compete_on": [
+        {
+          "area": "Risk Management Superior",
+          "detail": "Singurii care educăm piața despre Anti-Martingale, Cumulative Exposure, Consistency Rules"
+        },
+        {
+          "area": "Educație + Transparență",
+          "detail": "'De ce avem aceste reguli' — conținut educativ pe care competitorii NU îl produc"
+        },
+        {
+          "area": "Scaling Plan Agresiv",
+          "detail": "Model The5ers (dublare la 10%) + refund fee = atractivitate maximă"
+        },
+        {
+          "area": "Comunitate",
+          "detail": "'$500 Cash Prize Challenge' + Content Rewards = traderii creează conținut pentru noi"
+        },
+        {
+          "area": "Data-Driven",
+          "detail": "'Am analizat 100 conturi breach' — authority prin date reale"
+        }
+      ]
+    }
   }
 }

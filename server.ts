@@ -1835,7 +1835,7 @@ Dacă nu există rezultate concludente sau actualizări recente clare, mențione
         data = { urgencies };
       }
       else if (cmd === "/help") {
-        responseText = `🤖 COMENZI HERMES ORCHESTRATOR:\n- /status (Stare generală & Health Check)\n- /raport (Acțiuni zilnice)\n- /risc (Matricea de riscuri)\n- /compliance (Urgențe critice)\n- /urgente (Toate urgențele)\n- /tcaudit (Rezumat Memorandum T&C)\n- /clauze (Clauze juridice propuse)\n- /flags (Flag-uri tehnice pentru Dev)\n- /roadmap (Roadmap 3 Faze)\n- /benchmark (G4 vs. FundingPips/FTMO)\n- /smbcapital (Aliniere strategică)\n- /audit (Deep Research Audit - 32 laguri)\n- /lags <dept> (Detalii laguri: it/marketing/legal/support/product/financiar)\n- /help (Această listă)`;
+        responseText = `🤖 COMENZI HERMES ORCHESTRATOR:\n- /status (Stare generală & Health Check)\n- /raport (Acțiuni zilnice)\n- /risc (Matricea de riscuri)\n- /compliance (Urgențe critice)\n- /urgente (Toate urgențele)\n- /tcaudit (Rezumat Memorandum T&C)\n- /clauze (Clauze juridice propuse)\n- /flags (Flag-uri tehnice pentru Dev)\n- /roadmap (Roadmap 3 Faze)\n- /benchmark (G4 vs. FundingPips/FTMO)\n- /smbcapital (Aliniere strategică)\n- /audit (Deep Research Audit - 32 laguri)\n- /lags <dept> (Detalii laguri: it/marketing/legal/support/product/financiar)\n- /competitors (Tabel comparativ competitori)\n- /social (Social media insights + hook-uri virale)\n- /gaps (Toate cele 10 gap-uri competitori)\n- /clipuri (Toate cele 30 idei de clipuri)\n- /help (Această listă)`;
         data = { commands: ["/status", "/raport", "/risc", "/compliance", "/urgente", "/help"] };
       }
 
@@ -1920,6 +1920,115 @@ Dacă nu există rezultate concludente sau actualizări recente clare, mențione
             responseText = `🔍 LAGURI DETALIATE:\n\n${deptDetails}`;
             data = { departments: filteredDepts };
           }
+        }
+      }
+
+
+      else if (cmd === "/competitors") {
+        const research = plan.competitor_social_research;
+        if (!research) {
+          responseText = "⚠️ Nu există competitor research disponibil.";
+        } else {
+          const comp = research.competitor_comparison;
+          const gaps = research.top_10_gaps;
+          
+          let table = `🏆 ${comp.title}\n\n`;
+          table += `📊 ${comp.criteria.length} criterii comparate:\n\n`;
+          
+          comp.criteria.slice(0, 8).forEach((c: any) => {
+            table += `• ${c.name}:\n`;
+            table += `  FTMO: ${c.FTMO}\n`;
+            table += `  FundingPips: ${c.FundingPips}\n`;
+            table += `  The5ers: ${c.The5ers}\n`;
+            table += `  G4: ${c.G4}\n\n`;
+          });
+          
+          table += `\n🔍 TOP ${gaps.gaps.length} GAP-URI (ce fac competitorii mai bine):\n\n`;
+          gaps.gaps.slice(0, 5).forEach((g: any) => {
+            const icon = g.priority === 'critical' ? '🔴' : '🟡';
+            table += `${icon} #${g.id} ${g.name}\n`;
+            table += `   💥 Impact: ${g.impact}\n`;
+            table += `   ✅ Soluție: ${g.solution}\n\n`;
+          });
+          
+          table += `\n💡 Folosește /gaps pentru toate cele ${gaps.gaps.length} gap-uri.`;
+          
+          responseText = table;
+          data = { competitors: comp, gaps: gaps };
+        }
+      }
+      else if (cmd === "/social") {
+        const research = plan.competitor_social_research;
+        if (!research) {
+          responseText = "⚠️ Nu există social media research disponibil.";
+        } else {
+          const social = research.social_media_insights;
+          
+          let output = `📱 ${social.title}\n\n`;
+          
+          output += `🔥 TOP 5 HOOK-URI VIRALE (2026):\n\n`;
+          social.trending_hooks.forEach((h: any) => {
+            output += `${h.id}. ${h.hook}\n`;
+            output += `   📈 Engagement: ${h.engagement} | Trend: ${h.trend}\n`;
+            output += `   💬 Exemplu: "${h.example}"\n\n`;
+          });
+          
+          output += `\n🎬 30 IDEI DE CLIPURI (6 categorii):\n\n`;
+          const categories = Object.entries(social.top_30_clip_ideas);
+          categories.forEach(([key, clips]: [string, any]) => {
+            const catName = key.replace('categoria_', '').replace(/_/g, ' ').toUpperCase();
+            output += `📁 ${catName} (${clips.length} clipuri)\n`;
+            clips.slice(0, 3).forEach((c: any) => {
+              output += `   ${c.id}. "${c.hook}" [${c.type}]\n`;
+            });
+            output += `   ... și încă ${clips.length - 3} clipuri\n\n`;
+          });
+          
+          output += `\n💡 Folosește /clipuri pentru toate cele 30 de idei.`;
+          
+          responseText = output;
+          data = { social: social };
+        }
+      }
+      else if (cmd === "/gaps") {
+        const research = plan.competitor_social_research;
+        if (!research) {
+          responseText = "⚠️ Nu există competitor research disponibil.";
+        } else {
+          const gaps = research.top_10_gaps;
+          let output = `🔍 TOATE CELE ${gaps.gaps.length} GAP-URI:\n\n`;
+          
+          gaps.gaps.forEach((g: any) => {
+            const icon = g.priority === 'critical' ? '🔴 CRITIC' : '🟡 MAJOR';
+            output += `${icon} #${g.id} ${g.name}\n`;
+            output += `💥 Impact: ${g.impact}\n`;
+            output += `✅ Soluție: ${g.solution}\n\n`;
+          });
+          
+          responseText = output;
+          data = { gaps: gaps };
+        }
+      }
+      else if (cmd === "/clipuri") {
+        const research = plan.competitor_social_research;
+        if (!research) {
+          responseText = "⚠️ Nu există social media research disponibil.";
+        } else {
+          const social = research.social_media_insights;
+          let output = `🎬 TOATE CELE 30 IDEI DE CLIPURI:\n\n`;
+          
+          const categories = Object.entries(social.top_30_clip_ideas);
+          categories.forEach(([key, clips]: [string, any]) => {
+            const catName = key.replace('categoria_', '').replace(/_/g, ' ').toUpperCase();
+            output += `📁 ${catName}:\n`;
+            clips.forEach((c: any) => {
+              output += `  ${c.id}. "${c.hook}" [${c.type}]\n`;
+            });
+            output += `\n`;
+          });
+          
+          responseText = output;
+          data = { clip_ideas: social.top_30_clip_ideas };
         }
       }
 

@@ -229,6 +229,71 @@ interface DeepResearchAudit {
   departments: AuditDepartment[];
 }
 
+
+interface CompetitorCriterion {
+  name: string;
+  FTMO: string;
+  FundingPips: string;
+  The5ers: string;
+  G4: string;
+}
+interface CompetitorGap {
+  id: number;
+  name: string;
+  impact: string;
+  solution: string;
+  priority: string;
+}
+interface TrendingHook {
+  id: number;
+  hook: string;
+  engagement: string;
+  trend: string;
+  example: string;
+}
+interface ClipIdea {
+  id: number;
+  hook: string;
+  type: string;
+}
+interface SEOKeyword {
+  keyword: string;
+  volume: string;
+  competition: string;
+  opportunity: string;
+}
+interface QuickWin {
+  id: number;
+  action: string;
+  effort: string;
+  impact: string;
+  cost: string;
+}
+interface CompetitorSocialResearch {
+  metadata: { date: string; method: string; sources: string[]; };
+  competitor_comparison: { title: string; criteria: CompetitorCriterion[]; };
+  top_10_gaps: { title: string; gaps: CompetitorGap[]; };
+  social_media_insights: {
+    title: string;
+    trending_hooks: TrendingHook[];
+    top_30_clip_ideas: {
+      categoria_1_pierderi_virale: ClipIdea[];
+      categoria_2_cum_am_trecut: ClipIdea[];
+      categoria_3_de_ce_g4_e_diferit: ClipIdea[];
+      categoria_4_dezbateri: ClipIdea[];
+      categoria_5_educatie_rapida: ClipIdea[];
+      categoria_6_payout_proof: ClipIdea[];
+    };
+  };
+  seo_keywords: { title: string; keywords: SEOKeyword[]; };
+  quick_wins: { title: string; wins: QuickWin[]; };
+  strategic_conclusion: {
+    title: string;
+    cannot_compete_on: string[];
+    can_compete_on: Array<{area: string; detail: string}>;
+  };
+}
+
 interface DecisionItem {
   id: number;
   decision: string;
@@ -296,6 +361,7 @@ interface G4PlanData {
   decisions: DecisionItem[];
   tc_audit_memorandum?: TCMemorandum;
   deep_research_audit?: DeepResearchAudit;
+  competitor_social_research?: CompetitorSocialResearch;
   marketing_entity_plan?: MarketingEntityPlan;
 }
 
@@ -420,6 +486,10 @@ export default function G4PlanDashboard({
   const [expandedVuln, setExpandedVuln] = useState<number | null>(null);
   const [copiedId, setCopiedId] = useState<number | null>(null);
   const [expandedDept, setExpandedDept] = useState<number | null>(null);
+
+  const [expandedGap, setExpandedGap] = useState<number | null>(null);
+  const [expandedClipCategory, setExpandedClipCategory] = useState<string | null>(null);
+
   const copyClause = (id: number, text: string) => {
     navigator.clipboard.writeText(text).then(() => { setCopiedId(id); setTimeout(() => setCopiedId(null), 2000); });
   };
@@ -1723,6 +1793,276 @@ export default function G4PlanDashboard({
             </div>
           </motion.section>
         )}
+
+                {/* i) COMPETITOR & SOCIAL MEDIA RESEARCH */}
+        {plan.competitor_social_research && (
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ...FADE_TRANSITION, delay: 0.22 }} className="space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500">
+                <TrendingUp className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Competitor & Social Media Research</h2>
+                <p className="text-xs text-slate-500">Analiză piață + trenduri social media · {plan.competitor_social_research.metadata.date}</p>
+              </div>
+            </div>
+
+            {/* Sumar rapid */}
+            <article className="frost-glass rounded-2xl border-l-4 border-indigo-500 bg-gradient-to-r from-indigo-500/5 to-transparent p-5">
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+                <div className="rounded-xl bg-slate-100 p-3 text-center dark:bg-slate-800/50">
+                  <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{plan.competitor_social_research.competitor_comparison.criteria.length}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">Criterii</p>
+                </div>
+                <div className="rounded-xl bg-red-100 p-3 text-center dark:bg-red-900/30">
+                  <p className="text-2xl font-bold text-red-700 dark:text-red-300">{plan.competitor_social_research.top_10_gaps.gaps.length}</p>
+                  <p className="text-xs text-red-600 dark:text-red-400">Gap-uri</p>
+                </div>
+                <div className="rounded-xl bg-violet-100 p-3 text-center dark:bg-violet-900/30">
+                  <p className="text-2xl font-bold text-violet-700 dark:text-violet-300">30</p>
+                  <p className="text-xs text-violet-600 dark:text-violet-400">Idei clipuri</p>
+                </div>
+                <div className="rounded-xl bg-emerald-100 p-3 text-center dark:bg-emerald-900/30">
+                  <p className="text-2xl font-bold text-emerald-700 dark:text-emerald-300">{plan.competitor_social_research.seo_keywords.keywords.length}</p>
+                  <p className="text-xs text-emerald-600 dark:text-emerald-400">Keywords SEO</p>
+                </div>
+                <div className="rounded-xl bg-amber-100 p-3 text-center dark:bg-amber-900/30">
+                  <p className="text-2xl font-bold text-amber-700 dark:text-amber-300">{plan.competitor_social_research.quick_wins.wins.length}</p>
+                  <p className="text-xs text-amber-600 dark:text-amber-400">Quick Wins</p>
+                </div>
+              </div>
+            </article>
+
+            {/* Tabel competitori - scroll orizontal mobil */}
+            <div className="space-y-3">
+              <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
+                <span>🏆</span> {plan.competitor_social_research.competitor_comparison.title}
+              </h3>
+              <div className="frost-glass overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                <table className="w-full min-w-[700px] border-collapse text-sm">
+                  <thead className="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50">
+                    <tr>
+                      <th className="px-3 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-400">Criteriu</th>
+                      <th className="px-3 py-3 text-left text-xs font-semibold text-blue-700 dark:text-blue-400">FTMO</th>
+                      <th className="px-3 py-3 text-left text-xs font-semibold text-emerald-700 dark:text-emerald-400">FundingPips</th>
+                      <th className="px-3 py-3 text-left text-xs font-semibold text-purple-700 dark:text-purple-400">The5ers</th>
+                      <th className="px-3 py-3 text-left text-xs font-semibold text-amber-700 dark:text-amber-400">G4</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                    {plan.competitor_social_research.competitor_comparison.criteria.map((c, idx) => (
+                      <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/30">
+                        <td className="px-3 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-300">{c.name}</td>
+                        <td className="px-3 py-2.5 text-xs text-slate-600 dark:text-slate-400">{c.FTMO}</td>
+                        <td className="px-3 py-2.5 text-xs text-slate-600 dark:text-slate-400">{c.FundingPips}</td>
+                        <td className="px-3 py-2.5 text-xs text-slate-600 dark:text-slate-400">{c.The5ers}</td>
+                        <td className="px-3 py-2.5 text-xs font-medium text-amber-700 dark:text-amber-300">{c.G4}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Top 10 Gaps - expandabile */}
+            <div className="space-y-3">
+              <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
+                <span>🔍</span> {plan.competitor_social_research.top_10_gaps.title}
+              </h3>
+              <div className="space-y-2">
+                {plan.competitor_social_research.top_10_gaps.gaps.map((gap) => {
+                  const priorityColors: Record<string, string> = {
+                    critical: 'border-red-500 bg-red-50 dark:bg-red-950/30',
+                    major: 'border-amber-500 bg-amber-50 dark:bg-amber-950/30'
+                  };
+                  const priorityLabels: Record<string, string> = {
+                    critical: '🔴 CRITIC',
+                    major: '🟡 MAJOR'
+                  };
+                  const color = priorityColors[gap.priority] || priorityColors.major;
+                  const label = priorityLabels[gap.priority] || '🟡 MAJOR';
+                  return (
+                    <article key={gap.id} className={`frost-glass overflow-hidden rounded-xl border-l-4 ${color}`}>
+                      <button onClick={() => setExpandedGap(expandedGap === gap.id ? null : gap.id)} className="flex w-full items-center justify-between gap-3 p-3 text-left">
+                        <div className="flex items-center gap-2">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/60 font-mono text-xs font-bold text-slate-700 dark:bg-slate-800/60 dark:text-slate-300">{gap.id}</span>
+                          <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{gap.name}</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-white/60 dark:bg-slate-800/60">{label}</span>
+                          <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform ${expandedGap === gap.id ? 'rotate-180' : ''}`} />
+                        </div>
+                      </button>
+                      {expandedGap === gap.id && (
+                        <div className="border-t border-slate-200 bg-white/40 p-3 dark:border-slate-800 dark:bg-slate-900/30">
+                          <p className="text-xs text-slate-600 dark:text-slate-400 mb-1"><strong>💥 Impact:</strong> {gap.impact}</p>
+                          <p className="text-xs text-slate-700 dark:text-slate-300"><strong>✅ Soluție:</strong> {gap.solution}</p>
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Social Media Insights */}
+            <div className="space-y-3">
+              <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
+                <span>📱</span> {plan.competitor_social_research.social_media_insights.title}
+              </h3>
+              
+              {/* Trending Hooks */}
+              <div className="frost-glass rounded-2xl border border-violet-500/30 bg-violet-500/5 p-4">
+                <p className="text-xs font-bold text-violet-900 dark:text-violet-300 mb-2">🔥 Top 5 Hook-uri Virale (2026)</p>
+                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {plan.competitor_social_research.social_media_insights.trending_hooks.map((h) => (
+                    <div key={h.id} className="rounded-lg bg-white/60 p-2 dark:bg-slate-800/60">
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-[10px] font-bold text-violet-700 dark:text-violet-300">#{h.id} {h.hook}</span>
+                        <span className={`text-[9px] rounded px-1 py-0.5 ${h.trend === 'Climbing' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-400'}`}>{h.trend}</span>
+                      </div>
+                      <p className="text-[10px] text-slate-600 dark:text-slate-400 italic">"{h.example}"</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 30 Clip Ideas - categorii expandabile */}
+              <div className="space-y-2">
+                <p className="text-xs font-bold text-slate-700 dark:text-slate-300">🎬 30 Idei de Clipuri (6 categorii × 5)</p>
+                {Object.entries(plan.competitor_social_research.social_media_insights.top_30_clip_ideas).map(([catKey, clips]) => {
+                  const catLabels: Record<string, string> = {
+                    categoria_1_pierderi_virale: '🔴 Pierderi Virale (500k+ views)',
+                    categoria_2_cum_am_trecut: '🟢 Cum am trecut (social proof)',
+                    categoria_3_de_ce_g4_e_diferit: '🔵 De ce G4 e diferit (brand)',
+                    categoria_4_dezbateri: '🟡 Dezbateri (engagement)',
+                    categoria_5_educatie_rapida: '📚 Educație rapidă (save & share)',
+                    categoria_6_payout_proof: '💰 Payout Proof (trust)'
+                  };
+                  const label = catLabels[catKey] || catKey;
+                  const isExpanded = expandedClipCategory === catKey;
+                  return (
+                    <article key={catKey} className="frost-glass overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-800">
+                      <button onClick={() => setExpandedClipCategory(isExpanded ? null : catKey)} className="flex w-full items-center justify-between p-3 text-left">
+                        <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">{label}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] text-slate-500">{(clips as ClipIdea[]).length} clipuri</span>
+                          <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                        </div>
+                      </button>
+                      {isExpanded && (
+                        <div className="border-t border-slate-200 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-900/30">
+                          <div className="space-y-1.5">
+                            {(clips as ClipIdea[]).map((clip) => (
+                              <div key={clip.id} className="flex items-start gap-2 text-xs">
+                                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 font-mono text-[10px] font-bold text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">{clip.id}</span>
+                                <div className="flex-1">
+                                  <p className="text-slate-700 dark:text-slate-300">"{clip.hook}"</p>
+                                  <p className="text-[10px] text-slate-500 italic">{clip.type}</p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* SEO Keywords */}
+            <div className="space-y-3">
+              <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
+                <span>🔎</span> {plan.competitor_social_research.seo_keywords.title}
+              </h3>
+              <div className="frost-glass overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                <table className="w-full min-w-[600px] border-collapse text-sm">
+                  <thead className="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50">
+                    <tr>
+                      <th className="px-3 py-2.5 text-left text-xs font-semibold text-slate-600 dark:text-slate-400">Keyword</th>
+                      <th className="px-3 py-2.5 text-left text-xs font-semibold text-slate-600 dark:text-slate-400">Volum</th>
+                      <th className="px-3 py-2.5 text-left text-xs font-semibold text-slate-600 dark:text-slate-400">Competiție</th>
+                      <th className="px-3 py-2.5 text-left text-xs font-semibold text-slate-600 dark:text-slate-400">Oportunitate</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                    {plan.competitor_social_research.seo_keywords.keywords.map((kw, idx) => (
+                      <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/30">
+                        <td className="px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 font-mono">{kw.keyword}</td>
+                        <td className="px-3 py-2 text-xs text-slate-600 dark:text-slate-400">{kw.volume}</td>
+                        <td className="px-3 py-2 text-xs text-slate-600 dark:text-slate-400">{kw.competition}</td>
+                        <td className="px-3 py-2 text-xs">
+                          {kw.opportunity.includes('UNICĂ') ? (
+                            <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">⭐ {kw.opportunity}</span>
+                          ) : (
+                            <span className="text-slate-600 dark:text-slate-400">{kw.opportunity}</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Quick Wins */}
+            <div className="space-y-3">
+              <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
+                <span>⚡</span> {plan.competitor_social_research.quick_wins.title}
+              </h3>
+              <div className="grid gap-2 md:grid-cols-2">
+                {plan.competitor_social_research.quick_wins.wins.map((w) => (
+                  <div key={w.id} className="frost-glass rounded-xl border border-slate-200/80 p-3 dark:border-slate-800">
+                    <div className="flex items-start gap-2">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-100 font-mono text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">{w.id}</span>
+                      <div className="flex-1">
+                        <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{w.action}</p>
+                        <div className="mt-1.5 flex flex-wrap gap-1">
+                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600 dark:bg-slate-800 dark:text-slate-400">⏱️ {w.effort}</span>
+                          <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${w.impact === 'Mare' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300'}`}>💥 {w.impact}</span>
+                          <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">💰 {w.cost}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Concluzie Strategică */}
+            <div className="space-y-3">
+              <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
+                <span>🎯</span> {plan.competitor_social_research.strategic_conclusion.title}
+              </h3>
+              <div className="grid gap-3 md:grid-cols-2">
+                <div className="frost-glass rounded-2xl border border-red-500/30 bg-red-500/5 p-4">
+                  <p className="text-xs font-bold text-red-900 dark:text-red-300 mb-2">❌ NU concurăm pe:</p>
+                  <ul className="space-y-1.5">
+                    {plan.competitor_social_research.strategic_conclusion.cannot_compete_on.map((item, idx) => (
+                      <li key={idx} className="text-xs text-red-800 dark:text-red-200 flex gap-1.5">
+                        <span className="shrink-0">•</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="frost-glass rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4">
+                  <p className="text-xs font-bold text-emerald-900 dark:text-emerald-300 mb-2">✅ Concurăm pe:</p>
+                  <ul className="space-y-2">
+                    {plan.competitor_social_research.strategic_conclusion.can_compete_on.map((item, idx) => (
+                      <li key={idx} className="text-xs">
+                        <p className="font-semibold text-emerald-800 dark:text-emerald-200">{item.area}</p>
+                        <p className="text-emerald-700/80 dark:text-emerald-300/80">{item.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </motion.section>
+        )}
+
 
                 {/* h) DEEP RESEARCH AUDIT — LAGURI PE DEPARTAMENTE */}
         {plan.deep_research_audit && (
