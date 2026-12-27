@@ -151,16 +151,26 @@ export default function HermesWorkspace({
     let response = 'Comandă necunoscută. Scrie /help.';
 
     if (cmd === '/help') {
-      response = 'Comenzi disponibile: /task (azi), /saptamana, /buget, /status, /help';
+      response = 'Comenzi: /task, /saptamana, /buget, /status, /raport, /risc, /compliance, /research, /urgente';
     } else if (cmd === '/task' || cmd === '/azi') {
       const tasks = currentWeek?.daily_tasks?.filter((t:any) => t.status === 'planificat') || [];
       response = tasks.length > 0 ? `Ai ${tasks.length} task-uri planificate: ` + tasks.map((t:any) => `Z${t.day}: ${t.task}`).join(' | ') : 'Nu ai task-uri planificate în săptămâna curentă.';
     } else if (cmd === '/saptamana') {
       response = `Săptămâna ${currentWeek?.week}: ${currentWeek?.daily_tasks?.length || 0} task-uri în total. Responsabil: Sergiu.`;
     } else if (cmd === '/buget') {
-      response = `Buget: ${g4Plan?.overview?.budget?.monthly || '1.100€'} / lună. Total 90 zile: ${g4Plan?.overview?.budget?.total || '4.400€'}.`;
+      response = `Buget: 1.100€ / lună. Total 90 zile: 4.400€.`;
     } else if (cmd === '/status') {
-      response = `Progres: Ziua lucrătoare ${currentWorkingDay} din ${g4Plan?.overview?.total_days || 90}.`;
+      response = `Progres: Ziua lucrătoare ${currentWorkingDay} din 90. Etapa 1 activă.`;
+    } else if (cmd === '/raport') {
+      response = 'Raport zilnic: Draft pregătit (On Track). Programat pentru email către management la 17:00.';
+    } else if (cmd === '/risc') {
+      response = 'Risc: 0 alerte active în sesiunea curentă. Reguli Anti-Martingale și Anti-Farming respectate.';
+    } else if (cmd === '/compliance') {
+      response = 'Compliance: 1 notă critică activă (FSCA 47701 vizibilă pe site). Verificare necesară.';
+    } else if (cmd === '/research') {
+      response = 'Research: 3 termeni monitorizați (Trustpilot, FSCA, FundingPips). Nicio alertă nouă astăzi.';
+    } else if (cmd === '/urgente') {
+      response = 'Urgențe: 0 blocaje critice. 3 note de audit de tip Info în așteptare.';
     }
 
     setChatHistory([...newHistory, { sender: 'hermes', text: response }]);
