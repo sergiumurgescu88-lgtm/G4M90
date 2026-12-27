@@ -70,7 +70,7 @@
             "estimate": "200€"
           },
           {
-            "name": "Adi (ambassador & operations)",
+            "name": "Sergiu (operations)",
             "estimate": "200€"
           },
           {
@@ -96,7 +96,7 @@
       }
     },
     "team": {
-      "operational": "Sergiu & Adi",
+      "operational": "Sergiu",
       "owner": "Ionuț (G4Markets)",
       "responsibilities": [
         "Configurare platformă PropAccount",
@@ -457,9 +457,9 @@
       "actions": [
         "Stop voucher",
         "Ticket Trustpilot",
-        "Ștergere FSCA 47701 de pe site"
+        "Ștergere FSCA 47701"
       ],
-      "responsible": "Ionut + Sergiu",
+      "responsible": "Sergiu",
       "daily_tasks": [
         {
           "day": 1,
@@ -493,13 +493,13 @@
         },
         {
           "day": 6,
-          "task": "Document Content Strategy (30 idei clipuri + 5 hook-uri virale)",
+          "task": "Document Content Strategy (30 idei + 5 hook-uri)",
           "responsible": "Sergiu",
           "status": "planificat"
         },
         {
           "day": 7,
-          "task": "Calendar editorial 30 zile + verificare website g4markets.com",
+          "task": "Calendar editorial 30 zile + verificare website",
           "responsible": "Sergiu",
           "status": "planificat"
         }
@@ -510,9 +510,9 @@
       "actions": [
         "Acces DNS",
         "Cont Trustpilot Business",
-        "Trimitere documente revendicare WikiFX"
+        "Revendicare WikiFX"
       ],
-      "responsible": "Sergiu & Adi",
+      "responsible": "Sergiu",
       "daily_tasks": [
         {
           "day": 8,
@@ -528,7 +528,7 @@
         },
         {
           "day": 10,
-          "task": "Post Instagram #1 '3 reguli care te protejează de breach'",
+          "task": "Post Instagram #1 '3 reguli care te protejează'",
           "responsible": "Sergiu",
           "status": "planificat"
         },
@@ -559,17 +559,17 @@
       ]
     },
     {
-      "week": "3-4",
+      "week": "3",
       "actions": [
         "Aprobare clauze T&C",
-        "Activare trigger-e automate email Trustpilot",
-        "Implementare 'Soft Flags' în backend"
+        "Activare trigger-e Trustpilot",
+        "Implementare 'Soft Flags'"
       ],
-      "responsible": "Ionut + Legal + Sergiu",
+      "responsible": "Sergiu",
       "daily_tasks": [
         {
           "day": 15,
-          "task": "Publicare video TikTok #2 + Post Instagram #2 (Transparență/Payout)",
+          "task": "Publicare video TikTok #2 + Post Instagram #2",
           "responsible": "Sergiu",
           "status": "planificat"
         },
@@ -612,13 +612,13 @@
       ]
     },
     {
-      "week": "5-8",
+      "week": "4",
       "actions": [
-        "Actualizare T&C cu noile clauze",
-        "Activare 'Hard Breach' după acceptarea utilizatorului",
-        "Analiza primelor 50-80 review-uri Trustpilot"
+        "Actualizare T&C",
+        "Activare 'Hard Breach'",
+        "Analiza primelor 50-80 review-uri"
       ],
-      "responsible": "Sergiu & Adi (Marketing)",
+      "responsible": "Sergiu",
       "daily_tasks": [
         {
           "day": 22,
@@ -658,60 +658,431 @@
         },
         {
           "day": 28,
-          "task": "Raport lunar Faza 1 & 2 către Ionuț (KPI, buget, Go/No-Go Luna 2)",
+          "task": "Raport lunar Faza 1 & 2 către Ionuț (KPI, buget, Go/No-Go)",
           "responsible": "Sergiu",
           "status": "planificat"
         }
       ]
     },
     {
-      "week": "9-13",
+      "week": "5",
       "actions": [
-        "Evaluare: 200+ review-uri Trustpilot?",
-        "Scor WikiFX peste 4.0?",
-        "Activare modul 'Interviu de Compliance' pentru payout-uri mari"
+        "Analiză performanță 60 zile",
+        "Optimizare funnel conversie",
+        "Răspuns review-uri"
       ],
-      "responsible": "Toată echipa",
+      "responsible": "Sergiu",
       "daily_tasks": [
         {
           "day": 29,
-          "task": "Video TikTok #4 + YouTube Shorts (hook viral)",
+          "task": "Analiză completă performanță 60 zile (ads, content, influencer)",
           "responsible": "Sergiu",
           "status": "planificat"
         },
         {
           "day": 30,
-          "task": "Video TikTok #5 + Instagram Reels",
+          "task": "Identificare top 3 canale care aduc cei mai mulți traderi",
           "responsible": "Sergiu",
           "status": "planificat"
         },
         {
           "day": 31,
-          "task": "Analiză performanță ads (primele rezultate Google/Meta)",
+          "task": "Eliminare canale subperformante + realocare buget",
           "responsible": "Sergiu",
           "status": "planificat"
         },
         {
           "day": 32,
-          "task": "Optimizare ads bazată pe date (A/B testing creatives)",
+          "task": "Video TikTok #4 + YouTube Shorts (hook viral bazat pe date)",
           "responsible": "Sergiu",
           "status": "planificat"
         },
         {
           "day": 33,
-          "task": "Video TikTok #6 (hook viral nou)",
+          "task": "Articol blog #4 (case study: 'Cum am crescut cu 300% în 60 zile')",
           "responsible": "Sergiu",
           "status": "planificat"
         },
         {
           "day": 34,
-          "task": "Articol blog #2 (SEO focus: 'prop firm scaling plan')",
+          "task": "Optimizare funnel de conversie (landing page, CTA, UX)",
           "responsible": "Sergiu",
           "status": "planificat"
         },
         {
           "day": 35,
           "task": "Review și răspuns profesional la toate review-urile Trustpilot",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
+    },
+    {
+      "week": "6",
+      "actions": [
+        "Scale winners",
+        "Noi parteneriate influencer",
+        "Analiză săptămânală"
+      ],
+      "responsible": "Sergiu",
+      "daily_tasks": [
+        {
+          "day": 36,
+          "task": "Double down pe top 3 canale (scale ads 2x)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 37,
+          "task": "Video TikTok #5 (testimonial trader funded)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 38,
+          "task": "Post Instagram #10 (carusel: '5 reguli care te protejează')",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 39,
+          "task": "Outreach la încă 3 micro-influencers (doar cei cu ROI pozitiv)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 40,
+          "task": "Video colaborare cu influencer #3",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 41,
+          "task": "Articol blog #5 (SEO: 'anti-martingale trading rule')",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 42,
+          "task": "Analiză săptămânală + ajustare strategie",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
+    },
+    {
+      "week": "7",
+      "actions": [
+        "Planificare Trading Contest",
+        "Lansare contest",
+        "Monitorizare înscrieri"
+      ],
+      "responsible": "Sergiu",
+      "daily_tasks": [
+        {
+          "day": 43,
+          "task": "Planificare '$500 Cash Prize Challenge'",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 44,
+          "task": "Creare materiale promoționale contest",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 45,
+          "task": "Lansare contest pe toate canalele",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 46,
+          "task": "Video TikTok #6 (promovare contest)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 47,
+          "task": "Post Instagram #11 (contest rules)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 48,
+          "task": "Outreach comunități pentru contest (Reddit, Facebook groups)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 49,
+          "task": "Monitorizare înscrieri + engagement",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
+    },
+    {
+      "week": "8",
+      "actions": [
+        "Optimizare sisteme",
+        "Raport Luna 2",
+        "Decizie Go/No-Go Luna 3"
+      ],
+      "responsible": "Sergiu",
+      "daily_tasks": [
+        {
+          "day": 50,
+          "task": "Video TikTok #7 (update contest progress)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 51,
+          "task": "Scale ads (double down pe ce funcționează)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 52,
+          "task": "Articol blog #6 (data-driven: 'Am analizat 100 conturi breach')",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 53,
+          "task": "Video TikTok #8 (educativ: 'De ce interzicem Martingale')",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 54,
+          "task": "Optimizare SEO on-page (prin PropGenie)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 55,
+          "task": "Pregătire raport Luna 2 (KPI, buget, metrici)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 56,
+          "task": "Raport Luna 2 către Ionuț (decizie Go/No-Go Luna 3)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
+    },
+    {
+      "week": "9",
+      "actions": [
+        "Analiză trimestrială",
+        "Reallocare buget",
+        "Optimizare SEO avansat"
+      ],
+      "responsible": "Sergiu",
+      "daily_tasks": [
+        {
+          "day": 57,
+          "task": "Analiză completă performanță 90 zile (toate metricile)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 58,
+          "task": "Identificare top 3 canale care aduc cei mai mulți traderi (Q3)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 59,
+          "task": "Eliminare canale subperformante + realocare buget",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 60,
+          "task": "Video TikTok #9 (hook viral bazat pe date reale Q3)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 61,
+          "task": "Articol blog #7 (case study: 'Cum am crescut cu 500% în 90 zile')",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 62,
+          "task": "Optimizare funnel de conversie (landing page, CTA, UX)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 63,
+          "task": "Review și răspuns la toate review-urile Trustpilot (țintă: 200+)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
+    },
+    {
+      "week": "10",
+      "actions": [
+        "Scale agresiv",
+        "Noi parteneriate",
+        "Analiză competitori"
+      ],
+      "responsible": "Sergiu",
+      "daily_tasks": [
+        {
+          "day": 64,
+          "task": "Double down pe top 3 canale (scale ads 3x)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 65,
+          "task": "Video TikTok #10 (testimonial trader funded Q3)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 66,
+          "task": "Post Instagram #12 (carusel: '5 reguli care te protejează')",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 67,
+          "task": "Outreach la încă 3 micro-influencers (doar cei cu ROI pozitiv)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 68,
+          "task": "Video colaborare cu influencer #4",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 69,
+          "task": "Articol blog #8 (SEO: 'cumulative exposure prop firm')",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 70,
+          "task": "Analiză săptămânală + ajustare strategie",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
+    },
+    {
+      "week": "11",
+      "actions": [
+        "Automatizare avansată",
+        "SEO on-page",
+        "Testare A/B"
+      ],
+      "responsible": "Sergiu",
+      "daily_tasks": [
+        {
+          "day": 71,
+          "task": "Automatizare email Trustpilot (trigger-e avansate)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 72,
+          "task": "Creare template-uri reutilizabile pentru content (Canva, CapCut)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 73,
+          "task": "Configurare analytics avansat (Google Analytics 4, Meta Pixel)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 74,
+          "task": "Video TikTok #11 (educativ: 'Cum funcționează scaling plan-ul')",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 75,
+          "task": "Post Instagram #13 (behind the scenes: o zi din viața unui trader)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 76,
+          "task": "Optimizare SEO on-page (toate paginile importante)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 77,
+          "task": "Testare A/B pe landing page (2 variante)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
+    },
+    {
+      "week": "12",
+      "actions": [
+        "Raport final Luna 3",
+        "Plan strategic Luna 4",
+        "Decizie Go/No-Go"
+      ],
+      "responsible": "Sergiu",
+      "daily_tasks": [
+        {
+          "day": 78,
+          "task": "Video TikTok #12 (recap: '90 zile de G4 Markets')",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 79,
+          "task": "Post Instagram #14 (infografic: progres 90 zile)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 80,
+          "task": "Articol blog #9 (data-driven: 'Am analizat 500 conturi')",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 81,
+          "task": "Pregătire raport final Luna 3 (KPI, buget, ROI, metrici)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 82,
+          "task": "Analiză competitori (ce s-a schimbat în 90 zile)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 83,
+          "task": "Plan strategic Luna 4 (propunere către Ionuț)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 84,
+          "task": "Raport final Luna 3 către Ionuț (decizie Go/No-Go Luna 4)",
           "responsible": "Sergiu",
           "status": "planificat"
         }
@@ -735,7 +1106,7 @@
         "Cont Trustpilot Business",
         "Trimitere documente revendicare WikiFX"
       ],
-      "responsible": "Sergiu & Adi"
+      "responsible": "Sergiu"
     },
     {
       "week": "3-4",
@@ -753,7 +1124,7 @@
         "Activare 'Hard Breach' după acceptarea utilizatorului",
         "Analiza primelor 50-80 review-uri Trustpilot"
       ],
-      "responsible": "Sergiu & Adi (Marketing)"
+      "responsible": "Sergiu"
     },
     {
       "week": "9-13",
@@ -864,7 +1235,7 @@
     {
       "id": 4,
       "decision": "Acces DNS pentru g4markets.com și g4trade.com",
-      "who": "Sergiu & Adi",
+      "who": "Sergiu",
       "deadline": "7 zile",
       "status": "pending"
     },
@@ -1123,25 +1494,25 @@
             {
               "day": 1,
               "action": "Creare pagină 'About Us' pe g4markets.com cu date juridice complete",
-              "responsible": "Sergiu & Adi",
+              "responsible": "Sergiu",
               "status": "pending"
             },
             {
               "day": 2,
               "action": "Creare pagină 'Contact' cu NAP consistent",
-              "responsible": "Sergiu & Adi",
+              "responsible": "Sergiu",
               "status": "pending"
             },
             {
               "day": 3,
               "action": "Implementare schema.org Organization în header",
-              "responsible": "Sergiu & Adi",
+              "responsible": "Sergiu",
               "status": "pending"
             },
             {
               "day": 4,
               "action": "Verificare Google Search Console + Bing Webmaster",
-              "responsible": "Sergiu & Adi",
+              "responsible": "Sergiu",
               "status": "pending"
             },
             {
@@ -1537,7 +1908,7 @@
       "phase_1": {
         "duration": "0-30 zile",
         "cost": "$0",
-        "impact": "CRSergiu & AdiIC",
+        "impact": "CRITIC",
         "action": "Integrare clauze în T&C (AnyDesk, Expunere Cumulată, Martingale)"
       },
       "phase_2": {
@@ -1577,7 +1948,7 @@
     },
     "departments": [
       {
-        "name": "Sergiu & Adi / Tehnic",
+        "name": "Sergiu / Tehnic",
         "icon": "💻",
         "color": "blue",
         "critical": 1,
@@ -2331,13 +2702,13 @@
           "keyword": "anti-martingale trading rule",
           "volume": "Foarte mic",
           "competition": "Zero",
-          "opportunity": "OPORTUNSergiu & AdiATE UNICĂ G4"
+          "opportunity": "OPORTUNITATE UNICĂ G4"
         },
         {
           "keyword": "cumulative exposure prop firm",
           "volume": "Zero",
           "competition": "Zero",
-          "opportunity": "OPORTUNSergiu & AdiATE UNICĂ G4"
+          "opportunity": "OPORTUNITATE UNICĂ G4"
         }
       ]
     },

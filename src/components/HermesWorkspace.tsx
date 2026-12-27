@@ -8,6 +8,7 @@ import {
   SlidersHorizontal,
   Terminal,
   Zap,
+  Calendar,
 } from 'lucide-react';
 import AuditJournal from './AuditJournal';
 import DocumentAnalyzer from './DocumentAnalyzer';
@@ -394,6 +395,43 @@ export default function HermesWorkspace({
             currentDay={dayLabel}
             onProposeAuditNote={setAuditDraft}
           />
+<!{ 🆕 PANOU TASK-URI SERGIU */}
+{currentWeek && (
+  <section className="frost-glass frost-hairline-top rounded-3xl p-5 sm:p-6 mt-6">
+    <div className="flex items-start justify-between gap-3 mb-4">
+      <div>
+        <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-[#e8c574]/85">
+          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Plan Operaæional</span>
+        </p>
+        <h2 className="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">
+          Task-urile lui Sergiu — Săptñmna {currentWeek.week}
+        </h2>
+      </div>
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#e8c574]/20 px-2.5 py-1 text-xs font-semibold text-[#785410] dark:text-[#f5df9e]">
+        {currentWeek.daily_tasks?.filter((t: any) => t.status === 'planificat').length || 0} task-uri rămase
+      </span>
+    </div>
+    <div className="space-y-3">
+      {currentWeek.daily_tasks?.map((task: any, index: number) => (
+        <div key={index} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700/50 dark:bg-slate-800/50">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e8c574]/20 text-xs font-bold text-[#785410] dark:bg-[#e8c574]/20 dark:text-[#f5df9e]">
+            Z{task.day}
+          </div>
+          <div className="flex-1">
+            <p className="text-sm font-medium text-slate-900 dark:text-white">{task.task}</p>
+            <div className="mt-1 flex items-center gap-2">
+              <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${task.status === 'planificat' ? 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'}`}>
+                {task.status}
+              </span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400">Resp: {task.responsible}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
         </div>
 
         {/* Simulator de Execuție & Guardrails (Order Execution Simulator) */}
