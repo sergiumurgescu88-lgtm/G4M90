@@ -56,7 +56,7 @@
     },
     "budget": {
       "monthly": {
-        "label": "1.100€ × 4 luni = 4.400€",
+        "label": "900€ × 3 luni = 2.700€",
         "monthlyEur": 1100,
         "months": 4,
         "totalEur": 4400,
@@ -67,10 +67,6 @@
           },
           {
             "name": "Content creation (video + blog)",
-            "estimate": "200€"
-          },
-          {
-            "name": "Operațiuni si diverse",
             "estimate": "200€"
           },
           {
