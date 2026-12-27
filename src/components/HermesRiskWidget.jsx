@@ -40,7 +40,7 @@ const INITIAL_ALERTS = [
     id: 'h-init-3',
     type: 'success',
     timestamp: '09:25:10',
-    text: '✅ HERMES: Raportul zilnic a fost generat și pregătit pentru email către adi@ și ionut@.',
+    text: '✅ HERMES: Raportul zilnic a fost generat și pregătit pentru email către ionut@.',
   },
 ];
 
@@ -122,7 +122,7 @@ function buildSimulatedResponse(rawCommand, context) {
   if (cmd === '/raport') {
     return {
       type: 'success',
-      text: `✅ HERMES [RAPORT]: Raport zilnic pregătit (${reportsCount} înregistrări, ${blockedCount} blocaje). Destinatari: adi@g4trade.online, ionut@g4trade.online.`,
+      text: `✅ HERMES [RAPORT]: Raport zilnic pregătit (${reportsCount} înregistrări, ${blockedCount} blocaje). Destinatari: ionut@g4trade.online.`,
     };
   }
 

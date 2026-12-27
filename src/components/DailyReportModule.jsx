@@ -33,7 +33,7 @@ import {
 } from '../services/g4Database';
 import VoiceMicButton from './VoiceMicButton';
 
-const MANAGEMENT_RECIPIENTS = 'adi@g4trade.online, ionut@g4trade.online';
+const MANAGEMENT_RECIPIENTS = 'ionut@g4trade.online';
 
 const SPRING_TRANSITION = {
   type: 'spring',

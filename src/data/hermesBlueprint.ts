@@ -85,7 +85,7 @@ export const HERMES_BLUEPRINT: HermesBlueprint = {
       interval: `${stage.isoStart}..${stage.isoFinal}`,
     })),
   },
-  managementRecipients: ['adi@g4trade.online', 'ionut@g4trade.online'],
+  managementRecipients: ['ionut@g4trade.online'],
   securityGuardrails: [
     'READ_AND_PROPOSE_ONLY: sub-agenții nu au drept de aprobare sau modificare directă pe g4trade.com / T&C.',
     'Severitatea notelor este clasificată calibrat prin Gemini Decision 2 (POST /api/audit-severity).',
@@ -175,7 +175,7 @@ export const HERMES_BLUEPRINT: HermesBlueprint = {
       databaseCalls: ['getReportsByDate(date)', 'saveReport(report)', 'getAuditEntries()'],
       targetModule: 'DailyReportModule',
       outputPolicy: 'DRAFT_ONLY',
-      escalateTo: 'adi@g4trade.online, ionut@g4trade.online',
+      escalateTo: 'ionut@g4trade.online',
       defaultEnabled: true,
       simulatedLastRun: {
         timestamp: '22.12.2026 · 17:00',
