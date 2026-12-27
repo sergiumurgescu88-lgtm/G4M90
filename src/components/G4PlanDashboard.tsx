@@ -885,51 +885,6 @@ export default function G4PlanDashboard({
             </div>
           )}
 
-          {/* 🆕 PROPACCOUNT INTEGRATION */}
-          {plan.overview?.propaccount_integration && (
-            <div className="frost-glass rounded-3xl p-6">
-              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-[#f8ecc7]">
-                🤝 PropAccount Integration (Franciză White-Label)
-              </h2>
-              <div className="mt-3 flex flex-wrap gap-3 text-xs">
-                <span className="rounded-lg bg-slate-100 px-3 py-1.5 dark:bg-slate-800">
-                  <span className="font-semibold text-slate-600 dark:text-slate-400">Model:</span>{' '}
-                  <span className="text-slate-900 dark:text-white">{plan.overview.propaccount_integration.model}</span>
-                </span>
-                <span className="rounded-lg bg-slate-100 px-3 py-1.5 dark:bg-slate-800">
-                  <span className="font-semibold text-slate-600 dark:text-slate-400">Provider:</span>{' '}
-                  <span className="text-slate-900 dark:text-white">{plan.overview.propaccount_integration.provider}</span>
-                </span>
-                <span className="rounded-lg bg-slate-100 px-3 py-1.5 dark:bg-slate-800">
-                  <span className="font-semibold text-slate-600 dark:text-slate-400">Setup:</span>{' '}
-                  <span className="text-slate-900 dark:text-white">{plan.overview.propaccount_integration.setup_fee}</span>
-                </span>
-                <span className="rounded-lg bg-slate-100 px-3 py-1.5 dark:bg-slate-800">
-                  <span className="font-semibold text-slate-600 dark:text-slate-400">Revenue share:</span>{' '}
-                  <span className="text-slate-900 dark:text-white">{plan.overview.propaccount_integration.revenue_share}</span>
-                </span>
-              </div>
-              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div>
-                  <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Ce furnizează PropAccount</p>
-                  <ul className="mt-1 space-y-1">
-                    {plan.overview.propaccount_integration.what_they_provide.map((p, i) => (
-                      <li key={i} className="text-xs text-slate-700 dark:text-slate-300">• {p}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">Ce facem noi (Sergiu & Adi)</p>
-                  <ul className="mt-1 space-y-1">
-                    {plan.overview.propaccount_integration.what_we_do.map((w, i) => (
-                      <li key={i} className="text-xs text-slate-700 dark:text-slate-300">• {w}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* Visual Timeline with Progress Bars per Week */}
           <div className="frost-glass frost-hairline-top rounded-3xl p-5 md:p-6">
             <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
