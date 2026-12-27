@@ -136,6 +136,9 @@ export default function HermesWorkspace({
   );
 
   // Evaluare guardrail pentru simulatorul de Order Execution
+  const [g4Plan, setG4Plan] = useState<any>(null);
+  const [currentWeek, setCurrentWeek] = useState<any>(null);
+  useEffect(() => { fetch("/api/g4-plan").then(r=>r.json()).then(d => { const tl = d.timeline || []; const idx = Math.min(Math.max(0, Math.ceil((currentWorkingDay || 1) / 7) - 1), tl.length - 1); setCurrentWeek(tl[idx] || tl[0]); }).catch(e => console.error("Eroare:", e)); }, [currentWorkingDay]);
   const simulation = useMemo(() => {
     const bal = Math.max(1000, Number(balance) || 0);
     const risk = Math.max(0, Number(riskPct) || 0);
@@ -395,7 +398,7 @@ export default function HermesWorkspace({
             currentDay={dayLabel}
             onProposeAuditNote={setAuditDraft}
           />
-<!{ 🆕 PANOU TASK-URI SERGIU */}
+{/* 🆕 PANOU TASK-URI SERGIU */}
 {currentWeek && (
   <section className="frost-glass frost-hairline-top rounded-3xl p-5 sm:p-6 mt-6">
     <div className="flex items-start justify-between gap-3 mb-4">
