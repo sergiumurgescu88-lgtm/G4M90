@@ -2,7 +2,7 @@
   {
     "id": 1,
     "date": "2026-12-27",
-    "author": "Sergiu (Manager)",
+    "author": "Sergiu (Observator)",
     "action": "RESTRUCTURARE TIMELINE: 12 SĂPTĂMÂNI INDIVIDUALE (84 TASK-URI)",
     "details": "Am transformat intervalele grupate în 12 săptămâni individuale distincte. Fiecare săptămână are 7 task-uri zilnice concrete, atribuite exclusiv lui Sergiu.",
     "affected_items": [
@@ -13,7 +13,7 @@
   {
     "id": 2,
     "date": "2026-12-27",
-    "author": "Sergiu (Manager)",
+    "author": "Sergiu (Observator)",
     "action": "INTEGRARE HERMES: PANOU VIZUAL TASK-URI SERGIU",
     "details": "Am adăugat un panou vizual în HermesWorkspace care citește din /api/g4-plan și afișează task-urile zilnice ale lui Sergiu.",
     "affected_items": [
@@ -24,7 +24,7 @@
   {
     "id": 3,
     "date": "2026-12-27",
-    "author": "Sergiu (Manager)",
+    "author": "Sergiu (Observator)",
     "action": "ELIMINARE COMPLETĂ 'ADI' DIN PLAN + REPARARE STRINGURI",
     "details": "Adi este doar intermediarul la angajare. ZERO implicare operațională. Am eliminat toate referințele la 'Sergiu & Adi' și am reparat stringurile corupte.",
     "affected_items": [
@@ -35,7 +35,7 @@
   {
     "id": 4,
     "date": "2026-12-27",
-    "author": "Sergiu (Manager)",
+    "author": "Sergiu (Observator)",
     "action": "ȘTERGERE SECȚIUNE PROPACCOUNT INTEGRATION DIN UI",
     "details": "Am eliminat secțiunea hardcodată din G4PlanDashboard.tsx care nu își avea rostul în interfața finală.",
     "affected_items": [
@@ -46,7 +46,7 @@
   {
     "id": 5,
     "date": "2026-12-27",
-    "author": "Sergiu (Manager)",
+    "author": "Sergiu (Observator)",
     "action": "EXTINDERE COMENZI TERMINAL HERMES",
     "details": "Am activat comenzile /raport, /risc, /compliance, /research, /urgente în terminalul Hermes.",
     "affected_items": [
@@ -57,7 +57,7 @@
   {
     "id": 6,
     "date": "2026-12-28",
-    "author": "Sergiu (Manager)",
+    "author": "Sergiu (Observator)",
     "action": "CORECȚARE ISTORIC BLACK BOX",
     "details": "Am șters intrările istorice incorecte care îl menționau pe Adi ca 'co-manager' sau 'partener operațional'. Istoricul reflectă acum adevărul.",
     "affected_items": [
