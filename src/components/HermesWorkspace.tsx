@@ -699,6 +699,61 @@ export default function HermesWorkspace({
         </div>
       </section>
 
+      
+      {/* 🆕 GHID HERMES — Explicație simplă pentru fiecare secțiune */}
+      <section className="frost-glass frost-hairline-top rounded-3xl p-5 sm:p-6 mt-8">
+        <div className="flex items-start justify-between gap-3 mb-5">
+          <div>
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-[#e8c574]/85">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Ghid de utilizare</span>
+            </p>
+            <h2 className="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">
+              Ce face fiecare secțiune din Hermes?
+            </h2>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              Explicație simplă, pas cu pas, pentru fiecare modul al paginii.
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#e8c574]/18 px-2.5 py-1 text-xs font-semibold text-[#785410] dark:bg-[#e8c574]/20 dark:text-[#f5df9e]">
+            8 module
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {[
+            { num: 1, titlu: 'Command Center', desc: 'Dashboard cu 4 KPI-uri: Critice, Blocaje, Atenție, Intrări Audit. Buton rapid către Planul G4 Strategic.', icon: '📊' },
+            { num: 2, titlu: 'Hermes Command Center (Risc & Compliance)', desc: 'Feed live cu alerte de RISC, COMPLIANCE și SUCCES. Afișează progresul (zile/rapoarte/note/blocaje).', icon: '🛡️' },
+            { num: 3, titlu: 'Terminal Hermes', desc: 'Scrii comenzi text (ex: /help, /status, /raport, /risc, /compliance, /urgente) și primești răspunsuri instant din plan.', icon: '⌨️' },
+            { num: 4, titlu: 'Plan Operațional', desc: 'Task-urile tale zilnice (Săptămâna curentă), citite automat din g4_plan.json. Fiecare task are status și responsabil.', icon: '📋' },
+            { num: 5, titlu: 'Simulator Order Execution', desc: 'Verifică dacă un ordin de trading respectă regulile G4: Anti-Martingale (max 2%), Anti-Moonshot, Anti-Farming.', icon: '🎯' },
+            { num: 6, titlu: 'Analizor Documente Audit', desc: 'Încarci un PDF/TXT și extrage automat punctele cheie de conformitate (T&C, Trustpilot, FSCA).', icon: '📄' },
+            { num: 7, titlu: 'Jurnal de Audit', desc: 'Adaugi, exporți și imporți note de audit. Fiecare notă are autor, etapă, severitate și timestamp.', icon: '📝' },
+            { num: 8, titlu: 'Orchestrare Hermes & Cron Map', desc: '6 sub-agenți automați (Compliance Watcher, Risk Rule Watcher, Document Auditor, Daily Reporter, Gate Tracker, Market Researcher) care rulează pe program fix.', icon: '🤖' },
+          ].map((m) => (
+            <div key={m.num} className="rounded-2xl border border-slate-200 bg-white/60 p-4 transition hover:border-[#e8c574]/40 hover:bg-white/80 dark:border-slate-700/50 dark:bg-slate-800/40 dark:hover:border-[#e8c574]/40 dark:hover:bg-slate-800/60">
+              <div className="flex items-start gap-3">
+                <span className="text-2xl">{m.icon}</span>
+                <div className="flex-1">
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Modul {m.num}</p>
+                  <h3 className="mt-0.5 text-sm font-bold text-slate-900 dark:text-white">{m.titlu}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{m.desc}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-5 rounded-2xl border border-[#e8c574]/30 bg-[#e8c574]/10 p-4 dark:border-[#e8c574]/30 dark:bg-[#e8c574]/10">
+          <p className="text-xs font-semibold text-[#785410] dark:text-[#f5df9e]">💡 Sfat rapid</p>
+          <p className="mt-1 text-xs text-slate-700 dark:text-slate-300">
+            Scrie <span className="font-mono font-semibold">/help</span> în Terminalul Hermes pentru a vedea toate cele 20 de comenzi disponibile.
+            Fiecare comandă returnează date reale din <span className="font-mono font-semibold">g4_plan.json</span> — zero invenții.
+          </p>
+        </div>
+      </section>
+
+
       {/* Programul operațional automatizat Hermes */}
       <HermesCronMap />
     </div>
