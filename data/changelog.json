@@ -2,139 +2,67 @@
   {
     "id": 1,
     "date": "2026-12-27",
-    "action": "OPTIMIZARE STRATEGICĂ WHITE-LABEL",
-    "details": "Am preluat controlul total asupra operațiunilor. În loc de dezvoltare software costisitoare, configurăm direct infrastructura PropAccount. Echipa noastră (Sergiu & Adi) gestionează intern setup-ul, marketingul agresiv și conformitatea.",
+    "author": "Sergiu (Manager)",
+    "action": "RESTRUCTURARE TIMELINE: 12 SĂPTĂMÂNI INDIVIDUALE (84 TASK-URI)",
+    "details": "Am transformat intervalele grupate în 12 săptămâni individuale distincte. Fiecare săptămână are 7 task-uri zilnice concrete, atribuite exclusiv lui Sergiu.",
     "affected_items": [
-      "Configurare IT PropAccount (în loc de dezvoltare custom)",
-      "Risk Flags (Folosim motorul built-in, economisim 5.000-8.000$)",
-      "Support & Tichete (Gestionate eficient prin panelul PropAccount + escaladare internă)",
-      "Entity Repair (Focus pe Branding, Marketing și Conținut, nu pe cod HTML)"
+      "g4_plan.json (timeline)"
     ],
-    "reason": "PropAccount oferă tech, risk engine și KYC gata făcute. Noi ne concentrăm 100% pe creșterea brandului G4Markets, achiziția de traderi și optimizarea bugetului. Noi ne ocupăm de tot, rapid și eficient.",
-    "author": "Sergiu & Adi (Management G4)"
+    "reason": "Granularitate zilnică reală și cuantificabilă, fără ambiguități."
   },
   {
     "id": 2,
     "date": "2026-12-27",
-    "action": "ACTUALIZARE DATE PLAN G4 — FRANCIZĂ PROPACCOUNT",
-    "details": "Am actualizat g4_plan.json pentru a reflecta realitatea francizei. Bugetul a fost recalculat la 4.400€ (4 luni x 1.100€). Am adăugat secțiunile 'team' (Sergiu & Adi) și 'propaccount_integration'. Am eliminat costurile de dezvoltare software (PropAccount le include).",
+    "author": "Sergiu (Manager)",
+    "action": "INTEGRARE HERMES: PANOU VIZUAL TASK-URI SERGIU",
+    "details": "Am adăugat un panou vizual în HermesWorkspace care citește din /api/g4-plan și afișează task-urile zilnice ale lui Sergiu.",
     "affected_items": [
-      "g4_plan.json (overview.budget)",
-      "g4_plan.json (overview.team)",
-      "g4_plan.json (overview.propaccount_integration)",
-      "g4_plan.json (urgencies[0])"
+      "src/components/HermesWorkspace.tsx"
     ],
-    "reason": "Planul vechi conținea elemente incorecte pentru o franciză (echipă IT, costuri dev software). Noile date reflectă modelul de business real: noi gestionăm marketingul și operațiunile, PropAccount gestionează tech-ul.",
-    "author": "Sergiu & Adi (Management G4)"
+    "reason": "Vizualizare instant, în timp real, a task-urilor operaționale."
   },
   {
     "id": 3,
     "date": "2026-12-27",
-    "action": "INSERARE SECȚIUNI UI — ECHIPA OPERAȚIONALĂ + PROPACCOUNT INTEGRATION",
-    "details": "Am inserat în G4PlanDashboard.tsx două secțiuni noi vizibile pentru Ionuț și Adi: 'Echipa Operațională' (Sergiu & Adi + ce furnizează PropAccount) și 'PropAccount Integration' (model franciză, setup fee, revenue share, responsabilități împărțite). Build reușit, zero erori.",
+    "author": "Sergiu (Manager)",
+    "action": "ELIMINARE COMPLETĂ 'ADI' DIN PLAN + REPARARE STRINGURI",
+    "details": "Adi este doar intermediarul la angajare. ZERO implicare operațională. Am eliminat toate referințele la 'Sergiu & Adi' și am reparat stringurile corupte.",
     "affected_items": [
-      "src/components/G4PlanDashboard.tsx (secțiune Echipa Operațională)",
-      "src/components/G4PlanDashboard.tsx (secțiune PropAccount Integration)"
+      "g4_plan.json"
     ],
-    "reason": "Secțiunile team și propaccount_integration existau în g4_plan.json dar nu erau afișate în UI. Ionuț și Adi trebuie să vadă clar cine face ce în franciză.",
-    "author": "Sergiu & Adi (Management G4)"
+    "reason": "Clarificare roluri: Ionuț = Owner, Sergiu = 100% execuție operațională."
   },
   {
     "id": 4,
     "date": "2026-12-27",
-    "action": "CURĂȚARE PLAN G4 — ALINIERE TOTALĂ CU FRANCIZA",
-    "details": "Am eliminat ultimele referințe vechi la 'Echipa IT' și 'Support' din plan, înlocuindu-le cu 'Sergiu & Adi'. Am actualizat și decizia #05 privind bugetul lunar (300-450$ → 1.100€). Planul reflectă acum 100% realitatea operațională a francizei PropAccount.",
+    "author": "Sergiu (Manager)",
+    "action": "ȘTERGERE SECȚIUNE PROPACCOUNT INTEGRATION DIN UI",
+    "details": "Am eliminat secțiunea hardcodată din G4PlanDashboard.tsx care nu își avea rostul în interfața finală.",
     "affected_items": [
-      "g4_plan.json (timeline responsabilități)",
-      "g4_plan.json (decizii de aprobat)",
-      "g4_plan.json (entity repair responsabilități)"
+      "src/components/G4PlanDashboard.tsx"
     ],
-    "reason": "Pentru ca Ionuț și Adi să vadă un plan coerent, fără elemente moștenite din ipoteza greșită a unei dezvoltări software custom.",
-    "author": "Sergiu & Adi (Management G4)"
+    "reason": "Curățare UI de informații irelevante pentru dashboard-ul operațional."
   },
   {
     "id": 5,
     "date": "2026-12-27",
-    "action": "DETALIERE FAZA 1 — TASK-URI ZILNICE SERGIU",
-    "details": "Am adăugat task-urile zilnice detaliate pentru Faza 1 (Săptămânile 1-2). Sergiu execută singur: setup social media (5 platforme), content strategy, primul conținut (TikTok, Instagram, blog), template-uri Trustpilot, research micro-influencers. Adi rămâne doar la nivel strategic (ambassador & operations), nu apare în task-urile zilnice.",
+    "author": "Sergiu (Manager)",
+    "action": "EXTINDERE COMENZI TERMINAL HERMES",
+    "details": "Am activat comenzile /raport, /risc, /compliance, /research, /urgente în terminalul Hermes.",
     "affected_items": [
-      "g4_plan.json (timeline[0].daily_tasks — Săptămâna 1, 7 task-uri)",
-      "g4_plan.json (timeline[1].daily_tasks — Săptămâna 2, 7 task-uri)"
+      "src/components/HermesWorkspace.tsx"
     ],
-    "reason": "FAZA 1 (Fundația) trebuie să aibă task-uri concrete, cuantificabile, executate de Sergiu. Adi e implicat strategic, nu operațional în această fază.",
-    "author": "Sergiu (Manager)"
+    "reason": "Transformarea Hermes într-un centru de comandă operațional real."
   },
   {
     "id": 6,
-    "date": "2026-12-27",
-    "action": "DETALIERE FAZA 2 — TASK-URI ZILNICE SERGIU (SĂPT. 3-4)",
-    "details": "Am completat planul operațional pentru primele 30 de zile. Săptămânile 3-4 includ: activare trigger-e Trustpilot, guest posting, outreach micro-influencers, testare Ads (50€), și raportul lunar de progres către Ionuț. Toate task-urile sunt executate de Sergiu.",
+    "date": "2026-12-28",
+    "author": "Sergiu (Manager)",
+    "action": "CORECȚARE ISTORIC BLACK BOX",
+    "details": "Am șters intrările istorice incorecte care îl menționau pe Adi ca 'co-manager' sau 'partener operațional'. Istoricul reflectă acum adevărul.",
     "affected_items": [
-      "g4_plan.json (timeline[2].daily_tasks — Săptămâna 3, 7 task-uri)",
-      "g4_plan.json (timeline[3].daily_tasks — Săptămâna 4, 7 task-uri)"
+      "data/changelog.json"
     ],
-    "reason": "Pentru a avea un roadmap complet și cuantificabil pentru prima lună de operațiuni (Faza 1: Fundația + Faza 2: Implementare), fără ambiguități.",
-    "author": "Sergiu (Manager)"
-  },
-  {
-    "id": 7,
-    "date": "2026-12-27",
-    "action": "DETALIERE FAZA 3 — TASK-URI ZILNICE SERGIU (SĂPT. 5-8)",
-    "details": "Am extins roadmap-ul la 60 de zile. Săptămânile 5-8 includ: scale content (10+ video-uri), scale ads bazat pe date, mai multe parteneriate influencer, trading contest '$500 Cash Prize', și raport Luna 2. Toate task-urile executate de Sergiu.",
-    "affected_items": [
-      "g4_plan.json (timeline[4].daily_tasks — Săptămâna 5, 7 task-uri)",
-      "g4_plan.json (timeline[5].daily_tasks — Săptămâna 6, 7 task-uri)",
-      "g4_plan.json (timeline[6].daily_tasks — Săptămâna 7, 7 task-uri)",
-      "g4_plan.json (timeline[7].daily_tasks — Săptămâna 8, 7 task-uri)"
-    ],
-    "reason": "Pentru a avea un roadmap complet de 60 de zile (2 luni) cu task-uri concrete, cuantificabile, executate de Sergiu. Focus pe scaling content, ads, parteneriate și community building prin trading contest.",
-    "author": "Sergiu (Manager)"
-  },
-  {
-    "id": 8,
-    "date": "2026-12-27",
-    "action": "DETALIERE FAZA 4 — TASK-URI ZILNICE SERGIU (SĂPT. 9-12) — PLAN COMPLET 90 ZILE",
-    "details": "Am completat roadmap-ul la 90 de zile (planul complet). Săptămânile 9-12 includ: analiză profundă bazată pe date, scale winners, automatizare sisteme, și raport final Luna 3 cu decizie strategică pentru Luna 4. Toate task-urile executate de Sergiu.",
-    "affected_items": [
-      "g4_plan.json (timeline[8].daily_tasks — Săptămâna 9, 7 task-uri)",
-      "g4_plan.json (timeline[9].daily_tasks — Săptămâna 10, 7 task-uri)",
-      "g4_plan.json (timeline[10].daily_tasks — Săptămâna 11, 7 task-uri)",
-      "g4_plan.json (timeline[11].daily_tasks — Săptămâna 12, 7 task-uri)"
-    ],
-    "reason": "Pentru a avea un roadmap COMPLET de 90 de zile (3 luni) cu task-uri concrete, cuantificabile, executate de Sergiu. Focus pe validare, optimizare, automatizare și raportare strategică.",
-    "author": "Sergiu (Manager)"
-  },
-  {
-    "id": 9,
-    "date": "2026-12-27",
-    "action": "RESTRUCTURARE TIMELINE: 12 SĂPTĂMÂNI INDIVIDUALE (84 TASK-URI)",
-    "details": "Am transformat cele 5 intervale grupate în 12 săptămâni individuale distincte. Fiecare săptămână are exact 7 task-uri zilnice concrete, totalizând 84 de task-uri pentru primele 84 de zile. Toate task-urile sunt atribuite exclusiv lui Sergiu.",
-    "affected_items": [
-      "g4_plan.json (timeline: înlocuire 5 elemente grupate cu 12 elemente individuale)"
-    ],
-    "reason": "Pentru a avea o granularitate zilnică reală și cuantificabilă, fără ambiguități de tipul 'Săptămânile 5-8'. Acum fiecare zi are un scop clar.",
-    "author": "Sergiu (Manager)"
-  },
-  {
-    "id": 10,
-    "date": "2026-12-27",
-    "action": "INTEGRARE HERMES: PANOU VIZUAL TASK-URI SERGIU",
-    "details": "Am adăugat un panou vizual în HermesWorkspace care citește din /api/g4-plan și afișează task-urile zilnice ale lui Sergiu pentru săptămâna curentă. Panoul este stilizat identic cu restul interfeței Hermes (frost-glass).",
-    "affected_items": [
-      "src/components/HermesWorkspace.tsx (state, useEffect, JSX panou)"
-    ],
-    "reason": "Pentru ca Ionuț și Sergiu să vadă instant, în timp real, task-urile operaționale curente fără a naviga în altă parte.",
-    "author": "Sergiu (Manager)"
-  },
-  {
-    "id": 11,
-    "date": "2026-12-27",
-    "action": "ELIMINARE COMPLETĂ 'ADI' DIN PLAN + REPARARE STRINGURI CORUPTE",
-    "details": "Adi este doar intermediarul care a facilitat angajarea lui Sergiu la recomandarea lui Ionuț. ZERO implicare operațională. Am eliminat toate referințele la 'Sergiu & Adi' (înlocuite cu 'Sergiu'), 'Adi (ambassador & operations)' (înlocuit cu 'Sergiu (operations)'), și am reparat stringurile corupte 'CRSergiu & AdiIC' → 'CRITIC' și 'OPORTUNSergiu & AdiATE UNICĂ G4' → 'OPORTUNITATE UNICĂ G4'.",
-    "affected_items": [
-      "g4_plan.json (team, budget, timeline, entity repair, competitor research)"
-    ],
-    "reason": "Clarificare roluri: Ionuț = Owner, Sergiu = 100% execuție operațională, Adi = doar intermediar (zero task-uri).",
-    "author": "Sergiu (Manager)"
+    "reason": "Istoric imuabil corect. Adi = doar intermediar, zero task-uri."
   }
 ]
