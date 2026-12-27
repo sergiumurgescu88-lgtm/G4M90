@@ -24,7 +24,8 @@
     "startingPoint": {
       "trustpilot": {
         "deletedReviews": "100+",
-        "cause": "Voucher de 50€"
+        "cause": "Voucher de 50€",
+        "solution": "Campanie 100% organică, zero recompense, respectând T&C Trustpilot."
       },
       "wikifx": {
         "g4Markets": {
@@ -109,6 +110,12 @@
         "Customer support tickets",
         "Payout processing",
         "Licență (FSCA 47701)"
+      ],
+      "owner_responsibilities": [
+        "Aprobare buget",
+        "Validare clauze T&C / Legal",
+        "Decizii Go/No-Go",
+        "Acces DNS & date juridice"
       ]
     },
     "propaccount_integration": {
@@ -136,6 +143,11 @@
         "Monitorizare operațiuni zilnice",
         "Raportare prin Hermes dashboard"
       ]
+    },
+    "nextAction": {
+      "title": "Deschidere ticket Trustpilot Support & Oprire voucher 50€",
+      "deadline": "48h",
+      "priority": "critical"
     }
   },
   "urgencies": [

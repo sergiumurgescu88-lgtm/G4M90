@@ -747,6 +747,25 @@ export default function G4PlanDashboard({
             </div>
           </div>
 
+          {/* 🆕 NEXT ACTION CARD */}
+          {plan.overview?.nextAction && (
+            <div className="frost-glass rounded-3xl p-6 border-l-4 border-[#d94660] mb-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8a1e33] dark:text-[#ffd6de]">
+                    <span>🚨 Următorul Pas Critic</span>
+                  </p>
+                  <h2 className="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">
+                    {plan.overview.nextAction.title}
+                  </h2>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#d94660]/20 px-2.5 py-1 text-xs font-semibold text-[#8a1e33] dark:text-[#ffd6de]">
+                  Deadline: {plan.overview.nextAction.deadline}
+                </span>
+              </div>
+            </div>
+          )}
+
           {/* Starting Point + Technical Foundation (from G4 Markets presentation) */}
           {plan.overview && (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -761,6 +780,9 @@ export default function G4PlanDashboard({
                     </p>
                     <p className="mt-0.5 text-xs text-red-800/90 dark:text-red-200/80">
                       Cauză: {plan.overview.startingPoint.trustpilot.cause}
+                    </p>
+                    <p className="mt-1 text-xs font-semibold text-emerald-800/90 dark:text-emerald-200/80">
+                      Soluție activă: {plan.overview.startingPoint.trustpilot.solution}
                     </p>
                   </div>
 
@@ -866,9 +888,15 @@ export default function G4PlanDashboard({
                   <p className="mt-1 text-sm text-slate-900 dark:text-white">{plan.overview.team.operational}</p>
                   <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-3">Owner</p>
                   <p className="mt-1 text-sm text-slate-900 dark:text-white">{plan.overview.team.owner}</p>
-                  <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-3">Responsabilități</p>
+                  <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-3">Responsabilități (Sergiu)</p>
                   <ul className="mt-1 space-y-1">
                     {plan.overview.team.responsibilities.map((r, i) => (
+                      <li key={i} className="text-xs text-slate-700 dark:text-slate-300">• {r}</li>
+                    ))}
+                  </ul>
+                  <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-3">Responsabilități (Ionuț - Owner)</p>
+                  <ul className="mt-1 space-y-1">
+                    {plan.overview.team.owner_responsibilities.map((r, i) => (
                       <li key={i} className="text-xs text-slate-700 dark:text-slate-300">• {r}</li>
                     ))}
                   </ul>
