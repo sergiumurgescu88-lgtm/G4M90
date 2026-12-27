@@ -101,7 +101,7 @@ export default function HermesWorkspace({
   const todayIso = useMemo(() => getTodayIso(), []);
   const elapsedTotal = useMemo(() => getElapsedWorkingDays(todayIso), [todayIso]);
   const currentWorkingDay = useMemo(() => getCurrentWorkingDay(todayIso), [todayIso]);
-  const totalProgress = useMemo(() => readTotalStageDays(), []);
+  const totalProgress = elapsedTotal;
 
   useEffect(() => {
     const onAuditUpdated = (event: Event) => {
