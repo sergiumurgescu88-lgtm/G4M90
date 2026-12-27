@@ -56,46 +56,104 @@
     },
     "budget": {
       "monthly": {
-        "label": "300-450$",
-        "minUsd": 300,
-        "maxUsd": 450,
+        "label": "1.100€ × 4 luni = 4.400€",
+        "monthlyEur": 1100,
+        "months": 4,
+        "totalEur": 4400,
         "items": [
           {
-            "name": "Trustpilot",
-            "estimate": "~200$"
+            "name": "Ads (Google + Meta + TikTok)",
+            "estimate": "400€"
           },
           {
-            "name": "Email",
-            "estimate": "~50$"
+            "name": "Content creation (video + blog)",
+            "estimate": "200€"
           },
           {
-            "name": "AI Anthropic",
-            "estimate": "50-200$"
+            "name": "Adi (ambassador & operations)",
+            "estimate": "200€"
+          },
+          {
+            "name": "Trustpilot campaign",
+            "estimate": "100€"
+          },
+          {
+            "name": "Tools (Canva, Buffer, etc.)",
+            "estimate": "50€"
+          },
+          {
+            "name": "Buffer / testare",
+            "estimate": "150€"
           }
         ]
       },
       "oneTime": {
-        "name": "Dezvoltare Risk Flags",
-        "label": "5.000-8.000$",
-        "minUsd": 5000,
-        "maxUsd": 8000,
-        "requiresSeparateApproval": true,
-        "note": "Necesită aprobare distinctă"
+        "name": "PropAccount Setup Fee (inclus în franciză)",
+        "label": "0€ (deja plătit)",
+        "minUsd": 0,
+        "maxUsd": 0,
+        "note": "PropAccount include tech, risk engine, KYC, support, payouts"
       }
+    },
+    "team": {
+      "operational": "Sergiu & Adi",
+      "owner": "Ionuț (G4Markets)",
+      "responsibilities": [
+        "Configurare platformă PropAccount",
+        "Marketing & achiziție traderi",
+        "Gestionare reputație (Trustpilot, WikiFX)",
+        "Conținut social media (TikTok, Instagram, YouTube)",
+        "Monitorizare operațiuni zilnice",
+        "Raportare către Ionuț prin dashboard"
+      ],
+      "propaccount_provides": [
+        "Infrastructură tehnică (platformă, CRM, dashboard)",
+        "Risk engine (drawdown, breach logic)",
+        "KYC (SumSub)",
+        "Customer support tickets",
+        "Payout processing",
+        "Licență (FSCA 47701)"
+      ]
+    },
+    "propaccount_integration": {
+      "model": "White-label franciză",
+      "provider": "PropAccount (powered by FPFX Tech / Quadcode)",
+      "setup_fee": "3.000$ (one-time, deja plătit)",
+      "revenue_share": "30% (WL1) sau 50% (WL2)",
+      "what_they_provide": [
+        "Platform setup (MT5, cTrader, DXtrade)",
+        "Risk engine configuration",
+        "Branding & environment setup",
+        "Admin dashboard & CRM",
+        "Trader dashboard access",
+        "Payments & KYC integration",
+        "Core rule logic (drawdown, loss limits, scaling)",
+        "Customer support tickets",
+        "Payout processing"
+      ],
+      "what_we_do": [
+        "Brand & marketing",
+        "Trader acquisition (ads, social media)",
+        "Social media content (TikTok, Instagram, YouTube)",
+        "Trustpilot campaign",
+        "Configurare reguli custom (dacă platforma suportă)",
+        "Monitorizare operațiuni zilnice",
+        "Raportare prin Hermes dashboard"
+      ]
     }
   },
   "urgencies": [
     {
       "id": 1,
-      "title": "Licența FSCA 47701",
-      "status": "critical",
-      "description": "Trebuie ascunsă/eliminată de pe site până la validarea Legal",
+      "title": "Verificăm contractul PropAccount pentru licență FSCA 47701",
+      "status": "high",
+      "description": "Licența FSCA 47701 aparține PropAccount. Verificăm contractul pentru a confirma dreptul de afișare și responsabilitățile legale.",
       "actions": [
         "Eradicare din footer, header, About Us",
         "Înlocuire cu text neutru: 'Operăm în conformitate cu standardele internaționale'",
         "Confirmare scrisă de la Ionuț/Legal"
       ],
-      "deadline": "2026-12-26",
+      "deadline": "2027-01-10",
       "responsible": "Sergiu + Ionuț"
     },
     {
@@ -401,7 +459,51 @@
         "Ticket Trustpilot",
         "Ștergere FSCA 47701 de pe site"
       ],
-      "responsible": "Ionut + Sergiu"
+      "responsible": "Ionut + Sergiu",
+      "daily_tasks": [
+        {
+          "day": 1,
+          "task": "Setup cont TikTok @g4markets",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 2,
+          "task": "Setup cont Instagram @g4markets",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 3,
+          "task": "Setup canal YouTube @G4Markets",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 4,
+          "task": "Setup pagină Facebook G4Markets",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 5,
+          "task": "Setup server Discord/Telegram comunitate",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 6,
+          "task": "Document Content Strategy (30 idei clipuri + 5 hook-uri virale)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 7,
+          "task": "Calendar editorial 30 zile + verificare website g4markets.com",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
     },
     {
       "week": "2",
@@ -410,7 +512,51 @@
         "Cont Trustpilot Business",
         "Trimitere documente revendicare WikiFX"
       ],
-      "responsible": "IT"
+      "responsible": "Sergiu & Adi",
+      "daily_tasks": [
+        {
+          "day": 8,
+          "task": "Filmare video TikTok #1 'De ce am interzis Martingale'",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 9,
+          "task": "Editare + publicare video TikTok #1",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 10,
+          "task": "Post Instagram #1 '3 reguli care te protejează de breach'",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 11,
+          "task": "Articol blog 'G4 Markets vs FTMO — analiza onestă'",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 12,
+          "task": "Template email Trustpilot post-payout",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 13,
+          "task": "Template email Trustpilot post-challenge",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 14,
+          "task": "Research 5-10 micro-influencers în nișa trading",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
     },
     {
       "week": "3-4",
@@ -419,7 +565,51 @@
         "Activare trigger-e automate email Trustpilot",
         "Implementare 'Soft Flags' în backend"
       ],
-      "responsible": "Ionut + Legal + Sergiu"
+      "responsible": "Ionut + Legal + Sergiu",
+      "daily_tasks": [
+        {
+          "day": 15,
+          "task": "Publicare video TikTok #2 + Post Instagram #2 (Transparență/Payout)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 16,
+          "task": "Activare trigger-e automate email Trustpilot în dashboard",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 17,
+          "task": "Primul articol Guest Post pe un blog de trading",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 18,
+          "task": "Outreach la primii 3 micro-influencers (ofertă parteneriat)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 19,
+          "task": "Mențiune / Postare de valoare în comunități Reddit/Facebook",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 20,
+          "task": "Monitorizare și răspuns profesional la review-uri Trustpilot (<24h)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 21,
+          "task": "Analiză săptămânală: metrici social media, trafic, review-uri",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
     },
     {
       "week": "5-8",
@@ -428,7 +618,51 @@
         "Activare 'Hard Breach' după acceptarea utilizatorului",
         "Analiza primelor 50-80 review-uri Trustpilot"
       ],
-      "responsible": "Marketing + Support"
+      "responsible": "Sergiu & Adi (Marketing)",
+      "daily_tasks": [
+        {
+          "day": 22,
+          "task": "Publicare video TikTok #3 + YouTube Shorts",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 23,
+          "task": "Configurare campanie Ads test (Google/Meta) cu buget 50€",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 24,
+          "task": "Închidere parteneriat cu minim 1 micro-influencer",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 25,
+          "task": "Verificare AI Overview query 'G4Markets' și optimizare SEO",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 26,
+          "task": "Creare template grafic pentru 'Payout Proof' săptămânal",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 27,
+          "task": "Actualizare secțiune 'Payouts' pe site / postare transparență",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 28,
+          "task": "Raport lunar Faza 1 & 2 către Ionuț (KPI, buget, Go/No-Go Luna 2)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
     },
     {
       "week": "9-13",
@@ -437,7 +671,51 @@
         "Scor WikiFX peste 4.0?",
         "Activare modul 'Interviu de Compliance' pentru payout-uri mari"
       ],
-      "responsible": "Toată echipa"
+      "responsible": "Toată echipa",
+      "daily_tasks": [
+        {
+          "day": 29,
+          "task": "Video TikTok #4 + YouTube Shorts (hook viral)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 30,
+          "task": "Video TikTok #5 + Instagram Reels",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 31,
+          "task": "Analiză performanță ads (primele rezultate Google/Meta)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 32,
+          "task": "Optimizare ads bazată pe date (A/B testing creatives)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 33,
+          "task": "Video TikTok #6 (hook viral nou)",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 34,
+          "task": "Articol blog #2 (SEO focus: 'prop firm scaling plan')",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        },
+        {
+          "day": 35,
+          "task": "Review și răspuns profesional la toate review-urile Trustpilot",
+          "responsible": "Sergiu",
+          "status": "planificat"
+        }
+      ]
     }
   ],
   "timeline_90_days": [
@@ -457,7 +735,7 @@
         "Cont Trustpilot Business",
         "Trimitere documente revendicare WikiFX"
       ],
-      "responsible": "IT"
+      "responsible": "Sergiu & Adi"
     },
     {
       "week": "3-4",
@@ -475,7 +753,7 @@
         "Activare 'Hard Breach' după acceptarea utilizatorului",
         "Analiza primelor 50-80 review-uri Trustpilot"
       ],
-      "responsible": "Marketing + Support"
+      "responsible": "Sergiu & Adi (Marketing)"
     },
     {
       "week": "9-13",
@@ -586,13 +864,13 @@
     {
       "id": 4,
       "decision": "Acces DNS pentru g4markets.com și g4trade.com",
-      "who": "IT",
+      "who": "Sergiu & Adi",
       "deadline": "7 zile",
       "status": "pending"
     },
     {
       "id": 5,
-      "decision": "Buget lunar de 300–450 $",
+      "decision": "Buget lunar de 1.100€ (4.400€ total)",
       "who": "Ionut",
       "deadline": "7 zile",
       "status": "pending"
@@ -845,25 +1123,25 @@
             {
               "day": 1,
               "action": "Creare pagină 'About Us' pe g4markets.com cu date juridice complete",
-              "responsible": "IT",
+              "responsible": "Sergiu & Adi",
               "status": "pending"
             },
             {
               "day": 2,
               "action": "Creare pagină 'Contact' cu NAP consistent",
-              "responsible": "IT",
+              "responsible": "Sergiu & Adi",
               "status": "pending"
             },
             {
               "day": 3,
               "action": "Implementare schema.org Organization în header",
-              "responsible": "IT",
+              "responsible": "Sergiu & Adi",
               "status": "pending"
             },
             {
               "day": 4,
               "action": "Verificare Google Search Console + Bing Webmaster",
-              "responsible": "IT",
+              "responsible": "Sergiu & Adi",
               "status": "pending"
             },
             {
@@ -1259,7 +1537,7 @@
       "phase_1": {
         "duration": "0-30 zile",
         "cost": "$0",
-        "impact": "CRITIC",
+        "impact": "CRSergiu & AdiIC",
         "action": "Integrare clauze în T&C (AnyDesk, Expunere Cumulată, Martingale)"
       },
       "phase_2": {
@@ -1299,7 +1577,7 @@
     },
     "departments": [
       {
-        "name": "IT / Tehnic",
+        "name": "Sergiu & Adi / Tehnic",
         "icon": "💻",
         "color": "blue",
         "critical": 1,
@@ -2053,13 +2331,13 @@
           "keyword": "anti-martingale trading rule",
           "volume": "Foarte mic",
           "competition": "Zero",
-          "opportunity": "OPORTUNITATE UNICĂ G4"
+          "opportunity": "OPORTUNSergiu & AdiATE UNICĂ G4"
         },
         {
           "keyword": "cumulative exposure prop firm",
           "volume": "Zero",
           "competition": "Zero",
-          "opportunity": "OPORTUNITATE UNICĂ G4"
+          "opportunity": "OPORTUNSergiu & AdiATE UNICĂ G4"
         }
       ]
     },

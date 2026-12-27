@@ -1791,6 +1791,26 @@ Dacă nu există rezultate concludente sau actualizări recente clare, mențione
   // ═══════════════════════════════════════════════════════════
   // HERMES ORCHESTRATOR COMMAND CENTER (UPGRADED v2.0)
   // ═══════════════════════════════════════════════════════════
+  // --- AGENTS STATUS ENDPOINT ---
+  app.get("/api/hermes/agents/status", (req: Request, res: Response) => {
+    try {
+      const journalPath = path.join(process.cwd(), "data", "audit-journal.json");
+      if (!fs.existsSync(journalPath)) {
+        return res.json({ agents: [], journal: [] });
+      }
+      const journal = JSON.parse(fs.readFileSync(journalPath, "utf-8"));
+      res.json({ 
+        status: "ok", 
+        agents: [
+          { id: "compliance-lead", status: "configured", mandate: "Monitorizează FSCA 47701" }
+        ],
+        journal: journal.slice(-10)
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Eroare la citirea statusului agenților" });
+    }
+  });
+
   app.post("/api/hermes/command", (req: Request, res: Response) => {
     try {
       const { command } = req.body;
@@ -2041,6 +2061,21 @@ Dacă nu există rezultate concludente sau actualizări recente clare, mențione
     } catch (error: any) {
       console.error("Eroare Hermes Orchestrator:", error);
       res.status(500).json({ error: "Eroare internă Hermes" });
+    }
+  });
+
+
+  // --- CHANGELOG ENDPOINT (pentru tab Updates) ---
+  app.get("/api/changelog", (req: Request, res: Response) => {
+    try {
+      const changelogPath = path.join(process.cwd(), "data", "changelog.json");
+      if (!fs.existsSync(changelogPath)) {
+        return res.json([]);
+      }
+      const data = JSON.parse(fs.readFileSync(changelogPath, "utf-8"));
+      res.json(data);
+    } catch (error) {
+      res.status(500).json({ error: "Eroare la citirea changelog" });
     }
   });
 

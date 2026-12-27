@@ -1,3 +1,4 @@
+import { ProjectUpdates } from './ProjectUpdates';
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import {
@@ -102,6 +103,8 @@ function getPathForTab(tabId) {
       return '/signals';
     case 'strategic':
       return '/plan-g4';
+    case 'updates':
+      return '/updates';
     default:
       return `/${tabId}`;
   }
@@ -245,6 +248,10 @@ export default function AppLayout() {
         </div>
       );
     }
+    if (activeTab === 'updates') {
+      return <ProjectUpdates />;
+    }
+
 
     if (activeTab === 'hermes' || activeTab === 'audit') {
       return (
