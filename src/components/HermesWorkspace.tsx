@@ -139,6 +139,34 @@ export default function HermesWorkspace({
   const [g4Plan, setG4Plan] = useState<any>(null);
   const [currentWeek, setCurrentWeek] = useState<any>(null);
   useEffect(() => { fetch("/api/g4-plan").then(r=>r.json()).then(d => { const tl = d.timeline || []; const idx = Math.min(Math.max(0, Math.ceil((currentWorkingDay || 1) / 7) - 1), tl.length - 1); setCurrentWeek(tl[idx] || tl[0]); }).catch(e => console.error("Eroare:", e)); }, [currentWorkingDay]);
+  const [commandInput, setCommandInput] = useState('');
+  const [chatHistory, setChatHistory] = useState<{sender: 'user'|'hermes', text: string}[]>([
+    { sender: 'hermes', text: 'Salut, Sergiu! Scrie /help pentru a vedea comenzile disponibile.' }
+  ]);
+
+  const handleCommand = () => {
+    if (!commandInput.trim()) return;
+    const cmd = commandInput.trim().toLowerCase();
+    const newHistory = [...chatHistory, { sender: 'user', text: commandInput }];
+    let response = 'Comandă necunoscută. Scrie /help.';
+
+    if (cmd === '/help') {
+      response = 'Comenzi disponibile: /task (azi), /saptamana, /buget, /status, /help';
+    } else if (cmd === '/task' || cmd === '/azi') {
+      const tasks = currentWeek?.daily_tasks?.filter((t:any) => t.status === 'planificat') || [];
+      response = tasks.length > 0 ? `Ai ${tasks.length} task-uri planificate: ` + tasks.map((t:any) => `Z${t.day}: ${t.task}`).join(' | ') : 'Nu ai task-uri planificate în săptămâna curentă.';
+    } else if (cmd === '/saptamana') {
+      response = `Săptămâna ${currentWeek?.week}: ${currentWeek?.daily_tasks?.length || 0} task-uri în total. Responsabil: Sergiu.`;
+    } else if (cmd === '/buget') {
+      response = `Buget: ${g4Plan?.overview?.budget?.monthly || '1.100€'} / lună. Total 90 zile: ${g4Plan?.overview?.budget?.total || '4.400€'}.`;
+    } else if (cmd === '/status') {
+      response = `Progres: Ziua lucrătoare ${currentWorkingDay} din ${g4Plan?.overview?.total_days || 90}.`;
+    }
+
+    setChatHistory([...newHistory, { sender: 'hermes', text: response }]);
+    setCommandInput('');
+  };
+
   const simulation = useMemo(() => {
     const bal = Math.max(1000, Number(balance) || 0);
     const risk = Math.max(0, Number(riskPct) || 0);
@@ -608,6 +636,58 @@ export default function HermesWorkspace({
           currentUser={currentUser}
         />
       </div>
+
+      
+      {/* 🆕 TERMINAL COMENZI HERMES */}
+      <section className="frost-glass frost-hairline-top rounded-3xl p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-[#e8c574]/85">
+              <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Terminal Hermes</span>
+            </p>
+            <h2 className="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">
+              Comenzi Rapide
+            </h2>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#22c58b]/18 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:text-[#4ce3ad]">
+            Online
+          </span>
+        </div>
+
+        <div className="space-y-3">
+          <div className="max-h-64 overflow-y-auto rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700/50 dark:bg-slate-800/50">
+            {chatHistory.map((msg, i) => (
+              <div key={i} className={`mb-2 flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <div className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm ${
+                  msg.sender === 'user' 
+                    ? 'bg-[#e8c574]/20 text-[#785410] dark:bg-[#e8c574]/20 dark:text-[#f5df9e]' 
+                    : 'bg-slate-100 text-slate-900 dark:bg-slate-700 dark:text-slate-100'
+                }`}>
+                  {msg.text}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={commandInput}
+              onChange={(e) => setCommandInput(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleCommand()}
+              placeholder="Scrie o comandă (ex: /help, /task, /buget)..."
+              className="flex-1 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#e8c574] focus:outline-none focus:ring-2 focus:ring-[#e8c574]/30 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:placeholder:text-slate-500"
+            />
+            <button
+              onClick={handleCommand}
+              className="rounded-xl bg-[#e8c574] px-4 py-2 text-sm font-semibold text-[#785410] transition hover:bg-[#f5df9e] focus:outline-none focus:ring-2 focus:ring-[#e8c574]/50"
+            >
+              Trimite
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* Programul operațional automatizat Hermes */}
       <HermesCronMap />
